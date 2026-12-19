@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cambio de variables · Cálculo en varias variables · Cálculo en varias variables</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Curvas, campos escalares y vectoriales, derivadas parciales, gradiente, Taylor y extremos, funciones implícita e inversa, integrales múltiples, integrales de línea y de superficie, y los teoremas de Green, Stokes y Gauss.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cambio-de-variables">
+<header class="topbar"><a class="brand" href="index.html">Cálculo en <b>varias variables</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 12</span><h1>Cambio de variables: polares, cilíndricas y esféricas</h1><p class="lede">El sendero del mirador da la vuelta a la sierra de los Dos Cerros por una circunferencia. Cuánta roca hay dentro de ese círculo es una integral doble, y en cartesianas sus límites llevan raíces cuadradas. En coordenadas polares el círculo se vuelve un rectángulo, pero las celdas de la cuadrícula ya no miden lo mismo: las de afuera son más grandes. El factor que corrige esa diferencia es el determinante jacobiano. Este capítulo lo presenta como el precio de cambio entre áreas, lo usa en polares, cilíndricas y esféricas, calcula con él la integral de Gauss, enuncia el cambio de variables general, extiende las integrales múltiples a regiones no acotadas y termina con la regla de Leibniz para derivar bajo el signo integral.</p><p class="descargas"><a href="08-cambio-de-variables.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>El determinante jacobiano mide cuánto se estira el área</h2><div class="prose"><p>En el <a href="07-integrales-multiples.html">capítulo 7</a> la sierra de los Dos Cerros, con relieve <span class="math">h(x,y)=4-(x^2-1)^2-y^2</span> (<span class="math">x</span>, <span class="math">y</span> en km y <span class="math">h</span> en hectómetros), se integró sobre el cuadrado <span class="math">[-1,1]\times[-1,1]</span>. Ahora la pregunta es otra: ¿cuánta roca hay sobre el disco que encierra el <b>sendero del mirador</b>, la circunferencia <span class="math">x^2+y^2=1</span> que pasa por las dos cumbres? Con Fubini hay que escribir</p><div class="math-display">\int_{-1}^{1}\int_{-\sqrt{1-x^2}}^{\sqrt{1-x^2}}h(x,y)\,dy\,dx,</div><p>y las raíces cuadradas en los límites ensucian cada paso. Si se describe el disco con la distancia al centro <span class="math">r</span> y el ángulo <span class="math">\theta</span>, el disco es simplemente <span class="math">0\le r\le1</span>, <span class="math">0\le\theta\le2\pi</span>: un rectángulo en el plano <span class="math">(r,\theta)</span>. El precio es que el área no se transporta igual de un plano al otro.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una pizza cortada en anillos y en porciones. Todas las piezas tienen el mismo ancho en el radio y el mismo ángulo, pero las de la orilla son mucho más grandes que las del centro. Si alguien te dijera «cada pieza vale lo mismo» se equivocaría: una pieza de la orilla pesa más, en proporción a su distancia al centro. Al cambiar de coordenadas pasa lo mismo: un rectángulo chico del plano <span class="math">(r,\theta)</span> se convierte en una pieza cuyo tamaño depende de dónde está, y hay que multiplicar por un factor de conversión. Ese factor es el jacobiano.</p></div><div class="prose"><p>Primero el caso lineal, que ya se conoce de Álgebra lineal: una transformación lineal <span class="math">T(\mathbf u)=A\mathbf u</span> del plano lleva el cuadrado unidad al paralelogramo generado por las columnas de <span class="math">A</span>, cuya área es <span class="math">|\det A|</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html" target="_blank" rel="noopener">determinantes como área</a>).</p></div><div class="enunciado enunciado-proposicion" id="cv08-lineal"><p class="enunciado-t"><b>Proposición 8.1</b> <span class="nombre">(una transformación lineal multiplica áreas por |det A|)</span></p><p>Si <span class="math">A</span> es una matriz <span class="math">2\times2</span> y <span class="math">S</span> es un rectángulo, el área de <span class="math">A(S)</span> es <span class="math">|\det A|</span> por el área de <span class="math">S</span>. Lo mismo vale para toda región <span class="math">S</span> con área, y en <span class="math">\mathbb R^3</span> para volúmenes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cv08-lineal">Proposición 8.1</a></summary><p>Un rectángulo <span class="math">S=[a,a+h]\times[b,b+k]</span> es <span class="math">\mathbf p+[0,h]\times[0,k]</span>, y <span class="math">A(S)=A\mathbf p+</span> el paralelogramo de lados <span class="math">hA\mathbf e_1</span> y <span class="math">kA\mathbf e_2</span>. El área de ese paralelogramo es <span class="math">|\det(hA\mathbf e_1,kA\mathbf e_2)|=hk\,|\det A|</span>. Para una región general, se encierra <span class="math">S</span> entre uniones de rectángulos de la cuadrícula cuyas áreas difieren en menos de <span class="math">\varepsilon</span> (eso significa que <span class="math">S</span> tenga área, <a href="07-integrales-multiples.html">capítulo 7</a>); sus imágenes son uniones de paralelogramos que no se solapan y encierran <span class="math">A(S)</span>, con áreas que difieren en menos de <span class="math">|\det A|\,\varepsilon</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una transformación que no es lineal, <span class="math">T(u,v)=(x(u,v),y(u,v))</span>, se parece de cerca a una lineal: eso es ser diferenciable (<a href="03-diferenciabilidad.html">capítulo 3</a>). Cerca de <span class="math">(u_0,v_0)</span>,</p><div class="math-display">T(u_0+\Delta u,v_0+\Delta v)\approx T(u_0,v_0)+DT(u_0,v_0)\begin{pmatrix}\Delta u\\\Delta v\end{pmatrix},</div><p>con la matriz jacobiana <span class="math">DT</span>. Un rectangulito de lados <span class="math">\Delta u</span> y <span class="math">\Delta v</span> se convierte, casi, en el paralelogramo de lados <span class="math">T_u\,\Delta u</span> y <span class="math">T_v\,\Delta v</span>, y su área es casi <span class="math">|\det DT|\,\Delta u\,\Delta v</span>.</p></div><div class="enunciado enunciado-definicion" id="cv08-jacobiano"><p class="enunciado-t"><b>Definición 8.2</b> <span class="nombre">(determinante jacobiano)</span></p><p>Si <span class="math">T(u,v)=(x(u,v),y(u,v))</span> es diferenciable, su <b>determinante jacobiano</b> (<i>Jacobian determinant</i>) es</p><div class="math-display">\frac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}x_u&amp;x_v\\y_u&amp;y_v\end{pmatrix}=x_uy_v-x_vy_u .</div><p>En tres variables, <span class="math">\dfrac{\partial(x,y,z)}{\partial(u,v,w)}</span> es el determinante de la matriz <span class="math">3\times3</span> de las derivadas parciales.</p></div><div class="prose"><p>El valor absoluto del jacobiano es el <b>factor local de área</b>: cuánto se estira (si es mayor que 1) o se encoge (si es menor) un área muy chica alrededor de cada punto. Su signo dice si <span class="math">T</span> conserva la orientación (positivo) o la invierte, como un espejo (negativo). Donde se anula, <span class="math">T</span> aplasta los rectangulitos sobre segmentos, y el teorema de la función inversa del <a href="06-implicita-e-inversa.html">capítulo 6</a> deja de garantizar que <span class="math">T</span> se pueda deshacer.</p></div><figure class="fig fig-esquema" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="A la izquierda, el plano u v con un rectangulito de lados delta u y delta v. Una flecha T lo lleva al plano x y, a la derecha, donde su imagen es una pieza de bordes curvos. Sobre ella, el paralelogramo tangente de lados T sub u por delta u, en rosa, y T sub v por delta v, en verde, que la aproxima. Su área es el valor absoluto del determinante jacobiano por delta u por delta v.">
+<defs><marker id="m08d1-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d1-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">UN RECTANGULITO Y SU IMAGEN</text>
+<path d="M50.0 290.0 L290.0 290.0" class="ln" style="stroke-width:1.1" marker-end="url(#m08d1-mut)"/>
+<path d="M50.0 290.0 L50.0 60.0" class="ln" style="stroke-width:1.1" marker-end="url(#m08d1-mut)"/>
+<text x="288.0" y="306.0" class="t t-s t-m" text-anchor="end">u</text>
+<text x="58.0" y="66.0" class="t t-s t-m" text-anchor="start">v</text>
+<rect x="130.0" y="150.0" width="80.0" height="60.0" rx="0" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="170.0" y="228.0" class="t t-s" text-anchor="middle">Δu</text>
+<text x="120.0" y="184.0" class="t t-s" text-anchor="end">Δv</text>
+<circle cx="130.0" cy="210.0" r="3.5" style="fill:var(--ink)"/>
+<text x="134.0" y="272.0" class="t t-s t-m" text-anchor="start">(u₀, v₀)</text>
+<path d="M130.0 270.0 L130.0 214.0" class="ln ln-d" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="170.0" y="140.0" class="t t-s t-b" text-anchor="middle">área Δu·Δv</text>
+<path d="M305.0 180.0 L345.0 160.0 L385.0 180.0" class="" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#m08d1-ink)"/>
+<text x="345.0" y="148.0" class="t t-b" text-anchor="middle">T</text>
+<path d="M410.0 290.0 L740.0 290.0" class="ln" style="stroke-width:1.1" marker-end="url(#m08d1-mut)"/>
+<path d="M410.0 290.0 L410.0 60.0" class="ln" style="stroke-width:1.1" marker-end="url(#m08d1-mut)"/>
+<text x="738.0" y="306.0" class="t t-s t-m" text-anchor="end">x</text>
+<text x="418.0" y="66.0" class="t t-s t-m" text-anchor="start">y</text>
+<path d="M470.0 260.0 L477.5 258.4 L485.0 256.8 L492.5 254.9 L500.0 253.0 L507.5 250.9 L515.0 248.8 L522.5 246.4 L530.0 244.0 L537.5 241.4 L545.0 238.8 L552.5 235.9 L560.0 233.0 L567.5 229.9 L575.0 226.8 L582.5 223.4 L590.0 220.0 L597.5 216.4 L605.0 212.8 L612.5 208.9 L620.0 205.0 L620.0 205.0 L623.5 199.0 L627.0 193.0 L630.5 187.0 L634.0 181.0 L637.5 175.0 L641.0 169.0 L644.5 163.0 L648.0 157.0 L651.5 151.0 L655.0 145.0 L658.5 139.0 L662.0 133.0 L665.5 127.0 L669.0 121.0 L672.5 115.0 L676.0 109.0 L679.5 103.0 L683.0 97.0 L686.5 91.0 L690.0 85.0 L690.0 85.0 L681.0 88.9 L672.0 92.8 L663.0 96.4 L654.0 100.0 L645.0 103.4 L636.0 106.8 L627.0 109.9 L618.0 113.0 L609.0 115.9 L600.0 118.8 L591.0 121.4 L582.0 124.0 L573.0 126.4 L564.0 128.8 L555.0 130.9 L546.0 133.0 L537.0 134.9 L528.0 136.8 L519.0 138.4 L510.0 140.0 L510.0 140.0 L508.0 146.0 L506.0 152.0 L504.0 158.0 L502.0 164.0 L500.0 170.0 L498.0 176.0 L496.0 182.0 L494.0 188.0 L492.0 194.0 L490.0 200.0 L488.0 206.0 L486.0 212.0 L484.0 218.0 L482.0 224.0 L480.0 230.0 L478.0 236.0 L476.0 242.0 L474.0 248.0 L472.0 254.0 L470.0 260.0 Z" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<path d="M470.0 260.0 L620.0 230.0 L660.0 110.0 L510.0 140.0 L470.0 260.0" class="ln ln-d" style="fill:none;stroke:var(--muted);stroke-width:1.3"/>
+<path d="M470.0 260.0 L620.0 230.0" class="ln" style="stroke-width:2.6;stroke:var(--c-apl)" marker-end="url(#m08d1-apl)"/>
+<path d="M470.0 260.0 L510.0 140.0" class="ln" style="stroke-width:2.6;stroke:var(--good)" marker-end="url(#m08d1-good)"/>
+<circle cx="470.0" cy="260.0" r="3.5" style="fill:var(--ink)"/>
+<text x="626.0" y="248.0" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">Tᵤ·Δu</text>
+<text x="502.0" y="134.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">Tᵥ·Δv</text>
+<text x="585.0" y="228.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">pieza T(R)</text>
+<rect x="150.0" y="312.0" width="460.0" height="34.0" rx="8" class="caja"/>
+<text x="380.0" y="334.0" class="t t-b" text-anchor="middle">área de T(R) ≈ |det DT(u₀, v₀)| · Δu · Δv</text>
+</svg></div><figcaption><b>El cuadradito y su paralelogramo.</b> A la izquierda, un rectangulito de lados <span class="math">\Delta u</span> y <span class="math">\Delta v</span> en el plano <span class="math">(u,v)</span>. A la derecha, su imagen por <span class="math">T</span>, una pieza curva, y el paralelogramo tangente de lados <span class="math">T_u\,\Delta u</span> (rosa) y <span class="math">T_v\,\Delta v</span> (verde), que la aproxima. Su área es <span class="math">|\det DT|\,\Delta u\,\Delta v</span>: el jacobiano es la razón entre las dos áreas.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="cv08-ej-polar-jac"><p class="enunciado-t"><b>Ejemplo 8.3</b> <span class="nombre">(el jacobiano de las polares)</span></p><p>Con <span class="math">x=r\cos\theta</span>, <span class="math">y=r\sin\theta</span>:</p><div class="math-display">\frac{\partial(x,y)}{\partial(r,\theta)}=\det\begin{pmatrix}\cos\theta&amp;-r\sin\theta\\\sin\theta&amp;r\cos\theta\end{pmatrix}=r\cos^2\theta+r\sin^2\theta=r .</div><p>El factor de área es <span class="math">r</span>: la pizza en fórmula. En el origen (<span class="math">r=0</span>) se anula, porque todo el segmento <span class="math">r=0</span> del plano <span class="math">(r,\theta)</span> va a parar a un solo punto.</p></div><div class="prose"><p>Si <span class="math">T</span> tiene inversa diferenciable, la regla de la cadena del <a href="04-gradiente-y-regla-de-la-cadena.html">capítulo 4</a> da <span class="math">DT^{-1}=(DT)^{-1}</span>, y por lo tanto</p><div class="math-display" id="eq:cv08-inverso">\frac{\partial(u,v)}{\partial(x,y)}=\frac{1}{\dfrac{\partial(x,y)}{\partial(u,v)}} .\tag{8.1}</div><p>Es útil cuando la sustitución viene dada al revés, con <span class="math">u</span> y <span class="math">v</span> en función de <span class="math">x</span> e <span class="math">y</span>.</p></div></section>
+<section><h2>Coordenadas polares</h2><div class="enunciado enunciado-definicion" id="cv08-polares"><p class="enunciado-t"><b>Definición 8.4</b> <span class="nombre">(coordenadas polares)</span></p><p>Las <b>coordenadas polares</b> (<i>polar coordinates</i>) de un punto <span class="math">(x,y)</span> son su distancia al origen <span class="math">r\ge0</span> y el ángulo <span class="math">\theta</span> que forma con el eje <span class="math">x</span> positivo:</p><div class="math-display">x=r\cos\theta,\qquad y=r\sin\theta,\qquad r^2=x^2+y^2 .</div><p>Una <b>región polar</b> es <span class="math">D=\{(r\cos\theta,r\sin\theta):\alpha\le\theta\le\beta,\ g_1(\theta)\le r\le g_2(\theta)\}</span>, con <span class="math">0\le\beta-\alpha\le2\pi</span>.</p></div><div class="prose"><p>El rectangulito <span class="math">[r,r+\Delta r]\times[\theta,\theta+\Delta\theta]</span> se convierte en una pieza de anillo. Su área exacta es la diferencia de dos sectores circulares:</p><div class="math-display" id="eq:cv08-celda">\frac{(r+\Delta r)^2-r^2}{2}\,\Delta\theta=\Bigl(r+\frac{\Delta r}{2}\Bigr)\Delta r\,\Delta\theta .\tag{8.2}</div><p>Es exactamente el radio medio por <span class="math">\Delta r\,\Delta\theta</span>, el jacobiano <span class="math">r</span> evaluado en el centro de la celda. Con eso, las sumas de Riemann sobre la cuadrícula polar convergen a la integral con el factor <span class="math">r</span>.</p></div><div class="enunciado enunciado-teorema" id="cv08-tpolar"><p class="enunciado-t"><b>Teorema 8.5</b> <span class="nombre">(integral doble en polares)</span></p><p>Si <span class="math">f</span> es continua en la región polar <span class="math">D</span>, con <span class="math">g_1</span> y <span class="math">g_2</span> continuas,</p><div class="math-display" id="eq:cv08-polar">\iint_Df\,dA=\int_\alpha^\beta\int_{g_1(\theta)}^{g_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta .\tag{8.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cv08-tpolar">Teorema 8.5</a></summary><p>Se hace para el rectángulo polar <span class="math">g_1=a</span>, <span class="math">g_2=b</span>; el caso general es igual, con la región extendida por cero como en el <a href="07-integrales-multiples.html">capítulo 7</a>. Se parte <span class="math">[a,b]\times[\alpha,\beta]</span> en celdas de lados <span class="math">\Delta r_i</span> y <span class="math">\Delta\theta_j</span>; sus imágenes son piezas de anillo <span class="math">D_{ij}</span> que cubren <span class="math">D</span> sin solaparse (salvo bordes, de área cero). En cada pieza se toma el punto <span class="math">(\bar r_i\cos\bar\theta_j,\bar r_i\sin\bar\theta_j)</span>, con <span class="math">\bar r_i</span> el radio medio. Por <a class="ref" href="#eq:cv08-celda">(8.2)</a>, el área de <span class="math">D_{ij}</span> es exactamente <span class="math">\bar r_i\,\Delta r_i\,\Delta\theta_j</span>, así que</p><div class="math-display">\sum_{i,j}f(\bar r_i\cos\bar\theta_j,\bar r_i\sin\bar\theta_j)\,\text{área}(D_{ij})=\sum_{i,j}f(\bar r_i\cos\bar\theta_j,\bar r_i\sin\bar\theta_j)\,\bar r_i\,\Delta r_i\,\Delta\theta_j .</div><p>El lado izquierdo es una suma de Riemann de <span class="math">\iint_Df\,dA</span> para una partición de <span class="math">D</span> en piezas de diámetro pequeño, y el derecho es una suma de Riemann de la función continua <span class="math">f(r\cos\theta,r\sin\theta)\,r</span> en el rectángulo. Al refinar, por la continuidad uniforme de <span class="math">f</span> en el compacto <span class="math">D</span>, el izquierdo tiende a <span class="math">\iint_Df\,dA</span> y el derecho, por Fubini, a la integral iterada. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="A la izquierda, la cuadrícula del plano r theta, con r de 0 a 2 y theta de 0 a dos pi, en cuatro columnas y ocho filas iguales; una celda está resaltada. A la derecha, su imagen en el plano x y: un disco de radio 2 partido en cuatro anillos y ocho porciones. La celda resaltada es una pieza de anillo con lado radial delta r y arco r por delta theta. Su área es r por delta r por delta theta, con r el radio medio. Las celdas exteriores son más grandes.">
+<defs><marker id="m08d2-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d2-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">LA CUADRÍCULA POLAR: IGUALES A LA IZQUIERDA, DISTINTAS A LA DERECHA</text>
+<path d="M60.0 320.0 L310.0 320.0" class="ln" style="stroke-width:1.1" marker-end="url(#m08d2-mut)"/>
+<path d="M60.0 320.0 L60.0 50.0" class="ln" style="stroke-width:1.1" marker-end="url(#m08d2-mut)"/>
+<text x="308.0" y="336.0" class="t t-s t-m" text-anchor="end">r</text>
+<text x="68.0" y="56.0" class="t t-s t-m" text-anchor="start">θ</text>
+<path d="M60.0 320.0 L60.0 60.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<text x="60.0" y="336.0" class="t t-s t-m" text-anchor="middle">0</text>
+<path d="M115.0 320.0 L115.0 60.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<text x="115.0" y="336.0" class="t t-s t-m" text-anchor="middle">0,5</text>
+<path d="M170.0 320.0 L170.0 60.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<text x="170.0" y="336.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M225.0 320.0 L225.0 60.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<text x="225.0" y="336.0" class="t t-s t-m" text-anchor="middle">1,5</text>
+<path d="M280.0 320.0 L280.0 60.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<text x="280.0" y="336.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M60.0 320.0 L280.0 320.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M60.0 287.5 L280.0 287.5" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M60.0 255.0 L280.0 255.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M60.0 222.5 L280.0 222.5" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M60.0 190.0 L280.0 190.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M60.0 157.5 L280.0 157.5" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M60.0 125.0 L280.0 125.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M60.0 92.5 L280.0 92.5" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M60.0 60.0 L280.0 60.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<text x="54.0" y="64.0" class="t t-s t-m" text-anchor="end">2π</text>
+<text x="54.0" y="194.0" class="t t-s t-m" text-anchor="end">π</text>
+<rect x="170.0" y="255.0" width="55.0" height="32.5" rx="0" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="197.5" y="275.2" class="t t-s t-b" text-anchor="middle">ΔrΔθ</text>
+<rect x="60.0" y="255.0" width="55.0" height="32.5" rx="0" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="87.5" y="275.2" class="t t-s t-b" text-anchor="middle">ΔrΔθ</text>
+<path d="M310.0 190.0 L350.0 175.0 L390.0 190.0" class="" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#m08d2-ink)"/>
+<text x="350.0" y="163.0" class="t t-s" text-anchor="middle">x = r cos θ</text>
+<text x="350.0" y="212.0" class="t t-s" text-anchor="middle">y = r sen θ</text>
+<circle cx="560.0" cy="195.0" r="37.5" class="" style="fill:none;stroke:var(--muted);stroke-width:0.8"/>
+<circle cx="560.0" cy="195.0" r="75.0" class="" style="fill:none;stroke:var(--muted);stroke-width:0.8"/>
+<circle cx="560.0" cy="195.0" r="112.5" class="" style="fill:none;stroke:var(--muted);stroke-width:0.8"/>
+<circle cx="560.0" cy="195.0" r="150.0" class="" style="fill:none;stroke:var(--muted);stroke-width:0.8"/>
+<path d="M560.0 195.0 L710.0 195.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M560.0 195.0 L666.1 88.9" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M560.0 195.0 L560.0 45.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M560.0 195.0 L453.9 88.9" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M560.0 195.0 L410.0 195.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M560.0 195.0 L453.9 301.1" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M560.0 195.0 L560.0 345.0" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M560.0 195.0 L666.1 301.1" class="ln" style="stroke-width:0.8;stroke:var(--muted)"/>
+<path d="M613.0 142.0 L610.9 139.9 L608.7 138.0 L606.4 136.1 L604.1 134.3 L601.7 132.6 L599.2 131.1 L596.6 129.6 L594.0 128.2 L591.4 126.9 L588.7 125.7 L586.0 124.6 L583.2 123.7 L580.4 122.8 L577.5 122.1 L574.6 121.4 L571.7 120.9 L568.8 120.5 L565.9 120.2 L562.9 120.1 L560.0 120.0 L560.0 82.5 L564.4 82.6 L568.8 82.8 L573.2 83.3 L577.6 83.9 L581.9 84.7 L586.3 85.6 L590.5 86.7 L594.8 88.0 L598.9 89.5 L603.1 91.1 L607.1 92.8 L611.1 94.8 L615.0 96.8 L618.8 99.1 L622.5 101.5 L626.1 104.0 L629.6 106.7 L633.1 109.5 L636.4 112.4 L639.5 115.5 Z" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<path d="M560.0 195.0 L586.5 168.5 L585.5 167.5 L584.4 166.5 L583.2 165.6 L582.0 164.7 L580.8 163.8 L579.6 163.0 L578.3 162.3 L577.0 161.6 L575.7 160.9 L574.4 160.4 L573.0 159.8 L571.6 159.3 L570.2 158.9 L568.8 158.5 L567.3 158.2 L565.9 158.0 L564.4 157.8 L562.9 157.6 L561.5 157.5 L560.0 157.5 Z" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="611.1" y="89.1" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">r·Δθ</text>
+<text x="630.3" y="144.7" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">Δr</text>
+<text x="560.0" y="368.0" class="t t-s t-b" text-anchor="middle">área = r·Δr·Δθ   (r = radio medio)</text>
+</svg></div><figcaption><b>La celda polar.</b> A la izquierda, la cuadrícula del plano <span class="math">(r,\theta)</span>: todas las celdas iguales. A la derecha, su imagen en el plano <span class="math">(x,y)</span>: anillos y porciones. La celda resaltada tiene lados <span class="math">\Delta r</span> (radial) y <span class="math">r\,\Delta\theta</span> (el arco), y su área es <span class="math">r\,\Delta r\,\Delta\theta</span>, exacta si <span class="math">r</span> es el radio medio. Las celdas de afuera son más grandes en proporción a <span class="math">r</span>.</figcaption></figure><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una cuadrícula polar se lleva a un rectángulo: mira cómo el área de cada celda crece con r</h3></div><p class="hint">Elige cuántos anillos y cuántas porciones tiene la cuadrícula, y mueve los deslizadores del anillo y de la porción para elegir una celda. A la izquierda (arriba en el celular), el rectángulo del plano <span class="math">(r,\theta)</span>, donde todas las celdas miden <span class="math">\Delta r\,\Delta\theta</span>; a la derecha, su imagen en el plano <span class="math">(x,y)</span>, con las celdas coloreadas según su área. La lectura compara el área exacta de la celda elegida con <span class="math">r\,\Delta r\,\Delta\theta</span>, evaluado en el radio medio, en el de adentro y en el de afuera.</p><style>
+[id="08-lab-1"] canvas{max-width:760px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Anillos (divisiones de r) <output id="v8a-nr-o"></output><input id="v8a-nr" type="range" min="2" max="10" step="1" value="4"></label>
+  <label class="ctl">Porciones (divisiones de θ) <output id="v8a-nt-o"></output><input id="v8a-nt" type="range" min="4" max="24" step="1" value="8"></label>
+  <label class="ctl">Anillo de la celda elegida <output id="v8a-i-o"></output><input id="v8a-i" type="range" min="1" max="4" step="1" value="3"></label>
+  <label class="ctl">Porción de la celda elegida <output id="v8a-j-o"></output><input id="v8a-j" type="range" min="1" max="8" step="1" value="2"></label>
+</div>
+<canvas id="v8a-cv" role="img" aria-label="A la izquierda o arriba, el rectángulo del plano r theta, con r de 0 a 2 y theta de 0 a dos pi, partido en celdas iguales; la celda elegida está resaltada. A la derecha o abajo, su imagen en el plano x y: un disco de radio 2 partido en anillos y porciones, con cada celda coloreada más intensa cuanto mayor es su área, y la celda elegida resaltada."></canvas>
+<p class="hint">Mueve la celda elegida del centro hacia la orilla: en el plano (r, θ) no cambia de tamaño, en el plano (x, y) crece en proporción a su radio medio.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>la celda elegida</span><span><i style="background:var(--accent)"></i>más intensa = más área</span></div>
+<div class="readout texto" id="v8a-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="cv08-ej-sierra-disco"><p class="enunciado-t"><b>Ejemplo 8.6</b> <span class="nombre">(la roca dentro del sendero del mirador)</span></p><p>Con <span class="math">x=r\cos\theta</span>, <span class="math">y=r\sin\theta</span>, el relieve es <span class="math">h=3+2x^2-y^2-x^4=3+2r^2\cos^2\theta-r^2\sin^2\theta-r^4\cos^4\theta</span>. Como <span class="math">\int_0^{2\pi}\cos^2\theta\,d\theta=\int_0^{2\pi}\sin^2\theta\,d\theta=\pi</span> e <span class="math">\int_0^{2\pi}\cos^4\theta\,d\theta=\frac{3\pi}{4}</span>,</p><div class="math-display">\iint_{x^2+y^2\le1}h\,dA=\int_0^1\Bigl(6\pi r+2\pi r^3-\pi r^3-\tfrac{3\pi}{4}r^5\Bigr)dr=3\pi+\frac{\pi}{2}-\frac{\pi}{4}-\frac{\pi}{8}=\frac{25\pi}{8}\approx9{,}817\ \text{km}^2\cdot\text{hm}.</div><p>Como 1 km²·hm son <span class="math">10^8</span> m³, dentro del sendero hay unos <span class="math">0{,}98</span> km³ de sierra sobre el nivel cero. El disco (área <span class="math">\pi\approx3{,}14</span>) es más chico que el cuadrado del capítulo 7 (área 4), y por eso le toca menos que los <span class="math">188/15\approx12{,}533</span> de allí. La altura media dentro del sendero es <span class="math">\frac{25\pi/8}{\pi}=\frac{25}{8}=3{,}125</span> hm.</p></div><div class="prose"><p>Las polares convienen cuando la región tiene círculos, anillos o sectores en su borde, o cuando la función depende de <span class="math">x^2+y^2</span>. No convienen para un rectángulo: sus lados en polares son <span class="math">r=a/\cos\theta</span>, más feos que en cartesianas.</p></div><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 490" role="img" aria-label="Diagrama de decisión para elegir coordenadas. Primera pregunta: si el borde son dos pares de curvas g igual constante y k igual constante, usar la sustitución u igual g, v igual k. Si no, segunda pregunta: si hay simetría alrededor de un punto del plano, como x al cuadrado más y al cuadrado, discos o sectores, usar polares con dA igual r dr d theta. Si no, tercera: en el espacio con simetría alrededor de un eje, cilíndricas con dV igual r dr d theta dz. Si no, cuarta: simetría alrededor de un punto, como bolas y conos con vértice en el centro, esféricas con dV igual rho cuadrado seno de phi. Si no, cartesianas y Fubini.">
+<defs><marker id="m08d3-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d3-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d3-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">QUÉ COORDENADAS ELEGIR</text>
+<rect x="40.0" y="42.0" width="330.0" height="40.0" rx="8" class="caja"/>
+<text x="205.0" y="67.0" class="t t-b" text-anchor="middle">La región D y la función f</text>
+<path d="M205.0 82.0 L205.0 102.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<rect x="40.0" y="104.0" width="330.0" height="56.0" rx="8" class="caja"/>
+<text x="205.0" y="127.0" class="t t-s" text-anchor="middle">¿El borde son dos pares de curvas</text>
+<text x="205.0" y="145.0" class="t t-s" text-anchor="middle">g = c₁, c₂ y k = c₃, c₄?</text>
+<rect x="450.0" y="106.0" width="290.0" height="52.0" rx="8" class="c-tra"/>
+<text x="595.0" y="127.0" class="t t-s t-b" text-anchor="middle">Sustitución u = g, v = k</text>
+<text x="595.0" y="146.0" class="t t-s t-mono" text-anchor="middle">factor 1/|∂(u,v)/∂(x,y)|</text>
+<path d="M370.0 132.0 L448.0 132.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<text x="409.0" y="126.0" class="t t-s t-m" text-anchor="middle">sí</text>
+<path d="M205.0 160.0 L205.0 184.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<text x="214.0" y="176.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="40.0" y="186.0" width="330.0" height="56.0" rx="8" class="caja"/>
+<text x="205.0" y="209.0" class="t t-s" text-anchor="middle">¿Simetría alrededor de un punto</text>
+<text x="205.0" y="227.0" class="t t-s" text-anchor="middle">del plano: x² + y², discos, sectores?</text>
+<rect x="450.0" y="188.0" width="290.0" height="52.0" rx="8" class="c-red"/>
+<text x="595.0" y="209.0" class="t t-s t-b" text-anchor="middle">Polares</text>
+<text x="595.0" y="228.0" class="t t-s t-mono" text-anchor="middle">dA = r dr dθ</text>
+<path d="M370.0 214.0 L448.0 214.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<text x="409.0" y="208.0" class="t t-s t-m" text-anchor="middle">sí</text>
+<path d="M205.0 242.0 L205.0 266.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<text x="214.0" y="258.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="40.0" y="268.0" width="330.0" height="56.0" rx="8" class="caja"/>
+<text x="205.0" y="291.0" class="t t-s" text-anchor="middle">En el espacio, ¿simetría alrededor</text>
+<text x="205.0" y="309.0" class="t t-s" text-anchor="middle">de un eje: cilindros, paraboloides?</text>
+<rect x="450.0" y="270.0" width="290.0" height="52.0" rx="8" class="c-enl"/>
+<text x="595.0" y="291.0" class="t t-s t-b" text-anchor="middle">Cilíndricas</text>
+<text x="595.0" y="310.0" class="t t-s t-mono" text-anchor="middle">dV = r dr dθ dz</text>
+<path d="M370.0 296.0 L448.0 296.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<text x="409.0" y="290.0" class="t t-s t-m" text-anchor="middle">sí</text>
+<path d="M205.0 324.0 L205.0 348.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<text x="214.0" y="340.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="40.0" y="350.0" width="330.0" height="56.0" rx="8" class="caja"/>
+<text x="205.0" y="373.0" class="t t-s" text-anchor="middle">¿Simetría alrededor de un punto:</text>
+<text x="205.0" y="391.0" class="t t-s" text-anchor="middle">bolas, conos con vértice en el centro?</text>
+<rect x="450.0" y="352.0" width="290.0" height="52.0" rx="8" class="c-apl"/>
+<text x="595.0" y="373.0" class="t t-s t-b" text-anchor="middle">Esféricas</text>
+<text x="595.0" y="392.0" class="t t-s t-mono" text-anchor="middle">dV = ρ² sen φ dρ dθ dφ</text>
+<path d="M370.0 378.0 L448.0 378.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<text x="409.0" y="372.0" class="t t-s t-m" text-anchor="middle">sí</text>
+<path d="M205.0 406.0 L205.0 430.0" class="ln" style="stroke-width:1.4" marker-end="url(#m08d3-mut)"/>
+<text x="214.0" y="422.0" class="t t-s t-m" text-anchor="start">no</text>
+<rect x="40.0" y="432.0" width="330.0" height="40.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="205.0" y="457.0" class="t t-s t-b" text-anchor="middle">Cartesianas y Fubini (cap. 7)</text>
+</svg></div><figcaption><b>Qué coordenadas elegir.</b> Un diagrama de decisión. Si la región o la función tienen simetría alrededor de un punto en el plano (<span class="math">x^2+y^2</span>, discos, sectores), polares. En el espacio, simetría alrededor de un eje (cilindros, paraboloides de revolución), cilíndricas; alrededor de un punto (bolas, conos con vértice en el centro), esféricas. Si el borde está formado por dos pares de rectas paralelas, una sustitución lineal que lleve el paralelogramo a un rectángulo. Si nada de eso, cartesianas y Fubini.</figcaption></figure></section>
+<section><h2>La integral de Gauss: ∫ e^(−x²) dx = √π</h2><div class="prose"><p>La función <span class="math">e^{-x^2}</span>, la <b>campana de Gauss</b> (<i>Gaussian</i>), no tiene primitiva elemental (<a href="https://aaramirez.github.io/mate-calculo/10-tecnicas-de-integracion.html" target="_blank" rel="noopener">técnicas de integración</a>): no hay fórmula con funciones conocidas cuya derivada sea <span class="math">e^{-x^2}</span>. Aun así, su integral sobre toda la recta se calcula exactamente, con un truco que pasa por dos dimensiones. Abraham de Moivre encontró integrales de este tipo en 1733 y Gauss publicó el valor en 1809; la idea de elevar al cuadrado y pasar a polares se remonta a Poisson.</p><p>La idea: el cuadrado de la integral es una integral doble de <span class="math">e^{-x^2}e^{-y^2}=e^{-(x^2+y^2)}</span>, que en polares es una campana girada alrededor del eje <span class="math">z</span>, y ahí el factor <span class="math">r</span> del jacobiano aporta justo la derivada de <span class="math">-r^2/2</span> que faltaba.</p></div><div class="enunciado enunciado-teorema" id="cv08-gauss"><p class="enunciado-t"><b>Teorema 8.7</b> <span class="nombre">(integral de Gauss)</span></p><div class="math-display" id="eq:cv08-gauss">\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt\pi .\tag{8.4}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cv08-gauss">Teorema 8.7</a></summary><p>La integral impropia converge, porque <span class="math">0&lt;e^{-x^2}\le e^{1-2|x|}</span> (equivale a <span class="math">(|x|-1)^2\ge0</span>). Sea <span class="math">I(R)=\int_{-R}^Re^{-x^2}dx</span>, creciente en <span class="math">R</span> y con límite <span class="math">I</span>. Sea <span class="math">Q_R=[-R,R]^2</span> y <span class="math">D_R</span> el disco de radio <span class="math">R</span>. Por Fubini, como el integrando se separa,</p><div class="math-display">\iint_{Q_R}e^{-(x^2+y^2)}dA=\int_{-R}^Re^{-x^2}dx\int_{-R}^Re^{-y^2}dy=I(R)^2 .</div><p>Por <a class="ref" href="#eq:cv08-polar">(8.3)</a>, para cualquier radio <span class="math">\varrho</span>,</p><div class="math-display">\iint_{D_\varrho}e^{-(x^2+y^2)}dA=\int_0^{2\pi}\int_0^{\varrho}e^{-r^2}\,r\,dr\,d\theta=2\pi\Bigl[-\tfrac12e^{-r^2}\Bigr]_0^{\varrho}=\pi\bigl(1-e^{-\varrho^2}\bigr).</div><p>El disco <span class="math">D_R</span> está dentro del cuadrado <span class="math">Q_R</span>, que está dentro del disco <span class="math">D_{R\sqrt2}</span>. Como el integrando es positivo,</p><div class="math-display">\pi\bigl(1-e^{-R^2}\bigr)\le I(R)^2\le\pi\bigl(1-e^{-2R^2}\bigr).</div><p>Cuando <span class="math">R\to\infty</span>, los dos extremos tienden a <span class="math">\pi</span>, así que <span class="math">I^2=\pi</span>, y como <span class="math">I&gt;0</span>, <span class="math">I=\sqrt\pi</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Un disco verde de radio R dentro de un cuadrado azul de lado 2R, que a su vez está dentro de un disco naranja de radio R por raíz de 2, todos centrados en el origen. A la derecha, las tres integrales de e elevado a menos x cuadrado menos y cuadrado: en el disco chico pi por uno menos e a la menos R cuadrado; en el cuadrado, el cuadrado de la integral de una variable; en el disco grande pi por uno menos e a la menos 2 R cuadrado. Para R igual 1: 1,986, 2,231 y 2,716. Para R igual 2: 3,084, 3,112 y 3,141. Las tres tienden a pi.">
+<defs><marker id="m08d4-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d4-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">EL SÁNDWICH DE GAUSS: DISCO ⊂ CUADRADO ⊂ DISCO MAYOR</text>
+<circle cx="180.0" cy="195.0" r="141.4" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<rect x="80.0" y="95.0" width="200.0" height="200.0" rx="0" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<circle cx="180.0" cy="195.0" r="100.0" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<path d="M5.0 195.0 L355.0 195.0" class="ln" style="stroke-width:0.9;stroke:var(--muted)"/>
+<path d="M180.0 360.0 L180.0 30.0" class="ln" style="stroke-width:0.9;stroke:var(--muted)"/>
+<path d="M180.0 195.0 L250.7 124.3" class="ln" style="stroke-width:1.8;stroke:var(--good)" marker-end="url(#m08d4-good)"/>
+<text x="202.0" y="159.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">R</text>
+<path d="M180.0 195.0 L80.0 295.0" class="ln" style="stroke-width:1.8;stroke:var(--warm)" marker-end="url(#m08d4-warm)"/>
+<text x="118.0" y="237.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">R√2</text>
+<text x="276.0" y="111.0" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">[−R, R]²</text>
+<rect x="380.0" y="50.0" width="365.0" height="290.0" rx="10" class="caja"/>
+<text x="398.0" y="78.0" class="t t-s t-b" text-anchor="start">∬ e^(−x²−y²) dA sobre…</text>
+<text x="398.0" y="106.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">disco de radio R</text>
+<text x="530.0" y="106.0" class="t t-s t-mono" text-anchor="start">π(1 − e^(−R²))</text>
+<text x="398.0" y="130.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">cuadrado</text>
+<text x="530.0" y="130.0" class="t t-s t-mono" text-anchor="start">(∫ de −R a R de e^(−x²) dx)²</text>
+<text x="398.0" y="154.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">disco de radio R√2</text>
+<text x="530.0" y="154.0" class="t t-s t-mono" text-anchor="start">π(1 − e^(−2R²))</text>
+<path d="M394.0 172.0 L730.0 172.0" class="ln" style="stroke-width:1"/>
+<text x="398.0" y="194.0" class="t t-s t-b" text-anchor="start">R</text>
+<text x="500.0" y="194.0" class="t t-s t-b" text-anchor="middle">disco</text>
+<text x="585.0" y="194.0" class="t t-s t-b" text-anchor="middle">cuadrado</text>
+<text x="670.0" y="194.0" class="t t-s t-b" text-anchor="middle">disco grande</text>
+<text x="398.0" y="220.0" class="t t-s t-mono" text-anchor="start">1</text>
+<text x="500.0" y="220.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">1,986</text>
+<text x="585.0" y="220.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">2,231</text>
+<text x="670.0" y="220.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">2,716</text>
+<text x="398.0" y="244.0" class="t t-s t-mono" text-anchor="start">2</text>
+<text x="500.0" y="244.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--good)">3,084</text>
+<text x="585.0" y="244.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">3,112</text>
+<text x="670.0" y="244.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">3,141</text>
+<text x="562.0" y="284.0" class="t t-s" text-anchor="middle">Las tres tienden a π ≈ 3,1416,</text>
+<text x="562.0" y="304.0" class="t t-s t-b" text-anchor="middle">así que (∫ e^(−x²) dx)² = π.</text>
+</svg></div><figcaption><b>El sándwich de Gauss.</b> El disco de radio <span class="math">R</span> (verde) cabe en el cuadrado <span class="math">[-R,R]^2</span> (azul), que cabe en el disco de radio <span class="math">R\sqrt2</span> (naranja). La integral de <span class="math">e^{-(x^2+y^2)}</span> en el cuadrado es el cuadrado de la integral de una variable; en los discos se calcula en polares. Las tres cantidades aparecen a la derecha para <span class="math">R=1</span>: <span class="math">1{,}986\le2{,}231\le2{,}716</span>, y para <span class="math">R=2</span> ya están las tres a menos de <span class="math">0{,}06</span> de <span class="math">\pi</span>.</figcaption></figure><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El truco de Gauss: eleva la integral al cuadrado y mira la campana girar en coordenadas polares</h3></div><p class="hint">El perfil <span class="math">z=e^{-x^2}</span> está dibujado en el plano <span class="math">xz</span>. Mueve «Barrido» (o pulsa «Girar el perfil») y mira el perfil dar la vuelta alrededor del eje <span class="math">z</span> hasta formar la campana <span class="math">z=e^{-(x^2+y^2)}</span>. Con el deslizador <span class="math">R</span> cambias el disco y el cuadrado sobre los que se integra. La lectura da las tres integrales del sándwich, la integral de una variable en <span class="math">[-R,R]</span> y su cuadrado. Arrastra sobre la figura para girar la vista.</p><style>
+[id="08-lab-2"] canvas{max-width:620px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">Barrido: cuánto giró el perfil <output id="v8b-a-o"></output><input id="v8b-a" type="range" min="0" max="360" step="5" value="120"></label>
+  <label class="ctl">Radio R del disco y semilado del cuadrado <output id="v8b-R-o"></output><input id="v8b-R" type="range" min="0.2" max="2" step="0.1" value="1"></label>
+  <label class="ctl">Girar la vista <output id="v8b-g-o"></output><input id="v8b-g" type="range" min="-180" max="180" step="1" value="-35"></label>
+</div>
+<div class="btns"><button type="button" id="v8b-play" aria-pressed="false">Girar el perfil</button><button type="button" id="v8b-todo">Campana completa</button></div>
+<canvas id="v8b-cv" role="img" aria-label="Vista en tres dimensiones de la campana z igual e elevado a menos x cuadrado menos y cuadrado, formada al girar el perfil z igual e elevado a menos x cuadrado alrededor del eje z. Sobre el plano x y se dibujan el disco de radio R en verde, el cuadrado de lado 2R en azul y el disco de radio R por raíz de 2 en naranja. Se puede girar arrastrando."></canvas>
+<p class="hint">Arrastra sobre la figura para girar la vista (o usa el deslizador «Girar la vista»). Con R = 2 los tres números del sándwich ya casi coinciden con π. La altura se dibuja ampliada 2 veces.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>perfil z = e^(−x²)</span><span><i style="background:var(--accent)"></i>la campana barrida y el cuadrado [−R, R]²</span><span><i style="background:var(--good)"></i>disco de radio R</span><span><i style="background:var(--c-tra)"></i>disco de radio R√2</span></div>
+<div class="readout texto" id="v8b-out" aria-live="polite"></div></div><div class="prose"><p>Dividiendo por <span class="math">\sqrt{2\pi}</span> y cambiando <span class="math">x</span> por <span class="math">x/\sqrt2</span> sale que <span class="math">\frac{1}{\sqrt{2\pi}}e^{-x^2/2}</span> integra 1: es la densidad de la <b>distribución normal</b> (<i>normal distribution</i>), que se estudia en <a href="https://aaramirez.github.io/mate-probabilidad/temario.html" target="_blank" rel="noopener">Probabilidad</a>. Sin el teorema de Gauss no se sabría con qué constante normalizarla.</p></div></section>
+<section><h2>Coordenadas cilíndricas y esféricas</h2><div class="prose"><p>En el espacio hay dos generalizaciones de las polares, según la simetría del sólido.</p></div><div class="enunciado enunciado-definicion" id="cv08-cilindricas"><p class="enunciado-t"><b>Definición 8.8</b> <span class="nombre">(coordenadas cilíndricas)</span></p><p>Las <b>coordenadas cilíndricas</b> (<i>cylindrical coordinates</i>) <span class="math">(r,\theta,z)</span> son las polares en el plano <span class="math">xy</span> más la altura:</p><div class="math-display">x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z,\qquad \frac{\partial(x,y,z)}{\partial(r,\theta,z)}=r,\qquad dV=r\,dr\,d\theta\,dz .</div></div><div class="prose"><p>El jacobiano es el mismo <span class="math">r</span> de las polares, porque la matriz <span class="math">3\times3</span> tiene un 1 en la esquina de <span class="math">z</span> y ceros en el resto de su fila y su columna. El ladrillo cilíndrico tiene lados <span class="math">\Delta r</span>, <span class="math">r\,\Delta\theta</span> y <span class="math">\Delta z</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="A la izquierda, ejes x, y, z y un punto P. Su sombra en el plano x y está a distancia r del eje z y forma un ángulo theta con el eje x; P está a altura z sobre la sombra. A la derecha, el ladrillo cilíndrico: una pieza de anillo de grosor delta r, arco r delta theta y altura delta z, con volumen r delta r delta theta delta z.">
+<defs><marker id="m08d5-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d5-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d5-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">COORDENADAS CILÍNDRICAS (r, θ, z)</text>
+<path d="M190.0 195.0 L268.4 267.2" class="ln" style="stroke-width:1.1;stroke:var(--muted)" marker-end="url(#m08d5-mut)"/>
+<text x="276.2" y="278.4" class="t t-s t-b t-m" text-anchor="middle">x</text>
+<path d="M190.0 195.0 L317.9 150.7" class="ln" style="stroke-width:1.1;stroke:var(--muted)" marker-end="url(#m08d5-mut)"/>
+<text x="330.7" y="150.3" class="t t-s t-b t-m" text-anchor="middle">y</text>
+<path d="M190.0 195.0 L190.0 71.2" class="ln" style="stroke-width:1.1;stroke:var(--muted)" marker-end="url(#m08d5-mut)"/>
+<text x="190.0" y="62.8" class="t t-s t-b t-m" text-anchor="middle">z</text>
+<path d="M190.0 195.0 L299.2 202.5" class="" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M299.2 202.5 L299.2 120.0" class="" style="fill:none;stroke:var(--good);stroke-width:2.2"/>
+<path d="M190.0 195.0 L299.2 120.0" class="ln ln-d" style="fill:none;stroke:var(--muted);stroke-width:1"/>
+<path d="M213.5 216.7 L215.2 216.0 L216.9 215.4 L218.5 214.7 L220.0 213.9 L221.5 213.2 L222.9 212.3 L224.2 211.5 L225.5 210.6 L226.7 209.7 L227.9 208.7 L228.9 207.8 L229.9 206.8 L230.8 205.7 L231.6 204.7 L232.3 203.6 L233.0 202.5 L233.5 201.4 L234.0 200.3 L234.4 199.2 L234.7 198.1" class="" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#m08d5-warm)"/>
+<path d="M247.5 248.0 L257.0 244.3 L265.7 240.0 L273.7 235.3 L280.7 230.2 L286.7 224.6 L291.6 218.8 L295.5 212.6 L298.2 206.3 L299.7 199.9 L300.0 193.4 L299.1 186.9 L297.0 180.5 L293.7 174.3 L289.3 168.2 L283.8 162.5 L277.3 157.2 L269.8 152.2 L261.4 147.8 L252.3 143.8 L242.5 140.4 L232.1 137.6 L221.2 135.4 L210.0 133.9 L198.6 133.1 L187.1 132.9 L175.6 133.4 L164.3 134.6 L153.3 136.5 L142.6 138.9 L132.5 142.0 L123.0 145.7 L114.3 150.0 L106.3 154.7 L99.3 159.8 L93.3 165.4 L88.4 171.2 L84.5 177.4 L81.8 183.7 L80.3 190.1 L80.0 196.6 L80.9 203.1 L83.0 209.5 L86.3 215.7 L90.7 221.8 L96.2 227.5 L102.7 232.8 L110.2 237.8 L118.6 242.2 L127.7 246.2 L137.5 249.6 L147.9 252.4 L158.8 254.6 L170.0 256.1 L181.4 256.9 L192.9 257.1 L204.4 256.6 L215.7 255.4 L226.7 253.5 L237.4 251.1 L247.5 248.0" class="ln ln-d" style="fill:none;stroke:var(--muted);stroke-width:0.8"/>
+<circle cx="299.2" cy="120.0" r="4.5" style="fill:var(--ink)"/>
+<circle cx="299.2" cy="202.5" r="3" style="fill:var(--muted)"/>
+<text x="307.2" y="114.0" class="t t-b" text-anchor="start">P</text>
+<text x="242.6" y="190.7" class="t t-b" text-anchor="middle" style="fill:var(--accent)">r</text>
+<text x="307.2" y="142.1" class="t t-b" text-anchor="start" style="fill:var(--good)">z</text>
+<text x="240.5" y="227.3" class="t t-b" text-anchor="middle" style="fill:var(--warm)">θ</text>
+<rect x="40.0" y="300.0" width="300.0" height="46.0" rx="8" class="caja"/>
+<text x="190.0" y="320.0" class="t t-s t-mono" text-anchor="middle">x = r cos θ,  y = r sen θ,  z = z</text>
+<text x="190.0" y="338.0" class="t t-s t-m" text-anchor="middle">r = distancia al eje z</text>
+<path d="M530.2 218.3 L533.3 216.0 L536.2 213.7 L539.0 211.3 L541.6 208.8 L544.1 206.3 L546.3 203.7 L548.5 201.1 L550.4 198.4 L552.1 195.7 L553.7 193.0 L555.1 190.2 L556.3 187.4 L557.4 184.6 L558.2 181.7 L558.8 178.9 L559.3 176.0 L644.1 179.4 L643.3 184.1 L642.3 188.7 L640.9 193.3 L639.3 197.9 L637.3 202.4 L635.0 206.9 L632.5 211.4 L629.6 215.8 L626.5 220.1 L623.0 224.4 L619.3 228.6 L615.3 232.7 L611.1 236.7 L606.6 240.6 L601.8 244.4 L596.7 248.1 Z" class="" style="fill:var(--accent-soft);fill-opacity:0.6;stroke:var(--muted);stroke-width:1"/>
+<path d="M596.7 248.1 L601.8 244.4 L606.6 240.6 L611.1 236.7 L615.3 232.7 L619.3 228.6 L623.0 224.4 L626.5 220.1 L629.6 215.8 L632.5 211.4 L635.0 206.9 L637.3 202.4 L639.3 197.9 L640.9 193.3 L642.3 188.7 L643.3 184.1 L644.1 179.4 L644.1 95.2 L643.3 99.9 L642.3 104.5 L640.9 109.1 L639.3 113.7 L637.3 118.3 L635.0 122.8 L632.5 127.2 L629.6 131.6 L626.5 135.9 L623.0 140.2 L619.3 144.4 L615.3 148.5 L611.1 152.5 L606.6 156.4 L601.8 160.2 L596.7 164.0 Z" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M530.2 218.3 L596.7 248.1 L596.7 164.0 L530.2 134.1 Z" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M530.2 134.1 L533.3 131.8 L536.2 129.5 L539.0 127.1 L541.6 124.6 L544.1 122.1 L546.3 119.5 L548.5 116.9 L550.4 114.2 L552.1 111.5 L553.7 108.8 L555.1 106.0 L556.3 103.2 L557.4 100.4 L558.2 97.5 L558.8 94.7 L559.3 91.8 L644.1 95.2 L643.3 99.9 L642.3 104.5 L640.9 109.1 L639.3 113.7 L637.3 118.3 L635.0 122.8 L632.5 127.2 L629.6 131.6 L626.5 135.9 L623.0 140.2 L619.3 144.4 L615.3 148.5 L611.1 152.5 L606.6 156.4 L601.8 160.2 L596.7 164.0 Z" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="563.5" y="253.2" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Δr</text>
+<text x="635.6" y="237.8" class="t t-b" text-anchor="start" style="fill:var(--warm)">r·Δθ</text>
+<text x="654.1" y="137.3" class="t t-b" text-anchor="start" style="fill:var(--good)">Δz</text>
+<rect x="440.0" y="300.0" width="300.0" height="46.0" rx="8" class="caja"/>
+<text x="590.0" y="320.0" class="t t-s t-b" text-anchor="middle">volumen ≈ r · Δr · Δθ · Δz</text>
+<text x="590.0" y="338.0" class="t t-s t-mono" text-anchor="middle">∂(x,y,z)/∂(r,θ,z) = r</text>
+</svg></div><figcaption><b>Coordenadas cilíndricas.</b> El punto <span class="math">P</span> se ubica con la distancia <span class="math">r</span> al eje <span class="math">z</span>, el ángulo <span class="math">\theta</span> de su sombra en el plano <span class="math">xy</span> y la altura <span class="math">z</span>. A la derecha, el ladrillo cilíndrico, con lados <span class="math">\Delta r</span>, <span class="math">r\,\Delta\theta</span> y <span class="math">\Delta z</span>: volumen <span class="math">r\,\Delta r\,\Delta\theta\,\Delta z</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="cv08-ej-paraboloide"><p class="enunciado-t"><b>Ejemplo 8.9</b> <span class="nombre">(el vaso parabólico)</span></p><p>El sólido entre el paraboloide <span class="math">z=x^2+y^2</span> y el plano <span class="math">z=4</span> es, en cilíndricas, <span class="math">0\le\theta\le2\pi</span>, <span class="math">0\le r\le2</span>, <span class="math">r^2\le z\le4</span>. Su volumen es</p><div class="math-display">\int_0^{2\pi}\int_0^2\int_{r^2}^4r\,dz\,dr\,d\theta=2\pi\int_0^2(4r-r^3)\,dr=2\pi(8-4)=8\pi .</div><p>Es la mitad del cilindro de radio 2 y altura 4, que mide <span class="math">16\pi</span>; Arquímedes ya conocía esta relación para el paraboloide de revolución.</p></div><div class="enunciado enunciado-definicion" id="cv08-esfericas"><p class="enunciado-t"><b>Definición 8.10</b> <span class="nombre">(coordenadas esféricas)</span></p><p>Las <b>coordenadas esféricas</b> (<i>spherical coordinates</i>) <span class="math">(\rho,\theta,\varphi)</span> de un punto son su distancia al origen <span class="math">\rho\ge0</span>, el ángulo <span class="math">\theta</span> de su sombra en el plano <span class="math">xy</span> (el mismo de las cilíndricas) y el ángulo <span class="math">\varphi\in[0,\pi]</span> que forma con el eje <span class="math">z</span> positivo:</p><div class="math-display">x=\rho\sin\varphi\cos\theta,\qquad y=\rho\sin\varphi\sin\theta,\qquad z=\rho\cos\varphi .</div></div><div class="prose"><p><span class="math">\varphi=0</span> es el polo norte, <span class="math">\varphi=\pi/2</span> el ecuador y <span class="math">\varphi=\pi</span> el polo sur. Es la parametrización de la esfera del <a href="06-implicita-e-inversa.html">capítulo 6</a>, con el radio <span class="math">\rho</span> como tercera variable. En geografía se usa la latitud, que es <span class="math">\pi/2-\varphi</span>; muchos textos de física intercambian los nombres de <span class="math">\theta</span> y <span class="math">\varphi</span>, así que conviene mirar siempre cuál es cuál.</p></div><div class="enunciado enunciado-proposicion" id="cv08-jac-esf"><p class="enunciado-t"><b>Proposición 8.11</b> <span class="nombre">(el jacobiano de las esféricas)</span></p><div class="math-display">\frac{\partial(x,y,z)}{\partial(\rho,\theta,\varphi)}=-\rho^2\sin\varphi,\qquad dV=\rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi .</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cv08-jac-esf">Proposición 8.11</a></summary><p>La matriz de derivadas, con columnas <span class="math">\rho</span>, <span class="math">\theta</span>, <span class="math">\varphi</span>, es</p><div class="math-display">\begin{pmatrix}\sin\varphi\cos\theta&amp;-\rho\sin\varphi\sin\theta&amp;\rho\cos\varphi\cos\theta\\\sin\varphi\sin\theta&amp;\rho\sin\varphi\cos\theta&amp;\rho\cos\varphi\sin\theta\\\cos\varphi&amp;0&amp;-\rho\sin\varphi\end{pmatrix}.</div><p>Desarrollando por la última fila: <span class="math">\cos\varphi\,(-\rho^2\sin\varphi\cos\varphi)</span> (el menor de la esquina da <span class="math">-\rho^2\sin\varphi\cos\varphi\sin^2\theta-\rho^2\sin\varphi\cos\varphi\cos^2\theta</span>) más <span class="math">(-\rho\sin\varphi)(\rho\sin^2\varphi)</span> (el menor de las dos primeras columnas vale <span class="math">\rho\sin^2\varphi</span>). La suma es <span class="math">-\rho^2\sin\varphi(\cos^2\varphi+\sin^2\varphi)=-\rho^2\sin\varphi</span>. El signo menos solo dice que el orden <span class="math">(\rho,\theta,\varphi)</span> invierte la orientación; el factor de volumen es su valor absoluto, <span class="math">\rho^2\sin\varphi</span>, porque <span class="math">\sin\varphi\ge0</span> en <span class="math">[0,\pi]</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Se ve también sin determinantes: el ladrillo esférico tiene un lado <span class="math">\Delta\rho</span> en la dirección radial, un arco <span class="math">\rho\,\Delta\varphi</span> sobre un meridiano y un arco <span class="math">\rho\sin\varphi\,\Delta\theta</span> sobre un paralelo, cuyo radio es <span class="math">\rho\sin\varphi</span>. Los tres lados son perpendiculares, y su producto es el volumen.</p></div><figure class="fig fig-esquema" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="A la izquierda, ejes x, y, z y un punto P a distancia rho del origen. El ángulo phi se mide desde el eje z positivo hasta el segmento O P; el ángulo theta, en el plano x y, desde el eje x hasta la sombra de P. A la derecha, el ladrillo esférico con sus tres lados perpendiculares: delta rho en la dirección radial, rho delta phi sobre el meridiano y rho seno de phi delta theta sobre el paralelo. Su volumen es aproximadamente rho cuadrado seno de phi delta rho delta theta delta phi.">
+<defs><marker id="m08d6-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d6-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d6-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">COORDENADAS ESFÉRICAS (ρ, θ, φ), φ DESDE EL EJE z</text>
+<path d="M190.0 195.0 L268.4 267.2" class="ln" style="stroke-width:1.1;stroke:var(--muted)" marker-end="url(#m08d6-mut)"/>
+<text x="276.2" y="278.4" class="t t-s t-b t-m" text-anchor="middle">x</text>
+<path d="M190.0 195.0 L317.9 150.7" class="ln" style="stroke-width:1.1;stroke:var(--muted)" marker-end="url(#m08d6-mut)"/>
+<text x="330.7" y="150.3" class="t t-s t-b t-m" text-anchor="middle">y</text>
+<path d="M190.0 195.0 L190.0 71.2" class="ln" style="stroke-width:1.1;stroke:var(--muted)" marker-end="url(#m08d6-mut)"/>
+<text x="190.0" y="62.8" class="t t-s t-b t-m" text-anchor="middle">z</text>
+<path d="M190.0 195.0 L278.0 122.5" class="" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M278.0 122.5 L278.0 201.0" class="ln ln-d" style="fill:none;stroke:var(--muted);stroke-width:1"/>
+<path d="M190.0 195.0 L278.0 201.0" class="ln ln-d" style="fill:none;stroke:var(--muted);stroke-width:1.2"/>
+<path d="M213.5 216.7 L215.2 216.0 L216.9 215.4 L218.5 214.7 L220.0 213.9 L221.5 213.2 L222.9 212.3 L224.2 211.5 L225.5 210.6 L226.7 209.7 L227.9 208.7 L228.9 207.8 L229.9 206.8 L230.8 205.7 L231.6 204.7 L232.3 203.6 L233.0 202.5 L233.5 201.4 L234.0 200.3 L234.4 199.2 L234.7 198.1" class="" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#m08d6-warm)"/>
+<path d="M190.0 153.7 L191.9 153.9 L193.7 154.1 L195.6 154.4 L197.4 154.7 L199.3 155.1 L201.1 155.5 L202.9 156.0 L204.7 156.6 L206.4 157.2 L208.2 157.8 L209.9 158.6 L211.6 159.3 L213.3 160.1 L214.9 161.0 L216.5 161.9 L218.0 162.9 L219.5 163.9 L221.0 164.9 L222.4 166.0 L223.8 167.1" class="" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#m08d6-good)"/>
+<circle cx="278.0" cy="122.5" r="4.5" style="fill:var(--ink)"/>
+<text x="286.0" y="116.5" class="t t-b" text-anchor="start">P</text>
+<text x="248.4" y="157.1" class="t t-b" text-anchor="start" style="fill:var(--accent)">ρ</text>
+<text x="216.5" y="144.9" class="t t-b" text-anchor="start" style="fill:var(--good)">φ</text>
+<text x="240.5" y="227.3" class="t t-b" text-anchor="middle" style="fill:var(--warm)">θ</text>
+<rect x="30.0" y="310.0" width="320.0" height="60.0" rx="8" class="caja"/>
+<text x="190.0" y="330.0" class="t t-s t-mono" text-anchor="middle">x = ρ sen φ cos θ,  y = ρ sen φ sen θ</text>
+<text x="190.0" y="348.0" class="t t-s t-mono" text-anchor="middle">z = ρ cos φ</text>
+<text x="190.0" y="364.0" class="t t-s t-m" text-anchor="middle">0 ≤ φ ≤ π,  0 ≤ θ ≤ 2π</text>
+<path d="M517.8 168.7 L521.9 167.6 L525.9 166.4 L529.6 165.1 L533.1 163.8 L536.4 162.4 L539.5 160.9 L542.4 159.3 L545.0 157.8 L547.3 156.1 L549.4 154.5 L551.3 152.8 L552.8 151.0 L552.8 151.0 L557.9 155.4 L562.8 160.0 L567.5 164.8 L572.1 169.8 L576.4 174.9 L580.5 180.1 L584.5 185.5 L588.2 191.1 L591.6 196.8 L594.9 202.5 L597.9 208.4 L600.7 214.4 L600.7 214.4 L598.3 217.0 L595.6 219.6 L592.4 222.1 L588.9 224.5 L584.9 226.9 L580.6 229.2 L576.0 231.5 L571.0 233.6 L565.7 235.6 L560.0 237.6 L554.1 239.4 L547.8 241.1 L547.8 241.1 L546.1 234.6 L544.2 228.2 L542.2 221.8 L540.0 215.5 L537.7 209.2 L535.2 203.1 L532.6 197.0 L529.9 191.1 L527.0 185.3 L524.1 179.6 L521.0 174.1 L517.8 168.7 Z" class="" style="fill:var(--accent-soft);fill-opacity:0.5;stroke:var(--muted);stroke-width:1"/>
+<path d="M517.8 168.7 L520.4 164.6 L523.0 160.4 L525.6 156.3 L528.2 152.1 L530.8 148.0 L533.4 143.8 L536.1 139.7 L538.7 135.5 L541.3 131.4 L543.9 127.2 L546.5 123.1 L549.1 118.9 L549.1 118.9 L555.4 117.2 L561.4 115.3 L567.2 113.4 L572.6 111.3 L577.6 109.1 L582.4 106.9 L586.7 104.6 L590.7 102.1 L594.3 99.7 L597.5 97.1 L600.3 94.5 L602.7 91.8 L602.7 91.8 L598.5 96.8 L594.4 101.7 L590.2 106.6 L586.1 111.6 L581.9 116.5 L577.7 121.4 L573.6 126.4 L569.4 131.3 L565.3 136.2 L561.1 141.2 L557.0 146.1 L552.8 151.0 L552.8 151.0 L551.3 152.8 L549.4 154.5 L547.3 156.1 L545.0 157.8 L542.4 159.3 L539.5 160.9 L536.4 162.4 L533.1 163.8 L529.6 165.1 L525.9 166.4 L521.9 167.6 L517.8 168.7 Z" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M517.8 168.7 L520.4 164.6 L523.0 160.4 L525.6 156.3 L528.2 152.1 L530.8 148.0 L533.4 143.8 L536.1 139.7 L538.7 135.5 L541.3 131.4 L543.9 127.2 L546.5 123.1 L549.1 118.9 L549.1 118.9 L554.0 127.1 L558.7 135.6 L563.2 144.3 L567.6 153.1 L571.8 162.2 L575.7 171.4 L579.5 180.8 L583.1 190.4 L586.4 200.0 L589.5 209.8 L592.4 219.7 L595.1 229.6 L595.1 229.6 L591.1 230.6 L587.2 231.5 L583.3 232.5 L579.3 233.4 L575.4 234.4 L571.5 235.4 L567.5 236.3 L563.6 237.3 L559.7 238.2 L555.7 239.2 L551.8 240.2 L547.8 241.1 L547.8 241.1 L546.1 234.6 L544.2 228.2 L542.2 221.8 L540.0 215.5 L537.7 209.2 L535.2 203.1 L532.6 197.0 L529.9 191.1 L527.0 185.3 L524.1 179.6 L521.0 174.1 L517.8 168.7 Z" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<path d="M549.1 118.9 L555.4 117.2 L561.4 115.3 L567.2 113.4 L572.6 111.3 L577.6 109.1 L582.4 106.9 L586.7 104.6 L590.7 102.1 L594.3 99.7 L597.5 97.1 L600.3 94.5 L602.7 91.8 L602.7 91.8 L610.4 98.6 L617.9 105.6 L625.2 112.9 L632.1 120.5 L638.7 128.3 L645.1 136.4 L651.1 144.6 L656.7 153.1 L662.1 161.8 L667.0 170.6 L671.6 179.6 L675.9 188.7 L675.9 188.7 L672.3 192.7 L668.1 196.7 L663.3 200.5 L657.8 204.3 L651.8 207.9 L645.2 211.4 L638.1 214.8 L630.5 218.1 L622.3 221.2 L613.7 224.2 L604.6 227.0 L595.1 229.6 L595.1 229.6 L592.4 219.7 L589.5 209.8 L586.4 200.0 L583.1 190.4 L579.5 180.8 L575.7 171.4 L571.8 162.2 L567.6 153.1 L563.2 144.3 L558.7 135.6 L554.0 127.1 L549.1 118.9 Z" class="" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<path d="M547.8 241.1 L552.6 240.0 L557.3 238.8 L562.0 237.7 L566.7 236.5 L571.5 235.4 L576.2 234.2 L580.9 233.1 L585.6 231.9 L590.4 230.8 L595.1 229.6" class="" style="fill:none;stroke:var(--accent);stroke-width:3.2"/>
+<path d="M549.1 118.9 L554.9 128.8 L560.5 139.0 L565.9 149.6 L570.9 160.4 L575.7 171.4 L580.2 182.7 L584.4 194.2 L588.3 205.9 L591.9 217.7 L595.1 229.6" class="" style="fill:none;stroke:var(--good);stroke-width:3.2"/>
+<path d="M595.1 229.6 L606.4 226.4 L617.2 223.0 L627.3 219.4 L636.6 215.5 L645.2 211.4 L653.1 207.2 L660.1 202.8 L666.2 198.2 L671.5 193.5 L675.9 188.7" class="" style="fill:none;stroke:var(--warm);stroke-width:3.2"/>
+<text x="559.5" y="251.4" class="t t-b" text-anchor="end" style="fill:var(--accent)">Δρ</text>
+<text x="563.7" y="171.4" class="t t-b" text-anchor="end" style="fill:var(--good)">ρ·Δφ</text>
+<text x="649.2" y="233.4" class="t t-b" text-anchor="start" style="fill:var(--warm)">ρ·sen φ·Δθ</text>
+<rect x="470.0" y="326.0" width="270.0" height="44.0" rx="8" class="caja"/>
+<text x="605.0" y="345.0" class="t t-s t-b" text-anchor="middle">volumen ≈ ρ² sen φ ΔρΔθΔφ</text>
+<text x="605.0" y="362.0" class="t t-s t-m" text-anchor="middle">tres lados perpendiculares</text>
+</svg></div><figcaption><b>Coordenadas esféricas y su ladrillo.</b> El punto <span class="math">P</span> a distancia <span class="math">\rho</span> del origen, con el ángulo <span class="math">\varphi</span> medido desde el eje <span class="math">z</span> y el ángulo <span class="math">\theta</span> de su sombra en el plano <span class="math">xy</span>. A la derecha, el ladrillo esférico con sus tres lados: <span class="math">\Delta\rho</span> (radial), <span class="math">\rho\,\Delta\varphi</span> (sobre el meridiano) y <span class="math">\rho\sin\varphi\,\Delta\theta</span> (sobre el paralelo, de radio <span class="math">\rho\sin\varphi</span>).</figcaption></figure><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve ρ, θ y φ y mira el punto y el ladrillo esférico de volumen ρ² sen φ dρ dθ dφ</h3></div><p class="hint">Mueve <span class="math">\rho</span>, <span class="math">\theta</span> y <span class="math">\varphi</span> y mira el punto recorrer el espacio, con su sombra en el plano <span class="math">xy</span> y los dos ángulos marcados. Con los tamaños <span class="math">\Delta\rho</span>, <span class="math">\Delta\theta</span> y <span class="math">\Delta\varphi</span> cambias el ladrillo esférico que sale del punto. La lectura compara su volumen exacto con la aproximación <span class="math">\rho^2\sin\varphi\,\Delta\rho\,\Delta\theta\,\Delta\varphi</span>. Lleva <span class="math">\varphi</span> cerca de 0 o de <span class="math">\pi</span> y mira el ladrillo afinarse en los polos. Arrastra sobre la figura para girar la vista.</p><style>
+[id="08-lab-3"] canvas{max-width:620px;margin:0 auto}
+</style>
+<div class="ctls">
+  <label class="ctl">ρ (distancia al origen) <output id="v8c-r-o"></output><input id="v8c-r" type="range" min="0.3" max="2.4" step="0.05" value="1.6"></label>
+  <label class="ctl">θ (ángulo de la sombra) <output id="v8c-t-o"></output><input id="v8c-t" type="range" min="0" max="355" step="5" value="40"></label>
+  <label class="ctl">φ (ángulo desde el eje z) <output id="v8c-p-o"></output><input id="v8c-p" type="range" min="0" max="175" step="5" value="55"></label>
+  <label class="ctl">Δρ <output id="v8c-dr-o"></output><input id="v8c-dr" type="range" min="0.05" max="0.6" step="0.05" value="0.4"></label>
+  <label class="ctl">Δθ <output id="v8c-dt-o"></output><input id="v8c-dt" type="range" min="5" max="60" step="5" value="30"></label>
+  <label class="ctl">Δφ <output id="v8c-dp-o"></output><input id="v8c-dp" type="range" min="5" max="60" step="5" value="25"></label>
+  <label class="ctl">Girar la vista <output id="v8c-g-o"></output><input id="v8c-g" type="range" min="-180" max="180" step="1" value="-20"></label>
+</div>
+<canvas id="v8c-cv" role="img" aria-label="Vista en tres dimensiones con los ejes x, y, z, una esfera de radio rho en alambre tenue y el punto P en coordenadas esféricas. El segmento del origen a P mide rho; el ángulo phi se marca desde el eje z y el ángulo theta en el plano x y, hasta la sombra de P. Desde P sale un ladrillo esférico de lados delta rho, rho delta phi y rho seno de phi delta theta. Se puede girar arrastrando."></canvas>
+<p class="hint">Arrastra sobre la figura para girar la vista (o usa el deslizador «Girar la vista»). Lleva φ a 0 o a 175° y mira el ladrillo volverse una cuña delgada junto al eje: ahí sen φ es casi cero.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>ρ y el ladrillo</span><span><i style="background:var(--good)"></i>ángulo φ</span><span><i style="background:var(--warm)"></i>ángulo θ</span></div>
+<div class="readout texto" id="v8c-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="cv08-ej-bola"><p class="enunciado-t"><b>Ejemplo 8.12</b> <span class="nombre">(volumen de la bola)</span></p><p>La bola de radio <span class="math">R</span> es <span class="math">0\le\rho\le R</span>, <span class="math">0\le\theta\le2\pi</span>, <span class="math">0\le\varphi\le\pi</span>:</p><div class="math-display">\int_0^{2\pi}\int_0^{\pi}\int_0^R\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot2\cdot\frac{R^3}{3}=\frac43\pi R^3 .</div><p>Con la misma cuenta, <span class="math">\iiint_{\text{bola}}(x^2+y^2+z^2)\,dV=2\pi\cdot2\cdot\frac{R^5}{5}=\frac{4\pi R^5}{5}</span>. Por simetría, la integral de <span class="math">x^2+y^2</span> es dos tercios de eso, y el momento de inercia de una bola maciza homogénea de masa <span class="math">m</span> respecto de un diámetro resulta <span class="math">\frac25mR^2</span> (<a href="07-integrales-multiples.html">momentos de inercia en el capítulo 7</a>).</p></div><div class="enunciado enunciado-ejemplo" id="cv08-ej-helado"><p class="enunciado-t"><b>Ejemplo 8.13</b> <span class="nombre">(el cono de helado)</span></p><p>El sólido dentro de la esfera <span class="math">\rho=1</span> y dentro del cono <span class="math">\varphi\le\pi/4</span> (el cono <span class="math">z=\sqrt{x^2+y^2}</span>) tiene volumen</p><div class="math-display">\int_0^{2\pi}\int_0^{\pi/4}\int_0^1\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot\Bigl(1-\frac{\sqrt2}{2}\Bigr)\cdot\frac13=\frac{2\pi}{3}\Bigl(1-\frac{\sqrt2}{2}\Bigr)\approx0{,}613 .</div><p>En cartesianas, con la esfera arriba y el cono abajo, hacían falta raíces en dos niveles de límites.</p></div></section>
+<section><h2>El cambio de variables general</h2><div class="prose"><p>Las polares, las cilíndricas y las esféricas son casos de un solo teorema.</p></div><div class="enunciado enunciado-teorema" id="cv08-general"><p class="enunciado-t"><b>Teorema 8.14</b> <span class="nombre">(cambio de variables)</span></p><p>Sean <span class="math">D^*</span> y <span class="math">D</span> regiones acotadas de <span class="math">\mathbb R^n</span> con frontera de contenido cero y <span class="math">T:D^*\to D</span> una función de clase <span class="math">C^1</span> en un abierto que contiene a <span class="math">D^*</span>, biyectiva en el interior de <span class="math">D^*</span> y con <span class="math">\det DT\ne0</span> allí. Si <span class="math">f</span> es continua en <span class="math">D</span>,</p><div class="math-display" id="eq:cv08-cambio">\iint_Df(x,y)\,dx\,dy=\iint_{D^*}f\bigl(T(u,v)\bigr)\,\Bigl|\frac{\partial(x,y)}{\partial(u,v)}\Bigr|\,du\,dv ,\tag{8.5}</div><p>y lo mismo en <span class="math">\mathbb R^3</span> con <span class="math">\Bigl|\dfrac{\partial(x,y,z)}{\partial(u,v,w)}\Bigr|</span>.</p></div><div class="prose"><p>Que la biyectividad y el jacobiano no nulo solo se pidan en el interior permite usar las polares, que en el borde <span class="math">r=0</span> y en <span class="math">\theta=2\pi</span> no cumplen ninguna de las dos cosas: lo que pasa en un conjunto de contenido cero no cambia la integral.</p><p><b>La idea de la demostración.</b> Se parte <span class="math">D^*</span> en una cuadrícula de rectangulitos <span class="math">R_{ij}</span>; sus imágenes <span class="math">T(R_{ij})</span> parten <span class="math">D</span> en piezas curvas. Por la diferenciabilidad, cada <span class="math">T(R_{ij})</span> es casi el paralelogramo <span class="math">DT(\mathbf u_{ij})(R_{ij})</span>, cuya área es <span class="math">|\det DT(\mathbf u_{ij})|\,\text{área}(R_{ij})</span> por la <a class="ref" href="#cv08-lineal">Proposición 8.1</a>. Entonces</p><div class="math-display">\iint_Df\,dA\approx\sum_{i,j}f\bigl(T(\mathbf u_{ij})\bigr)\,\text{área}\bigl(T(R_{ij})\bigr)\approx\sum_{i,j}f\bigl(T(\mathbf u_{ij})\bigr)\,|\det DT(\mathbf u_{ij})|\,\text{área}(R_{ij}),</div><p>y la última es una suma de Riemann de la integral de la derecha de <a class="ref" href="#eq:cv08-cambio">(8.5)</a>. La parte difícil, que se omite aquí, es probar que los errores de la segunda aproximación, uno por celda, suman algo que tiende a cero: hace falta que el error de la aproximación lineal sea pequeño <b>uniformemente</b> en todas las celdas, lo que usa la continuidad uniforme de <span class="math">DT</span> en un compacto, y controlar las celdas que tocan el borde. La demostración completa se suele hacer probando primero el caso lineal, después el de transformaciones que cambian una sola coordenada, y escribiendo <span class="math">T</span> localmente como composición de esas, o bien con la teoría de la medida (<a href="https://aaramirez.github.io/medida/" target="_blank" rel="noopener">Teoría de la medida</a>).</p></div><figure class="fig fig-esquema" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres paneles. A la izquierda, la región D estrella en el plano u v, partida en una cuadrícula de rectangulitos iguales, con uno resaltado. Al centro, la imagen por T: la región D en el plano x y, partida en piezas curvas de tamaños distintos, con la imagen del rectangulito resaltada. A la derecha, esa pieza ampliada junto a su paralelogramo tangente, de área valor absoluto de J por delta u por delta v. Abajo, la suma de f por el área de cada pieza se aproxima por la suma de f por J por delta u delta v.">
+<defs><marker id="m08d7-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d7-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d7-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d7-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d7-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">LA IDEA DEL CAMBIO DE VARIABLES</text>
+<path d="M40.0 250.0 L40.0 80.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M70.0 250.0 L70.0 80.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M100.0 250.0 L100.0 80.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M130.0 250.0 L130.0 80.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M160.0 250.0 L160.0 80.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M190.0 250.0 L190.0 80.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M220.0 250.0 L220.0 80.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M40.0 250.0 L220.0 250.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M40.0 216.0 L220.0 216.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M40.0 182.0 L220.0 182.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M40.0 148.0 L220.0 148.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M40.0 114.0 L220.0 114.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<path d="M40.0 80.0 L220.0 80.0" class="ln" style="stroke-width:1;stroke:var(--accent)"/>
+<rect x="130.0" y="148.0" width="30.0" height="34.0" rx="0" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="130.0" y="272.0" class="t t-s t-b" text-anchor="middle">D* en el plano (u, v)</text>
+<path d="M300.0 250.0 L300.1 245.3 L300.2 240.7 L300.5 236.0 L300.9 231.3 L301.5 226.7 L302.1 222.0 L302.9 217.3 L303.7 212.7 L304.7 208.0 L305.8 203.3 L307.1 198.7 L308.4 194.0 L309.9 189.3 L311.4 184.7 L313.1 180.0 L314.9 175.3 L316.9 170.7 L318.9 166.0 L321.1 161.3 L323.3 156.7 L325.7 152.0 L328.2 147.3 L330.9 142.7 L333.6 138.0 L336.5 133.3 L339.4 128.7 L342.5 124.0 L345.7 119.3 L349.1 114.7 L352.5 110.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M325.0 249.0 L325.1 244.4 L325.2 239.7 L325.5 235.0 L325.9 230.4 L326.5 225.7 L327.1 221.0 L327.9 216.4 L328.7 211.7 L329.7 207.0 L330.8 202.4 L332.1 197.7 L333.4 193.0 L334.9 188.4 L336.4 183.7 L338.1 179.0 L339.9 174.4 L341.9 169.7 L343.9 165.0 L346.1 160.4 L348.3 155.7 L350.7 151.0 L353.2 146.4 L355.9 141.7 L358.6 137.0 L361.5 132.4 L364.4 127.7 L367.5 123.0 L370.7 118.4 L374.1 113.7 L377.5 109.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M350.0 246.1 L350.1 241.4 L350.2 236.8 L350.5 232.1 L350.9 227.4 L351.5 222.8 L352.1 218.1 L352.9 213.4 L353.7 208.8 L354.7 204.1 L355.8 199.4 L357.1 194.8 L358.4 190.1 L359.9 185.4 L361.4 180.8 L363.1 176.1 L364.9 171.4 L366.9 166.8 L368.9 162.1 L371.1 157.4 L373.3 152.8 L375.7 148.1 L378.2 143.4 L380.9 138.8 L383.6 134.1 L386.5 129.4 L389.4 124.8 L392.5 120.1 L395.7 115.4 L399.1 110.8 L402.5 106.1" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M375.0 241.2 L375.1 236.6 L375.2 231.9 L375.5 227.2 L375.9 222.6 L376.5 217.9 L377.1 213.2 L377.9 208.6 L378.7 203.9 L379.7 199.2 L380.8 194.6 L382.1 189.9 L383.4 185.2 L384.9 180.6 L386.4 175.9 L388.1 171.2 L389.9 166.6 L391.9 161.9 L393.9 157.2 L396.1 152.6 L398.3 147.9 L400.7 143.2 L403.2 138.6 L405.9 133.9 L408.6 129.2 L411.5 124.6 L414.4 119.9 L417.5 115.2 L420.7 110.6 L424.1 105.9 L427.5 101.2" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M400.0 234.4 L400.1 229.8 L400.2 225.1 L400.5 220.4 L400.9 215.8 L401.5 211.1 L402.1 206.4 L402.9 201.8 L403.7 197.1 L404.7 192.4 L405.8 187.8 L407.1 183.1 L408.4 178.4 L409.9 173.8 L411.4 169.1 L413.1 164.4 L414.9 159.8 L416.9 155.1 L418.9 150.4 L421.1 145.8 L423.3 141.1 L425.7 136.4 L428.2 131.8 L430.9 127.1 L433.6 122.4 L436.5 117.8 L439.4 113.1 L442.5 108.4 L445.7 103.8 L449.1 99.1 L452.5 94.4" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M425.0 225.7 L425.1 221.0 L425.2 216.4 L425.5 211.7 L425.9 207.0 L426.5 202.4 L427.1 197.7 L427.9 193.0 L428.7 188.4 L429.7 183.7 L430.8 179.0 L432.1 174.4 L433.4 169.7 L434.9 165.0 L436.4 160.4 L438.1 155.7 L439.9 151.0 L441.9 146.4 L443.9 141.7 L446.1 137.0 L448.3 132.4 L450.7 127.7 L453.2 123.0 L455.9 118.4 L458.6 113.7 L461.5 109.0 L464.4 104.4 L467.5 99.7 L470.7 95.0 L474.1 90.4 L477.5 85.7" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M450.0 215.0 L450.1 210.3 L450.2 205.7 L450.5 201.0 L450.9 196.3 L451.5 191.7 L452.1 187.0 L452.9 182.3 L453.7 177.7 L454.7 173.0 L455.8 168.3 L457.1 163.7 L458.4 159.0 L459.9 154.3 L461.4 149.7 L463.1 145.0 L464.9 140.3 L466.9 135.7 L468.9 131.0 L471.1 126.3 L473.3 121.7 L475.7 117.0 L478.2 112.3 L480.9 107.7 L483.6 103.0 L486.5 98.3 L489.4 93.7 L492.5 89.0 L495.7 84.3 L499.1 79.7 L502.5 75.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M300.0 250.0 L305.0 250.0 L310.0 249.8 L315.0 249.7 L320.0 249.4 L325.0 249.0 L330.0 248.6 L335.0 248.1 L340.0 247.5 L345.0 246.8 L350.0 246.1 L355.0 245.3 L360.0 244.4 L365.0 243.4 L370.0 242.4 L375.0 241.2 L380.0 240.0 L385.0 238.8 L390.0 237.4 L395.0 236.0 L400.0 234.4 L405.0 232.8 L410.0 231.2 L415.0 229.4 L420.0 227.6 L425.0 225.7 L430.0 223.7 L435.0 221.7 L440.0 219.5 L445.0 217.3 L450.0 215.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M302.1 222.0 L307.1 222.0 L312.1 221.8 L317.1 221.7 L322.1 221.4 L327.1 221.0 L332.1 220.6 L337.1 220.1 L342.1 219.5 L347.1 218.8 L352.1 218.1 L357.1 217.3 L362.1 216.4 L367.1 215.4 L372.1 214.4 L377.1 213.2 L382.1 212.0 L387.1 210.8 L392.1 209.4 L397.1 208.0 L402.1 206.4 L407.1 204.8 L412.1 203.2 L417.1 201.4 L422.1 199.6 L427.1 197.7 L432.1 195.7 L437.1 193.7 L442.1 191.5 L447.1 189.3 L452.1 187.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M308.4 194.0 L313.4 194.0 L318.4 193.8 L323.4 193.7 L328.4 193.4 L333.4 193.0 L338.4 192.6 L343.4 192.1 L348.4 191.5 L353.4 190.8 L358.4 190.1 L363.4 189.3 L368.4 188.4 L373.4 187.4 L378.4 186.4 L383.4 185.2 L388.4 184.0 L393.4 182.8 L398.4 181.4 L403.4 180.0 L408.4 178.4 L413.4 176.9 L418.4 175.2 L423.4 173.4 L428.4 171.6 L433.4 169.7 L438.4 167.7 L443.4 165.6 L448.4 163.5 L453.4 161.3 L458.4 159.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M318.9 166.0 L323.9 166.0 L328.9 165.8 L333.9 165.7 L338.9 165.4 L343.9 165.0 L348.9 164.6 L353.9 164.1 L358.9 163.5 L363.9 162.9 L368.9 162.1 L373.9 161.3 L378.9 160.4 L383.9 159.4 L388.9 158.4 L393.9 157.2 L398.9 156.0 L403.9 154.8 L408.9 153.4 L413.9 152.0 L418.9 150.4 L423.9 148.9 L428.9 147.2 L433.9 145.4 L438.9 143.6 L443.9 141.7 L448.9 139.7 L453.9 137.7 L458.9 135.5 L463.9 133.3 L468.9 131.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M333.6 138.0 L338.6 138.0 L343.6 137.8 L348.6 137.7 L353.6 137.4 L358.6 137.0 L363.6 136.6 L368.6 136.1 L373.6 135.5 L378.6 134.8 L383.6 134.1 L388.6 133.3 L393.6 132.4 L398.6 131.4 L403.6 130.4 L408.6 129.2 L413.6 128.0 L418.6 126.8 L423.6 125.4 L428.6 124.0 L433.6 122.4 L438.6 120.8 L443.6 119.2 L448.6 117.4 L453.6 115.6 L458.6 113.7 L463.6 111.7 L468.6 109.7 L473.6 107.5 L478.6 105.3 L483.6 103.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M352.5 110.0 L357.5 110.0 L362.5 109.8 L367.5 109.7 L372.5 109.4 L377.5 109.0 L382.5 108.6 L387.5 108.1 L392.5 107.5 L397.5 106.8 L402.5 106.1 L407.5 105.3 L412.5 104.4 L417.5 103.4 L422.5 102.4 L427.5 101.2 L432.5 100.0 L437.5 98.8 L442.5 97.4 L447.5 96.0 L452.5 94.4 L457.5 92.8 L462.5 91.2 L467.5 89.4 L472.5 87.6 L477.5 85.7 L482.5 83.7 L487.5 81.6 L492.5 79.5 L497.5 77.3 L502.5 75.0" class="" style="fill:none;stroke:var(--accent);stroke-width:1"/>
+<path d="M383.4 185.2 L386.5 184.5 L389.6 183.7 L392.8 182.9 L395.9 182.1 L399.0 181.2 L402.1 180.3 L405.3 179.4 L408.4 178.4 L408.4 178.4 L409.5 174.9 L410.6 171.4 L411.8 167.9 L413.1 164.4 L414.5 160.9 L415.9 157.4 L417.4 153.9 L418.9 150.4 L418.9 150.4 L415.8 151.4 L412.6 152.3 L409.5 153.2 L406.4 154.1 L403.3 154.9 L400.1 155.7 L397.0 156.5 L393.9 157.2 L393.9 157.2 L392.4 160.8 L390.9 164.2 L389.5 167.8 L388.1 171.2 L386.8 174.8 L385.6 178.2 L384.5 181.8 L383.4 185.2 Z" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<path d="M228.0 160.0 L260.0 148.0 L292.0 160.0" class="" style="fill:none;stroke:var(--ink);stroke-width:1.6" marker-end="url(#m08d7-ink)"/>
+<text x="260.0" y="138.0" class="t t-b" text-anchor="middle">T</text>
+<text x="410.0" y="300.0" class="t t-s t-b" text-anchor="middle">D = T(D*) en el plano (x, y)</text>
+<path d="M590.0 200.0 L599.8 197.7 L609.5 195.3 L619.3 192.7 L629.1 190.1 L638.8 187.4 L648.6 184.6 L658.4 181.7 L668.1 178.7 L668.1 178.7 L671.5 167.8 L675.1 156.9 L678.9 145.9 L682.9 135.0 L687.1 124.0 L691.5 113.1 L696.1 102.2 L700.9 91.2 L700.9 91.2 L691.2 94.2 L681.4 97.1 L671.6 99.9 L661.9 102.6 L652.1 105.2 L642.3 107.8 L632.6 110.2 L622.8 112.5 L622.8 112.5 L618.0 123.4 L613.4 134.4 L609.0 145.3 L604.8 156.2 L600.8 167.2 L597.0 178.1 L593.4 189.1 L590.0 200.0 Z" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<path d="M590.0 200.0 L668.1 181.8 L694.4 94.3 L616.3 112.5 L590.0 200.0" class="ln ln-d" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<text x="640.0" y="70.0" class="t t-s t-b" text-anchor="middle">una pieza, ampliada</text>
+<text x="640.0" y="252.0" class="t t-s" text-anchor="middle">pieza ≈ paralelogramo</text>
+<text x="640.0" y="270.0" class="t t-s t-b" text-anchor="middle">área ≈ |J|·Δu·Δv</text>
+<text x="380.0" y="324.0" class="t t-s t-mono" text-anchor="middle">Σ f(T(uᵢⱼ)) · área(T(Rᵢⱼ))  ≈  Σ f(T(uᵢⱼ)) · |J(uᵢⱼ)| · Δu·Δv</text>
+</svg></div><figcaption><b>La idea de la demostración.</b> A la izquierda, <span class="math">D^*</span> partida en rectangulitos iguales. Al centro, sus imágenes por <span class="math">T</span>: piezas curvas de tamaños distintos, que parten <span class="math">D</span>. A la derecha, una pieza ampliada junto a su paralelogramo tangente, de área <span class="math">|J|\,\Delta u\,\Delta v</span>. La integral sobre <span class="math">D</span> es la suma de <span class="math">f</span> por el área de cada pieza, y cada área se reemplaza por <span class="math">|J|\,\Delta u\,\Delta v</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="cv08-ej-paralelogramo"><p class="enunciado-t"><b>Ejemplo 8.15</b> <span class="nombre">(un paralelogramo que se vuelve rectángulo)</span></p><p>Sea <span class="math">D</span> el paralelogramo limitado por las rectas <span class="math">x+y=0</span>, <span class="math">x+y=2</span>, <span class="math">x-2y=0</span> y <span class="math">x-2y=3</span>, y la integral <span class="math">\iint_D(x+y)(x-2y)\,dA</span>. Los bordes piden la sustitución <span class="math">u=x+y</span>, <span class="math">v=x-2y</span>, que lleva <span class="math">D</span> al rectángulo <span class="math">[0,2]\times[0,3]</span>. La sustitución viene dada al revés, así que se usa <a class="ref" href="#eq:cv08-inverso">(8.1)</a>:</p><div class="math-display">\frac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}1&amp;1\\1&amp;-2\end{pmatrix}=-3,\qquad\Bigl|\frac{\partial(x,y)}{\partial(u,v)}\Bigr|=\frac13 .</div><p>Entonces</p><div class="math-display">\iint_D(x+y)(x-2y)\,dA=\int_0^2\int_0^3uv\cdot\frac13\,dv\,du=\frac13\cdot2\cdot\frac92=3 .</div><p>De paso, el área de <span class="math">D</span> es <span class="math">\frac13\cdot2\cdot3=2</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="A la izquierda, el plano x y con el paralelogramo D de vértices (0,0), (4/3, 2/3), (7/3, menos 1/3) y (1, menos 1). Sus lados sobre las rectas x más y igual 0 y x más y igual 2 van en azul, y los de x menos 2 y igual 0 y x menos 2 y igual 3, en naranja. A la derecha, su imagen por u igual x más y, v igual x menos 2 y: el rectángulo de 0 a 2 en u y de 0 a 3 en v, de área 6. El jacobiano vale menos 3, así que el área de D es 6 dividido 3, igual 2.">
+<defs><marker id="m08d8-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d8-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d8-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d8-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d8-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">UNA SUSTITUCIÓN LINEAL QUE ENDEREZA EL PARALELOGRAMO</text>
+<path d="M50.0 200.0 L320.0 200.0" class="ln" style="stroke-width:1;stroke:var(--muted)" marker-end="url(#m08d8-mut)"/>
+<path d="M70.0 310.0 L70.0 60.0" class="ln" style="stroke-width:1;stroke:var(--muted)" marker-end="url(#m08d8-mut)"/>
+<text x="318.0" y="216.0" class="t t-s t-m" text-anchor="end">x</text>
+<text x="78.0" y="68.0" class="t t-s t-m" text-anchor="start">y</text>
+<path d="M155.0 200.0 L155.0 200.0" class="ln" style="stroke-width:1.4;stroke:var(--muted)"/>
+<text x="155.0" y="216.0" class="t t-s t-m" text-anchor="middle">1</text>
+<path d="M240.0 200.0 L240.0 200.0" class="ln" style="stroke-width:1.4;stroke:var(--muted)"/>
+<text x="240.0" y="216.0" class="t t-s t-m" text-anchor="middle">2</text>
+<path d="M70.0 200.0 L183.3 143.3 L268.3 228.3 L155.0 285.0 Z" class="" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M70.0 200.0 L183.3 143.3" class="" style="fill:none;stroke:var(--warm);stroke-width:2.6"/>
+<path d="M155.0 285.0 L268.3 228.3" class="" style="fill:none;stroke:var(--warm);stroke-width:2.6"/>
+<path d="M70.0 200.0 L155.0 285.0" class="" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<path d="M183.3 143.3 L268.3 228.3" class="" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<text x="129.5" y="143.3" class="t t-s" text-anchor="middle" style="fill:var(--warm)">x − 2y = 0</text>
+<text x="220.5" y="275.8" class="t t-s" text-anchor="start" style="fill:var(--warm)">x − 2y = 3</text>
+<text x="61.5" y="255.0" class="t t-s" text-anchor="end" style="fill:var(--accent)">x + y = 0</text>
+<text x="239.5" y="174.8" class="t t-s" text-anchor="start" style="fill:var(--accent)">x + y = 2</text>
+<text x="167.8" y="216.8" class="t t-b" text-anchor="middle">D</text>
+<path d="M345.0 170.0 L380.0 155.0 L415.0 170.0" class="" style="fill:none;stroke:var(--ink);stroke-width:1.6" marker-end="url(#m08d8-ink)"/>
+<text x="380.0" y="132.0" class="t t-s t-mono" text-anchor="middle">u = x + y</text>
+<text x="380.0" y="194.0" class="t t-s t-mono" text-anchor="middle">v = x − 2y</text>
+<path d="M460.0 270.0 L670.0 270.0" class="ln" style="stroke-width:1;stroke:var(--muted)" marker-end="url(#m08d8-mut)"/>
+<path d="M470.0 280.0 L470.0 30.0" class="ln" style="stroke-width:1;stroke:var(--muted)" marker-end="url(#m08d8-mut)"/>
+<text x="668.0" y="286.0" class="t t-s t-m" text-anchor="end">u</text>
+<text x="478.0" y="38.0" class="t t-s t-m" text-anchor="start">v</text>
+<rect x="470.0" y="60.0" width="140.0" height="210.0" rx="0" class="" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M470.0 270.0 L470.0 60.0" class="ln" style="stroke-width:2.6;stroke:var(--accent)"/>
+<path d="M610.0 270.0 L610.0 60.0" class="ln" style="stroke-width:2.6;stroke:var(--accent)"/>
+<path d="M470.0 270.0 L610.0 270.0" class="ln" style="stroke-width:2.6;stroke:var(--warm)"/>
+<path d="M470.0 60.0 L610.0 60.0" class="ln" style="stroke-width:2.6;stroke:var(--warm)"/>
+<text x="610.0" y="286.0" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="464.0" y="64.0" class="t t-s t-m" text-anchor="end">3</text>
+<text x="540.0" y="165.0" class="t t-s t-b" text-anchor="middle">D* = [0,2]×[0,3]</text>
+<text x="540.0" y="183.0" class="t t-s" text-anchor="middle">área 6</text>
+<rect x="110.0" y="298.0" width="560.0" height="32.0" rx="8" class="caja"/>
+<text x="390.0" y="319.0" class="t t-s t-b" text-anchor="middle">∂(u,v)/∂(x,y) = −3   ⇒   área(D) = 6 · 1/3 = 2</text>
+</svg></div><figcaption><b>De paralelogramo a rectángulo.</b> A la izquierda, <span class="math">D</span> en el plano <span class="math">(x,y)</span>, con sus dos pares de lados paralelos (<span class="math">x+y=0</span> y <span class="math">2</span> en azul, <span class="math">x-2y=0</span> y <span class="math">3</span> en naranja). A la derecha, su imagen por <span class="math">u=x+y</span>, <span class="math">v=x-2y</span>: el rectángulo <span class="math">[0,2]\times[0,3]</span>, de área 6. Como el jacobiano de la sustitución vale <span class="math">-3</span>, el área de <span class="math">D</span> es <span class="math">6/3=2</span>.</figcaption></figure><div class="lab" id="08-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Elige la sustitución que convierte un paralelogramo en un rectángulo y mira el jacobiano calcularse paso a paso</h3></div><p class="hint">Elige un paralelogramo y una sustitución lineal <span class="math">u=ax+by</span>, <span class="math">v=cx+dy</span> de la lista, o ajusta los coeficientes a mano. A la izquierda (arriba en el celular), el paralelogramo en el plano <span class="math">(x,y)</span>; a la derecha, su imagen en el plano <span class="math">(u,v)</span>. Si la imagen es un rectángulo con lados paralelos a los ejes, la sustitución sirve. La lectura calcula paso a paso la matriz, su determinante, el factor <span class="math">|\partial(x,y)/\partial(u,v)|</span> y el área del paralelogramo por los dos caminos.</p><style>
+[id="08-lab-4"] canvas{max-width:760px;margin:0 auto}
+[id="08-lab-4"] .v8d-pasos{display:grid;gap:4px}
+</style>
+<div class="opciones">
+  <label>Paralelogramo
+    <select id="v8d-reg">
+      <option value="0" selected>0 ≤ x + y ≤ 2, 0 ≤ x − 2y ≤ 3 (el del ejemplo)</option>
+      <option value="1">0 ≤ y − x ≤ 1, 1 ≤ 2x + y ≤ 4</option>
+      <option value="2">−1 ≤ x + y ≤ 1, −1 ≤ x − y ≤ 1 (un rombo)</option>
+    </select></label>
+  <label>Sustitución
+    <select id="v8d-sus">
+      <option value="0">u = x, v = y (no cambiar nada)</option>
+      <option value="1" selected>u = x + y, v = x − 2y</option>
+      <option value="2">u = y − x, v = 2x + y</option>
+      <option value="3">u = x + y, v = x − y</option>
+      <option value="4">u = 2x, v = x + y</option>
+      <option value="m">a mano: elige a, b, c, d abajo</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">a (u = ax + by) <output id="v8d-a-o"></output><input id="v8d-a" type="range" min="-3" max="3" step="1" value="1"></label>
+  <label class="ctl">b <output id="v8d-b-o"></output><input id="v8d-b" type="range" min="-3" max="3" step="1" value="1"></label>
+  <label class="ctl">c (v = cx + dy) <output id="v8d-c-o"></output><input id="v8d-c" type="range" min="-3" max="3" step="1" value="1"></label>
+  <label class="ctl">d <output id="v8d-d-o"></output><input id="v8d-d" type="range" min="-3" max="3" step="1" value="-2"></label>
+</div>
+<canvas id="v8d-cv" role="img" aria-label="Dos planos. En el primero, el paralelogramo D en el plano x y, con un par de lados en azul y el otro en naranja. En el segundo, su imagen por la sustitución lineal elegida en el plano u v: es un rectángulo con lados paralelos a los ejes solo si la sustitución usa las dos familias de rectas del borde."></canvas>
+<p class="hint">Busca, para cada paralelogramo, la sustitución que lo convierte en un rectángulo. Con «a mano» puedes probar coeficientes; si el determinante es 0, el plano se aplasta sobre una recta.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>un par de lados</span><span><i style="background:var(--warm)"></i>el otro par</span></div>
+<div class="readout texto" id="v8d-out" aria-live="polite"></div></div><div class="prose"><p>Para elegir la sustitución, se miran los bordes: si son las curvas <span class="math">g(x,y)=c_1</span>, <span class="math">g(x,y)=c_2</span>, <span class="math">k(x,y)=c_3</span> y <span class="math">k(x,y)=c_4</span>, la sustitución <span class="math">u=g</span>, <span class="math">v=k</span> convierte la región en el rectángulo <span class="math">[c_1,c_2]\times[c_3,c_4]</span>. Funciona también con curvas: la región entre las hipérbolas <span class="math">xy=1</span>, <span class="math">xy=3</span> y las rectas <span class="math">y=x</span>, <span class="math">y=2x</span> en el primer cuadrante se vuelve un rectángulo con <span class="math">u=xy</span>, <span class="math">v=y/x</span> (ejercicio).</p></div></section>
+<section><h2>Integrales múltiples impropias</h2><div class="prose"><p>En una variable, <span class="math">\int_1^\infty\frac{dx}{x^2}</span> e <span class="math">\int_0^1\frac{dx}{\sqrt x}</span> son impropias: una por el intervalo infinito y otra por la función no acotada (<a href="https://aaramirez.github.io/mate-calculo/12-integrales-impropias.html" target="_blank" rel="noopener">capítulo 12 de Cálculo</a>). En varias variables la idea es la misma, con regiones que crecen o que se acercan al punto problemático; la teoría es limpia cuando la función no cambia de signo.</p></div><div class="enunciado enunciado-definicion" id="cv08-impropia"><p class="enunciado-t"><b>Definición 8.16</b> <span class="nombre">(integral impropia de una función no negativa)</span></p><p>Sea <span class="math">f\ge0</span> continua en una región <span class="math">D</span> (no acotada, o con <span class="math">f</span> no acotada cerca de algunos puntos). Una <b>sucesión exhaustiva</b> (<i>exhausting sequence</i>) de <span class="math">D</span> es una sucesión creciente <span class="math">D_1\subseteq D_2\subseteq\dots</span> de regiones acotadas, con área y sin los puntos problemáticos, tal que todo compacto contenido en <span class="math">D</span> (fuera de esos puntos) queda dentro de algún <span class="math">D_k</span>. La integral impropia es</p><div class="math-display">\iint_Df\,dA=\lim_{k\to\infty}\iint_{D_k}f\,dA ,</div><p>que existe en <span class="math">[0,\infty]</span> y <b>no depende</b> de la sucesión elegida. Si es finita, la integral <b>converge</b>.</p></div><div class="prose"><p>Que no dependa de la sucesión es la razón de exigir <span class="math">f\ge0</span>: las integrales sobre <span class="math">D_k</span> crecen, y dos sucesiones exhaustivas se encierran una a otra, así que los dos límites se acotan mutuamente. Gracias a eso, en la demostración de Gauss daba lo mismo crecer con cuadrados que con discos. Para funciones con signo se exige <b>convergencia absoluta</b>: que <span class="math">\iint_D|f|\,dA</span> sea finita. Sin ella pasa lo del <a href="07-integrales-multiples.html">capítulo 7</a>: la función <span class="math">\frac{x^2-y^2}{(x^2+y^2)^2}</span> en <span class="math">[0,1]^2</span> da <span class="math">\frac\pi4</span> o <span class="math">-\frac\pi4</span> según el orden, y su valor absoluto tiene integral infinita.</p></div><div class="enunciado enunciado-teorema" id="cv08-potencias"><p class="enunciado-t"><b>Teorema 8.17</b> <span class="nombre">(potencias del radio en ℝ²)</span></p><p>Sea <span class="math">p&gt;0</span>.</p><ol class="steps"><li><span><span class="math">\displaystyle\iint_{x^2+y^2\ge1}\frac{dA}{(x^2+y^2)^p}</span> converge si y solo si <span class="math">p&gt;1</span>, y entonces vale <span class="math">\dfrac{\pi}{p-1}</span>.</span></li><li><span><span class="math">\displaystyle\iint_{0&lt;x^2+y^2\le1}\frac{dA}{(x^2+y^2)^p}</span> converge si y solo si <span class="math">p&lt;1</span>, y entonces vale <span class="math">\dfrac{\pi}{1-p}</span>.</span></li></ol></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cv08-potencias">Teorema 8.17</a></summary><p>Se usan los anillos <span class="math">1\le r\le R</span> como sucesión exhaustiva en el primer caso. En polares,</p><div class="math-display">\iint_{1\le r\le R}\frac{dA}{r^{2p}}=\int_0^{2\pi}\int_1^Rr^{1-2p}\,dr\,d\theta=2\pi\int_1^Rr^{1-2p}\,dr .</div><p>La integral de una variable <span class="math">\int_1^\infty r^{1-2p}dr</span> converge si y solo si <span class="math">1-2p&lt;-1</span>, es decir <span class="math">p&gt;1</span>, y entonces vale <span class="math">\frac1{2p-2}</span>; multiplicada por <span class="math">2\pi</span> da <span class="math">\frac{\pi}{p-1}</span>. El segundo caso es igual con los anillos <span class="math">\varepsilon\le r\le1</span>: <span class="math">\int_0^1r^{1-2p}dr</span> converge si y solo si <span class="math">1-2p&gt;-1</span>, o sea <span class="math">p&lt;1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La frontera está en otro lugar que en una variable. Allí, <span class="math">\int_1^\infty\frac{dx}{(x^2)^p}=\int_1^\infty x^{-2p}dx</span> converge si y solo si <span class="math">p&gt;\frac12</span>. En el plano hace falta <span class="math">p&gt;1</span>, porque el anillo de radio <span class="math">r</span> tiene longitud <span class="math">2\pi r</span>: hay cada vez más lugar lejos del origen, y la función tiene que decaer más rápido para compensarlo. En <span class="math">\mathbb R^3</span> la cáscara de radio <span class="math">\rho</span> tiene área <span class="math">4\pi\rho^2</span> y la condición es <span class="math">p&gt;\frac32</span>. En general, <span class="math">\int_{\|\mathbf x\|\ge1}\|\mathbf x\|^{-q}</span> en <span class="math">\mathbb R^n</span> converge si y solo si <span class="math">q&gt;n</span>, e <span class="math">\int_{\|\mathbf x\|\le1}\|\mathbf x\|^{-q}</span> si y solo si <span class="math">q&lt;n</span>.</p></div><figure class="fig fig-comparacion" id="08-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres franjas, una por dimensión, sobre un eje del exponente q de 0 a 5. Para la integral de la norma de x a la menos q fuera de la bola unidad: en la recta diverge si q es menor o igual que 1 y converge si q es mayor que 1; en el plano, la frontera está en q igual 2; en el espacio, en q igual 3. Debajo, la razón: la cáscara de radio r mide 2 en la recta, 2 pi r en el plano y 4 pi r cuadrado en el espacio. Cerca del origen pasa al revés: converge si q es menor que n.">
+<defs><marker id="m08d9-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d9-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d9-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d9-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d9-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d9-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d9-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">∫ ‖x‖^(−q) FUERA DE LA BOLA UNIDAD: CONVERGE SI q &gt; n</text>
+<text x="20.0" y="80.0" class="t t-s t-b" text-anchor="start">n = 1, la recta</text>
+<text x="20.0" y="98.0" class="t t-s t-m" text-anchor="start">cáscara: 2 puntos</text>
+<rect x="170.0" y="60.0" width="110.0" height="34.0" rx="4" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<rect x="280.0" y="60.0" width="440.0" height="34.0" rx="4" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="225.0" y="82.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">diverge</text>
+<text x="500.0" y="82.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">converge</text>
+<text x="20.0" y="144.0" class="t t-s t-b" text-anchor="start">n = 2, el plano</text>
+<text x="20.0" y="162.0" class="t t-s t-m" text-anchor="start">anillo: 2πr</text>
+<rect x="170.0" y="124.0" width="220.0" height="34.0" rx="4" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<rect x="390.0" y="124.0" width="330.0" height="34.0" rx="4" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="280.0" y="146.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">diverge</text>
+<text x="555.0" y="146.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">converge</text>
+<text x="20.0" y="208.0" class="t t-s t-b" text-anchor="start">n = 3, el espacio</text>
+<text x="20.0" y="226.0" class="t t-s t-m" text-anchor="start">cáscara: 4πr²</text>
+<rect x="170.0" y="188.0" width="330.0" height="34.0" rx="4" class="" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2"/>
+<rect x="500.0" y="188.0" width="220.0" height="34.0" rx="4" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2"/>
+<text x="335.0" y="210.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">diverge</text>
+<text x="610.0" y="210.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">converge</text>
+<path d="M170.0 242.0 L730.0 242.0" class="ln" style="stroke-width:1.1;stroke:var(--muted)" marker-end="url(#m08d9-mut)"/>
+<path d="M170.0 238.0 L170.0 246.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="170.0" y="260.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M280.0 238.0 L280.0 246.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="280.0" y="260.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M390.0 238.0 L390.0 246.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="390.0" y="260.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M500.0 238.0 L500.0 246.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="500.0" y="260.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M610.0 238.0 L610.0 246.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="610.0" y="260.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M720.0 238.0 L720.0 246.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="720.0" y="260.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="728.0" y="234.0" class="t t-s t-b t-m" text-anchor="end">q</text>
+<rect x="20.0" y="270.0" width="720.0" height="50.0" rx="8" class="caja"/>
+<text x="380.0" y="290.0" class="t t-s" text-anchor="middle">En el plano, q = 2p: la integral de (x² + y²)^(−p) fuera del disco converge si p &gt; 1; en la recta, si p &gt; 1/2.</text>
+<text x="380.0" y="309.0" class="t t-s" text-anchor="middle">Cerca del origen pasa al revés: dentro de la bola unidad converge si q &lt; n.</text>
+</svg></div><figcaption><b>La frontera depende de la dimensión.</b> Para <span class="math">\int_{\|\mathbf x\|\ge1}\|\mathbf x\|^{-q}</span>, una franja por dimensión: en la recta converge si <span class="math">q&gt;1</span>; en el plano, si <span class="math">q&gt;2</span>; en el espacio, si <span class="math">q&gt;3</span>. Debajo, la razón: el «tamaño» de la cáscara de radio <span class="math">r</span> es <span class="math">2</span>, <span class="math">2\pi r</span> y <span class="math">4\pi r^2</span>, y el integrando tiene que ganarle. Cerca del origen pasa al revés: converge si <span class="math">q&lt;n</span>.</figcaption></figure><div class="lab" id="08-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve p en ∫∫ 1/(x² + y²)ᵖ fuera del disco unitario y mira la frontera entre convergencia y divergencia, distinta de la de una variable</h3></div><p class="hint">Mueve <span class="math">p</span> y el radio <span class="math">R</span> hasta donde se integra. La gráfica muestra, contra <span class="math">\log_{10}R</span>, la integral sobre <span class="math">1\le r\le R</span> en el plano (azul) y la de una variable <span class="math">\int_1^Rx^{-2p}dx</span> (naranja), con sus límites punteados cuando existen. La lectura da los dos valores, si convergen y a qué. Busca un <span class="math">p</span> entre <span class="math">\frac12</span> y <span class="math">1</span>: la de una variable se aplana y la del plano sigue creciendo sin cota.</p><style>
+[id="08-lab-5"] canvas{max-width:720px;margin:0 auto}
+[id="08-lab-5"] .v8e-chk{display:flex;gap:8px;align-items:center;font:500 .88rem var(--f-display);color:var(--muted)}
+</style>
+<div class="ctls">
+  <label class="ctl">Exponente p en 1/(x² + y²)ᵖ <output id="v8e-p-o"></output><input id="v8e-p" type="range" min="0.2" max="2.5" step="0.05" value="0.8"></label>
+  <label class="ctl">Radio R hasta donde se integra <output id="v8e-R-o"></output><input id="v8e-R" type="range" min="0" max="4" step="0.05" value="2"></label>
+</div>
+<label class="v8e-chk"><input type="checkbox" id="v8e-3d"> Mostrar también el espacio: 1/(x² + y² + z²)ᵖ fuera de la bola unidad</label>
+<canvas id="v8e-cv" role="img" aria-label="Gráfica contra el logaritmo en base 10 de R, de 0 a 4. En azul, la integral de 1 sobre x cuadrado más y cuadrado a la p en el anillo de radios 1 y R; en naranja, la integral de una variable de x a la menos 2p entre 1 y R; en morado, opcional, la del espacio. Cuando una integral converge, su límite se marca con una línea punteada horizontal. Una línea vertical marca el R elegido."></canvas>
+<p class="hint">Prueba p = 0,8: la curva naranja se aplana (converge a 1/(2p − 1)) y la azul sigue subiendo. Con p = 1 la azul crece como 2π·ln R, despacio pero sin cota.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>plano: ∬ sobre 1 ≤ r ≤ R</span><span><i style="background:var(--warm)"></i>recta: ∫₁ᴿ x^(−2p) dx</span><span><i style="background:var(--c-tra)"></i>espacio: ∭ sobre 1 ≤ ρ ≤ R</span></div>
+<div class="readout texto" id="v8e-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="cv08-ej-gauss-plano"><p class="enunciado-t"><b>Ejemplo 8.18</b> <span class="nombre">(la campana en todo el plano y en todo el espacio)</span></p><p><span class="math">\iint_{\mathbb R^2}e^{-(x^2+y^2)}dA=\pi</span>, con los discos como sucesión exhaustiva: es lo que dio la demostración de Gauss. En <span class="math">\mathbb R^3</span>, con esféricas, <span class="math">\iiint e^{-(x^2+y^2+z^2)}dV=4\pi\int_0^\infty\rho^2e^{-\rho^2}d\rho=\pi^{3/2}</span>, que coincide con <span class="math">\bigl(\sqrt\pi\bigr)^3</span> por Fubini: dos caminos al mismo número.</p></div></section>
+<section><h2>Derivar bajo el signo integral: la regla de Leibniz</h2><div class="prose"><p>Muchas funciones se definen como integrales que dependen de un parámetro: <span class="math">F(t)=\int_a^bf(x,t)\,dx</span>. La pregunta natural es si se puede derivar adentro, <span class="math">F'(t)=\int_a^b\frac{\partial f}{\partial t}(x,t)\,dx</span>. La respuesta, con hipótesis razonables, es que sí, y la demostración sale de Fubini.</p></div><div class="enunciado enunciado-teorema" id="cv08-leibniz"><p class="enunciado-t"><b>Teorema 8.19</b> <span class="nombre">(regla de Leibniz)</span></p><p>Si <span class="math">f</span> y <span class="math">\dfrac{\partial f}{\partial t}</span> son continuas en <span class="math">[a,b]\times[c,d]</span>, la función <span class="math">F(t)=\displaystyle\int_a^bf(x,t)\,dx</span> es derivable en <span class="math">(c,d)</span> y</p><div class="math-display" id="eq:cv08-leibniz">F'(t)=\int_a^b\frac{\partial f}{\partial t}(x,t)\,dx .\tag{8.6}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cv08-leibniz">Teorema 8.19</a></summary><p>Sea <span class="math">G(t)=\int_a^bf_t(x,t)\,dx</span>, continua en <span class="math">[c,d]</span> porque <span class="math">f_t</span> es uniformemente continua en el rectángulo compacto. Para <span class="math">t\in(c,d)</span>, por Fubini (<a href="07-integrales-multiples.html">capítulo 7</a>) y el teorema fundamental del cálculo en la variable <span class="math">s</span>,</p><div class="math-display">\int_c^tG(s)\,ds=\int_a^b\int_c^tf_t(x,s)\,ds\,dx=\int_a^b\bigl(f(x,t)-f(x,c)\bigr)dx=F(t)-F(c).</div><p>El lado izquierdo es derivable con derivada <span class="math">G(t)</span>, por el <a href="https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html" target="_blank" rel="noopener">teorema fundamental</a> y la continuidad de <span class="math">G</span>. Entonces <span class="math">F'(t)=G(t)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Si además los límites dependen de <span class="math">t</span>, la regla de la cadena del <a href="04-gradiente-y-regla-de-la-cadena.html">capítulo 4</a>, aplicada a <span class="math">\Phi(u,v,t)=\int_u^vf(x,t)\,dx</span>, da la <b>regla de Leibniz completa</b>:</p><div class="math-display" id="eq:cv08-leibniz-completa">\frac{d}{dt}\int_{a(t)}^{b(t)}f(x,t)\,dx=f\bigl(b(t),t\bigr)\,b'(t)-f\bigl(a(t),t\bigr)\,a'(t)+\int_{a(t)}^{b(t)}\frac{\partial f}{\partial t}(x,t)\,dx .\tag{8.7}</div><p>Los dos primeros términos son lo que gana o pierde el área porque se mueven los bordes; el tercero, lo que cambia porque se mueve la curva.</p></div><figure class="fig fig-esquema" id="08-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 350" role="img" aria-label="La gráfica de f de x y t en azul entre a de t y b de t, con el área debajo sombreada, y la gráfica de f en t más delta t, punteada, un poco más arriba. El cambio del área se reparte en tres partes: una franja verde a la derecha, de alto f de b y ancho b prima delta t, que se gana; una franja rosa a la izquierda, de alto f de a y ancho a prima delta t, que se pierde; y la franja naranja delgada entre las dos curvas, de grosor f sub t delta t. A la derecha, la regla de Leibniz completa con sus tres términos.">
+<defs><marker id="m08d10-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08d10-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08d10-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m08d10-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="m08d10-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08d10-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra" text-anchor="start">LOS TRES TÉRMINOS DE LA REGLA DE LEIBNIZ</text>
+<path d="M40.0 290.0 L450.0 290.0" class="ln" style="stroke-width:1;stroke:var(--muted)" marker-end="url(#m08d10-mut)"/>
+<path d="M50.0 296.0 L50.0 70.0" class="ln" style="stroke-width:1;stroke:var(--muted)" marker-end="url(#m08d10-mut)"/>
+<text x="448.0" y="306.0" class="t t-s t-m" text-anchor="end">x</text>
+<path d="M130.0 290.0 L130.0 136.9 L134.0 135.2 L138.0 133.6 L142.0 132.2 L146.0 130.9 L150.0 129.8 L154.0 128.8 L158.0 128.0 L162.0 127.4 L166.0 127.0 L170.0 126.7 L174.0 126.5 L178.0 126.6 L182.0 126.8 L186.0 127.1 L190.0 127.6 L194.0 128.3 L198.0 129.1 L202.0 130.0 L206.0 131.1 L210.0 132.3 L214.0 133.7 L218.0 135.2 L222.0 136.8 L226.0 138.5 L230.0 140.4 L234.0 142.3 L238.0 144.3 L242.0 146.4 L246.0 148.6 L250.0 150.9 L254.0 153.2 L258.0 155.6 L262.0 158.0 L266.0 160.5 L270.0 163.0 L274.0 165.5 L278.0 168.0 L282.0 170.5 L286.0 173.0 L290.0 175.5 L294.0 178.0 L298.0 180.4 L302.0 182.8 L306.0 185.1 L310.0 187.4 L314.0 189.6 L318.0 191.8 L322.0 193.8 L326.0 195.8 L330.0 197.6 L334.0 199.4 L338.0 201.0 L342.0 202.5 L346.0 203.9 L350.0 205.2 L354.0 206.3 L358.0 207.3 L362.0 208.2 L366.0 208.8 L370.0 209.4 L370.0 290.0 Z" class="" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M130.0 136.9 L134.0 135.2 L138.0 133.6 L142.0 132.2 L146.0 130.9 L150.0 129.8 L154.0 128.8 L158.0 128.0 L162.0 127.4 L166.0 127.0 L170.0 126.7 L174.0 126.5 L178.0 126.6 L182.0 126.8 L186.0 127.1 L190.0 127.6 L194.0 128.3 L198.0 129.1 L202.0 130.0 L206.0 131.1 L210.0 132.3 L214.0 133.7 L218.0 135.2 L222.0 136.8 L226.0 138.5 L230.0 140.4 L234.0 142.3 L238.0 144.3 L242.0 146.4 L246.0 148.6 L250.0 150.9 L254.0 153.2 L258.0 155.6 L262.0 158.0 L266.0 160.5 L270.0 163.0 L274.0 165.5 L278.0 168.0 L282.0 170.5 L286.0 173.0 L290.0 175.5 L294.0 178.0 L298.0 180.4 L302.0 182.8 L306.0 185.1 L310.0 187.4 L314.0 189.6 L318.0 191.8 L322.0 193.8 L326.0 195.8 L330.0 197.6 L334.0 199.4 L338.0 201.0 L342.0 202.5 L346.0 203.9 L350.0 205.2 L354.0 206.3 L358.0 207.3 L362.0 208.2 L366.0 208.8 L370.0 209.4 L370.0 169.2 L366.0 168.9 L362.0 168.4 L358.0 167.8 L354.0 167.1 L350.0 166.2 L346.0 165.2 L342.0 164.0 L338.0 162.7 L334.0 161.3 L330.0 159.8 L326.0 158.2 L322.0 156.5 L318.0 154.7 L314.0 152.8 L310.0 150.8 L306.0 148.8 L302.0 146.7 L298.0 144.5 L294.0 142.3 L290.0 140.1 L286.0 137.9 L282.0 135.6 L278.0 133.3 L274.0 131.0 L270.0 128.8 L266.0 126.5 L262.0 124.3 L258.0 122.1 L254.0 120.0 L250.0 117.9 L246.0 115.9 L242.0 113.9 L238.0 112.0 L234.0 110.3 L230.0 108.6 L226.0 107.0 L222.0 105.5 L218.0 104.1 L214.0 102.9 L210.0 101.7 L206.0 100.8 L202.0 99.9 L198.0 99.2 L194.0 98.6 L190.0 98.2 L186.0 97.9 L182.0 97.8 L178.0 97.9 L174.0 98.1 L170.0 98.5 L166.0 99.0 L162.0 99.7 L158.0 100.6 L154.0 101.6 L150.0 102.8 L146.0 104.1 L142.0 105.6 L138.0 107.3 L134.0 109.1 L130.0 111.1 Z" class="" style="fill:var(--warm-soft);stroke:none"/>
+<path d="M130.0 111.1 L134.0 109.1 L138.0 107.3 L142.0 105.6 L146.0 104.1 L150.0 102.8 L154.0 101.6 L158.0 100.6 L162.0 99.7 L166.0 99.0 L170.0 98.5 L174.0 98.1 L178.0 97.9 L182.0 97.8 L186.0 97.9 L190.0 98.2 L194.0 98.6 L198.0 99.2 L202.0 99.9 L206.0 100.8 L210.0 101.7 L214.0 102.9 L218.0 104.1 L222.0 105.5 L226.0 107.0 L230.0 108.6 L234.0 110.3 L238.0 112.0 L242.0 113.9 L246.0 115.9 L250.0 117.9 L254.0 120.0 L258.0 122.1 L262.0 124.3 L266.0 126.5 L270.0 128.8 L274.0 131.0 L278.0 133.3 L282.0 135.6 L286.0 137.9 L290.0 140.1 L294.0 142.3 L298.0 144.5 L302.0 146.7 L306.0 148.8 L310.0 150.8 L314.0 152.8 L318.0 154.7 L322.0 156.5 L326.0 158.2 L330.0 159.8 L334.0 161.3 L338.0 162.7 L342.0 164.0 L346.0 165.2 L350.0 166.2 L354.0 167.1 L358.0 167.8 L362.0 168.4 L366.0 168.9 L370.0 169.2" class="" style="fill:none;stroke:var(--warm);stroke-width:1.2"/>
+<path d="M106.0 290.0 L106.0 150.1 L107.2 149.3 L108.4 148.6 L109.6 147.8 L110.8 147.1 L112.0 146.4 L113.2 145.7 L114.4 144.9 L115.6 144.3 L116.8 143.6 L118.0 142.9 L119.2 142.2 L120.4 141.6 L121.6 141.0 L122.8 140.3 L124.0 139.7 L125.2 139.1 L126.4 138.6 L127.6 138.0 L128.8 137.4 L130.0 136.9 L130.0 290.0 Z" class="" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.4"/>
+<path d="M370.0 290.0 L370.0 169.2 L371.6 169.3 L373.2 169.3 L374.8 169.3 L376.4 169.3 L378.0 169.3 L379.6 169.3 L381.2 169.2 L382.8 169.1 L384.4 169.0 L386.0 168.8 L387.6 168.6 L389.2 168.4 L390.8 168.2 L392.4 167.9 L394.0 167.7 L395.6 167.3 L397.2 167.0 L398.8 166.6 L400.4 166.3 L402.0 165.8 L402.0 290.0 Z" class="" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<path d="M66.0 180.4 L69.7 177.4 L73.4 174.3 L77.0 171.3 L80.7 168.4 L84.4 165.5 L88.1 162.7 L91.8 160.0 L95.4 157.3 L99.1 154.7 L102.8 152.2 L106.5 149.8 L110.2 147.5 L113.8 145.3 L117.5 143.2 L121.2 141.2 L124.9 139.3 L128.6 137.5 L132.2 135.9 L135.9 134.4 L139.6 133.0 L143.3 131.7 L147.0 130.6 L150.6 129.6 L154.3 128.8 L158.0 128.0 L161.7 127.5 L165.4 127.0 L169.0 126.7 L172.7 126.6 L176.4 126.5 L180.1 126.6 L183.8 126.9 L187.4 127.3 L191.1 127.8 L194.8 128.4 L198.5 129.2 L202.2 130.1 L205.8 131.1 L209.5 132.2 L213.2 133.4 L216.9 134.8 L220.6 136.2 L224.2 137.8 L227.9 139.4 L231.6 141.1 L235.3 142.9 L239.0 144.8 L242.6 146.8 L246.3 148.8 L250.0 150.9 L253.7 153.0 L257.4 155.2 L261.0 157.4 L264.7 159.7 L268.4 162.0 L272.1 164.3 L275.8 166.6 L279.4 168.9 L283.1 171.2 L286.8 173.5 L290.5 175.8 L294.2 178.1 L297.8 180.3 L301.5 182.5 L305.2 184.7 L308.9 186.8 L312.6 188.9 L316.2 190.8 L319.9 192.8 L323.6 194.6 L327.3 196.4 L331.0 198.1 L334.6 199.7 L338.3 201.1 L342.0 202.5 L345.7 203.8 L349.4 205.0 L353.0 206.1 L356.7 207.0 L360.4 207.8 L364.1 208.5 L367.8 209.1 L371.4 209.5 L375.1 209.9 L378.8 210.0 L382.5 210.1 L386.2 210.0 L389.8 209.7 L393.5 209.4 L397.2 208.8 L400.9 208.2 L404.6 207.4 L408.2 206.5 L411.9 205.4 L415.6 204.2 L419.3 202.9 L423.0 201.4 L426.6 199.9 L430.3 198.2 L434.0 196.3" class="" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<path d="M66.0 158.5 L69.7 155.2 L73.4 151.9 L77.0 148.7 L80.7 145.6 L84.4 142.5 L88.1 139.4 L91.8 136.5 L95.4 133.6 L99.1 130.8 L102.8 128.0 L106.5 125.4 L110.2 122.9 L113.8 120.4 L117.5 118.1 L121.2 115.9 L124.9 113.8 L128.6 111.8 L132.2 110.0 L135.9 108.2 L139.6 106.6 L143.3 105.1 L147.0 103.8 L150.6 102.6 L154.3 101.5 L158.0 100.6 L161.7 99.8 L165.4 99.1 L169.0 98.6 L172.7 98.2 L176.4 97.9 L180.1 97.8 L183.8 97.9 L187.4 98.0 L191.1 98.3 L194.8 98.7 L198.5 99.3 L202.2 99.9 L205.8 100.7 L209.5 101.6 L213.2 102.6 L216.9 103.8 L220.6 105.0 L224.2 106.3 L227.9 107.7 L231.6 109.2 L235.3 110.8 L239.0 112.5 L242.6 114.2 L246.3 116.0 L250.0 117.9 L253.7 119.8 L257.4 121.8 L261.0 123.8 L264.7 125.8 L268.4 127.9 L272.1 129.9 L275.8 132.0 L279.4 134.1 L283.1 136.2 L286.8 138.3 L290.5 140.4 L294.2 142.4 L297.8 144.5 L301.5 146.4 L305.2 148.4 L308.9 150.3 L312.6 152.1 L316.2 153.9 L319.9 155.6 L323.6 157.2 L327.3 158.7 L331.0 160.2 L334.6 161.6 L338.3 162.8 L342.0 164.0 L345.7 165.1 L349.4 166.0 L353.0 166.9 L356.7 167.6 L360.4 168.2 L364.1 168.7 L367.8 169.0 L371.4 169.3 L375.1 169.3 L378.8 169.3 L382.5 169.1 L386.2 168.8 L389.8 168.3 L393.5 167.7 L397.2 167.0 L400.9 166.1 L404.6 165.1 L408.2 164.0 L411.9 162.7 L415.6 161.3 L419.3 159.7 L423.0 158.1 L426.6 156.3 L430.3 154.3 L434.0 152.3" class="ln ln-d" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M106.0 287.0 L106.0 293.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="106.0" y="308.0" class="t t-s t-mono" text-anchor="middle">a(t)</text>
+<path d="M130.0 287.0 L130.0 293.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<path d="M370.0 287.0 L370.0 293.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="370.0" y="308.0" class="t t-s t-mono" text-anchor="middle">b(t)</text>
+<path d="M402.0 287.0 L402.0 293.0" class="ln" style="stroke-width:1;stroke:var(--muted)"/>
+<text x="102.0" y="326.0" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">−f(a)·a′Δt: se pierde</text>
+<text x="406.0" y="326.0" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">+f(b)·b′Δt: se gana</text>
+<text x="178.0" y="83.9" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">+ fₜ·Δt (franja entre curvas)</text>
+<text x="242.0" y="248.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">∫ f(x,t) dx</text>
+<rect x="480.0" y="70.0" width="265.0" height="180.0" rx="10" class="caja"/>
+<text x="612.0" y="96.0" class="t t-s t-b" text-anchor="middle">d/dt ∫ de a(t) a b(t) de f(x,t) dx</text>
+<text x="500.0" y="130.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--good)">= f(b(t),t)·b′(t)</text>
+<text x="500.0" y="156.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--c-apl)">− f(a(t),t)·a′(t)</text>
+<text x="500.0" y="182.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--warm)">+ ∫ ∂f/∂t (x,t) dx</text>
+<text x="612.0" y="220.0" class="t t-s t-m" text-anchor="middle">bordes que se mueven</text>
+<text x="612.0" y="238.0" class="t t-s t-m" text-anchor="middle">+ curva que se mueve</text>
+</svg></div><figcaption><b>Los tres términos de Leibniz.</b> El área bajo <span class="math">f(\cdot,t)</span> entre <span class="math">a(t)</span> y <span class="math">b(t)</span> (azul) y la misma área un instante después. Lo que cambia se reparte en tres franjas: una vertical a la derecha, de alto <span class="math">f(b,t)</span> y ancho <span class="math">b'\,\Delta t</span> (verde, se gana); una a la izquierda, de alto <span class="math">f(a,t)</span> y ancho <span class="math">a'\,\Delta t</span> (rosa, se pierde), y la franja delgada entre las dos curvas, de grosor <span class="math">f_t\,\Delta t</span> (naranja).</figcaption></figure><div class="enunciado enunciado-ejemplo" id="cv08-ej-feynman"><p class="enunciado-t"><b>Ejemplo 8.20</b> <span class="nombre">(la transformada de la campana)</span></p><p>Sea <span class="math">I(t)=\int_0^\infty e^{-x^2}\cos(tx)\,dx</span>, con <span class="math">I(0)=\frac{\sqrt\pi}{2}</span> por el <a class="ref" href="#cv08-gauss">Teorema 8.7</a>. Derivando bajo el signo integral (sobre <span class="math">[0,\infty)</span> la regla sigue valiendo porque <span class="math">|x\,e^{-x^2}\sin(tx)|\le x\,e^{-x^2}</span>, que es integrable y no depende de <span class="math">t</span>) y después integrando por partes con <span class="math">u=\sin(tx)</span>, <span class="math">dv=-x\,e^{-x^2}dx</span>:</p><div class="math-display">I'(t)=\int_0^\infty-x\,e^{-x^2}\sin(tx)\,dx=\Bigl[\tfrac12e^{-x^2}\sin(tx)\Bigr]_0^\infty-\frac t2\int_0^\infty e^{-x^2}\cos(tx)\,dx=-\frac t2\,I(t).</div><p>La ecuación <span class="math">I'=-\frac t2I</span> con <span class="math">I(0)=\frac{\sqrt\pi}2</span> tiene la solución <span class="math">I(t)=\frac{\sqrt\pi}{2}e^{-t^2/4}</span>: la transformada de Fourier de una campana es otra campana. Esta técnica de meter un parámetro y derivar se conoce como el truco de Feynman, que la popularizó.</p></div><div class="prose"><p>Sobre intervalos infinitos, como en el ejemplo, hace falta una cota de <span class="math">|f_t|</span> por una función integrable que no dependa de <span class="math">t</span>; la versión general es el teorema de la convergencia dominada de <a href="https://aaramirez.github.io/medida/" target="_blank" rel="noopener">Teoría de la medida</a>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Volumen de la bola, integral de Gauss y Monte Carlo</h3></div><p>Vas a calcular con SymPy el volumen de la bola en esféricas y la integral de Gauss en polares, y a estimar el volumen de la bola con puntos al azar en NumPy. Trabaja en la carpeta <code>varias-variables</code> del <a href="01-curvas-parametricas.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\varias-variables</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/varias-variables</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>esfera_y_gauss.py</code> dentro de <code>varias-variables</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Volumen de la esfera en esfericas, integral de Gauss en polares y Monte Carlo.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python esfera_y_gauss.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln"></span>
+<span class="ln">rho, th, ph, r, R = sp.symbols("rho theta phi r R", positive=True)</span>
+<span class="ln"></span>
+<span class="ln"># 1. Volumen de la bola de radio R en coordenadas esfericas</span>
+<span class="ln">jac = rho**2 * sp.sin(ph)</span>
+<span class="ln">vol = sp.integrate(jac, (rho, 0, R), (ph, 0, sp.pi), (th, 0, 2 * sp.pi))</span>
+<span class="ln">print("Volumen de la bola:", vol)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Integral de Gauss: el cuadrado de la integral es una integral doble en polares</span>
+<span class="ln">I2 = sp.integrate(sp.exp(-r**2) * r, (r, 0, sp.oo), (th, 0, 2 * sp.pi))</span>
+<span class="ln">print("Integral doble de e^(-x^2-y^2) en el plano:", I2)</span>
+<span class="ln">print("Integral de Gauss:", sp.sqrt(I2), "=", sp.N(sp.sqrt(I2), 12))</span>
+<span class="ln"></span>
+<span class="ln"># 3. Monte Carlo: puntos al azar en el cubo [-1, 1]^3; la fraccion dentro de la bola por 8.</span>
+<span class="ln">#    Se repite 40 veces con cada n y se mide el error tipico (raiz del error cuadratico medio).</span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln">exacto = 4 * np.pi / 3</span>
+<span class="ln">print(f"{'n':&gt;9} {'una corrida':&gt;12} {'error tipico':&gt;13} {'error*raiz(n)':&gt;14}")</span>
+<span class="ln">for n in (10**2, 10**3, 10**4, 10**5, 10**6):</span>
+<span class="ln">    est = np.array([8 * ((rng.uniform(-1, 1, size=(n, 3))**2).sum(axis=1) &lt;= 1).mean() for _ in range(40)])</span>
+<span class="ln">    err = np.sqrt(((est - exacto)**2).mean())</span>
+<span class="ln">    print(f"{n:&gt;9} {est[0]:&gt;12.5f} {err:&gt;13.5f} {err * np.sqrt(n):&gt;14.3f}")</span>
+<span class="ln"></span>
+<span class="ln"># 4. La integral de Gauss con Monte Carlo: promedio de e^(-x^2) en [-5, 5] por 10</span>
+<span class="ln">x = rng.uniform(-5, 5, size=10**6)</span>
+<span class="ln">print("Gauss por Monte Carlo:", round(10 * np.exp(-x**2).mean(), 4), " raiz de pi:", round(np.sqrt(np.pi), 4))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python esfera_y_gauss.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 esfera_y_gauss.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Volumen de la bola: 4*pi*R**3/3</span>
+<span class="ln">Integral doble de e^(-x^2-y^2) en el plano: pi</span>
+<span class="ln">Integral de Gauss: sqrt(pi) = 1.77245385091</span>
+<span class="ln">        n  una corrida  error tipico  error*raiz(n)</span>
+<span class="ln">      100      4.96000       0.40402          4.040</span>
+<span class="ln">     1000      4.05600       0.11958          3.781</span>
+<span class="ln">    10000      4.14480       0.04473          4.473</span>
+<span class="ln">   100000      4.19344       0.01121          3.544</span>
+<span class="ln">  1000000      4.18977       0.00428          4.275</span>
+<span class="ln">Gauss por Monte Carlo: 1.7712  raiz de pi: 1.7725</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> SymPy da las fórmulas exactas, <span class="math">\frac43\pi R^3</span> y <span class="math">\sqrt\pi</span>, porque en esféricas y en polares las integrales se separan. En Monte Carlo, una corrida suelta puede caer lejos o cerca por azar, pero el error típico se divide por unas 3 cada vez que <span class="math">n</span> se multiplica por 10, y la última columna, error por <span class="math">\sqrt n</span>, se queda cerca de 4: el error baja como <span class="math">1/\sqrt n</span>. Para ganar una cifra decimal hay que multiplicar los puntos por 100. Con otra semilla los números cambian, pero no ese ritmo.</p></div><div class="ml"><b>En la práctica</b><p><b>El jacobiano en la tecnología.</b> En aprendizaje automático, los <b>flujos normalizantes</b> (<i>normalizing flows</i>) generan datos transformando una campana de Gauss con una función invertible <span class="math">T</span>, y la densidad que resulta se calcula con el cambio de variables: se resta <span class="math">\log|\det DT|</span>. Bibliotecas como PyTorch y <b>JAX</b> (biblioteca de Python para cálculo numérico con diferenciación automática, <i>autodiff</i>) calculan ese jacobiano con diferenciación automática (<code>torch.autograd.functional.jacobian</code>, <code>jax.jacfwd</code>). La transformación de <b>Box-Muller</b> (1958), con la que muchas bibliotecas producían números al azar con distribución normal, es la demostración de Gauss al revés: elige un ángulo uniforme y un radio <span class="math">r=\sqrt{-2\ln U}</span>, y en polares sale una campana. En física e ingeniería, la potencia que radia una antena se integra sobre una esfera con el factor <span class="math">\sin\varphi</span>, y los programas de dinámica de fluidos y de elementos finitos integran sobre cada celda de la malla llevándola a un cuadrado o un cubo de referencia, con el jacobiano de esa transformación.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cv08-ejr-1"><p class="enunciado-t"><b>Ejercicio 8.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula el área del anillo <span class="math">1\le x^2+y^2\le4</span> y la integral <span class="math">\iint(x^2+y^2)\,dA</span> sobre él, en polares.</p></div><details class="pista"><summary>Pista</summary><p>Los límites son <span class="math">1\le r\le2</span>, <span class="math">0\le\theta\le2\pi</span>; no olvides el factor <span class="math">r</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Área: <span class="math">\int_0^{2\pi}\int_1^2r\,dr\,d\theta=2\pi\cdot\frac32=3\pi</span>. La integral: <span class="math">\int_0^{2\pi}\int_1^2r^3\,dr\,d\theta=2\pi\cdot\frac{16-1}{4}=\frac{15\pi}{2}</span>.</p></details><div class="ejercicio" id="cv08-ejr-2"><p class="enunciado-t"><b>Ejercicio 8.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula el jacobiano de la transformación <span class="math">x=2u</span>, <span class="math">y=3v</span> y úsalo para hallar el área de la elipse <span class="math">\frac{x^2}{4}+\frac{y^2}{9}\le1</span>.</p></div><details class="pista"><summary>Pista</summary><p>La transformación lleva el disco <span class="math">u^2+v^2\le1</span> a la elipse.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dfrac{\partial(x,y)}{\partial(u,v)}=\det\begin{pmatrix}2&amp;0\\0&amp;3\end{pmatrix}=6</span>. El área es <span class="math">\iint_{u^2+v^2\le1}6\,du\,dv=6\pi</span>. En general, la elipse de semiejes <span class="math">a</span> y <span class="math">b</span> tiene área <span class="math">\pi ab</span>.</p></details><div class="ejercicio" id="cv08-ejr-3"><p class="enunciado-t"><b>Ejercicio 8.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe en cilíndricas y calcula el volumen del cilindro <span class="math">x^2+y^2\le4</span>, <span class="math">0\le z\le3</span>, y la integral de <span class="math">z</span> sobre él.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">0\le r\le2</span>, <span class="math">0\le\theta\le2\pi</span>, <span class="math">0\le z\le3</span>, con <span class="math">dV=r\,dr\,d\theta\,dz</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Volumen: <span class="math">2\pi\cdot2\cdot3=12\pi</span>. <span class="math">\iiint z\,dV=2\pi\cdot2\cdot\frac92=18\pi</span>. La altura media es <span class="math">\frac{18\pi}{12\pi}=\frac32</span>, la mitad de la altura, como se esperaba.</p></details><div class="ejercicio" id="cv08-ejr-4"><p class="enunciado-t"><b>Ejercicio 8.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>La región <span class="math">E</span> del primer cuadrante está limitada por las hipérbolas <span class="math">xy=1</span>, <span class="math">xy=3</span> y las rectas <span class="math">y=x</span>, <span class="math">y=2x</span>. Con <span class="math">u=xy</span>, <span class="math">v=y/x</span>, calcula su área.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">\dfrac{\partial(u,v)}{\partial(x,y)}</span> y escríbelo en función de <span class="math">v</span>; después usa <a class="ref" href="#eq:cv08-inverso">(8.1)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\dfrac{\partial(u,v)}{\partial(x,y)}=\det\begin{pmatrix}y&amp;x\\-y/x^2&amp;1/x\end{pmatrix}=\frac yx+\frac yx=2v</span>, así que <span class="math">\Bigl|\dfrac{\partial(x,y)}{\partial(u,v)}\Bigr|=\dfrac1{2v}</span>. La región es <span class="math">1\le u\le3</span>, <span class="math">1\le v\le2</span>, y el área es <span class="math">\int_1^3\int_1^2\frac{dv}{2v}\,du=2\cdot\frac{\ln2}{2}=\ln2\approx0{,}693</span>.</p></details><div class="ejercicio" id="cv08-ejr-5"><p class="enunciado-t"><b>Ejercicio 8.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula la masa de la semiesfera <span class="math">x^2+y^2+z^2\le1</span>, <span class="math">z\ge0</span>, con densidad <span class="math">\delta=z</span>, y la altura de su centro de masa.</p></div><details class="pista"><summary>Pista</summary><p>En esféricas, <span class="math">z=\rho\cos\varphi</span> y <span class="math">0\le\varphi\le\pi/2</span>. Para el centro de masa necesitas <span class="math">\iiint z\cdot z\,dV</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">m=\int_0^{2\pi}\int_0^{\pi/2}\int_0^1\rho\cos\varphi\,\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=2\pi\cdot\frac12\cdot\frac14=\frac\pi4</span>. <span class="math">\iiint z^2\,dV=2\pi\int_0^{\pi/2}\cos^2\varphi\sin\varphi\,d\varphi\int_0^1\rho^4d\rho=2\pi\cdot\frac13\cdot\frac15=\frac{2\pi}{15}</span>. La altura del centro de masa es <span class="math">\frac{2\pi/15}{\pi/4}=\frac{8}{15}\approx0{,}533</span>, más arriba que el <span class="math">\frac38</span> de la semiesfera homogénea, porque la densidad crece con la altura.</p></details><div class="ejercicio" id="cv08-ejr-6"><p class="enunciado-t"><b>Ejercicio 8.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Para qué valores de <span class="math">q</span> converge <span class="math">\iiint_{\rho\ge1}\rho^{-q}\,dV</span> en <span class="math">\mathbb R^3</span>? Calcula su valor cuando converge.</p></div><details class="pista"><summary>Pista</summary><p>En esféricas, la integral es <span class="math">4\pi\int_1^\infty\rho^{2-q}\,d\rho</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Converge si y solo si <span class="math">2-q&lt;-1</span>, es decir <span class="math">q&gt;3</span>, y vale <span class="math">\dfrac{4\pi}{q-3}</span>. Es el caso <span class="math">n=3</span> de la regla general: converge si <span class="math">q&gt;n</span>.</p></details><div class="ejercicio" id="cv08-ejr-7"><p class="enunciado-t"><b>Ejercicio 8.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con la regla de Leibniz completa, calcula <span class="math">\dfrac{d}{dt}\displaystyle\int_0^{t^2}\sin(tx)\,dx</span> y compruébalo integrando primero.</p></div><details class="pista"><summary>Pista</summary><p>Aquí <span class="math">a(t)=0</span>, <span class="math">b(t)=t^2</span> y <span class="math">f_t=x\cos(tx)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por <a class="ref" href="#eq:cv08-leibniz-completa">(8.7)</a>: <span class="math">\sin(t^3)\cdot2t+\int_0^{t^2}x\cos(tx)\,dx</span>. Integrando primero, <span class="math">\int_0^{t^2}\sin(tx)dx=\frac{1-\cos(t^3)}{t}</span>, cuya derivada es <span class="math">\frac{3t^3\sin(t^3)-1+\cos(t^3)}{t^2}</span>. Calculando <span class="math">\int_0^{t^2}x\cos(tx)dx=\frac{t^2\sin(t^3)}{t}+\frac{\cos(t^3)-1}{t^2}</span> por partes, la suma da lo mismo.</p></details><div class="ejercicio" id="cv08-ejr-8"><p class="enunciado-t"><b>Ejercicio 8.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Usa la integral de Gauss y un cambio de variables para probar que <span class="math">\displaystyle\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\pi/a}</span> para <span class="math">a&gt;0</span>, y deriva respecto de <span class="math">a</span> bajo el signo integral para obtener <span class="math">\displaystyle\int_{-\infty}^{\infty}x^2e^{-x^2}dx</span>.</p></div><details class="pista"><summary>Pista</summary><p>Sustituye <span class="math">u=\sqrt a\,x</span>. Al derivar respecto de <span class="math">a</span> baja un factor <span class="math">-x^2</span>; después pon <span class="math">a=1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">u=\sqrt a\,x</span>, <span class="math">du=\sqrt a\,dx</span> y la integral es <span class="math">\frac{1}{\sqrt a}\sqrt\pi</span>. Derivando los dos lados respecto de <span class="math">a</span>: <span class="math">\int-x^2e^{-ax^2}dx=-\frac12\sqrt\pi\,a^{-3/2}</span>. Con <span class="math">a=1</span>, <span class="math">\int_{-\infty}^\infty x^2e^{-x^2}dx=\frac{\sqrt\pi}{2}</span>. (Derivar bajo el signo es válido porque <span class="math">x^2e^{-ax^2}\le x^2e^{-a_0x^2}</span>, integrable, para <span class="math">a\ge a_0&gt;0</span>.) Es la cuenta que da la varianza de la distribución normal.</p></details><div class="ejercicio" id="cv08-ejr-9"><p class="enunciado-t"><b>Ejercicio 8.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el volumen de la bola unidad de <span class="math">\mathbb R^4</span> es <span class="math">\frac{\pi^2}{2}</span>, escribiendo <span class="math">\mathbb R^4=\mathbb R^2\times\mathbb R^2</span> y usando polares en cada plano.</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">(x_1,x_2)</span> en polares <span class="math">(r,\alpha)</span> y <span class="math">(x_3,x_4)</span> en polares <span class="math">(s,\beta)</span>, el factor es <span class="math">r\,s</span> y la bola es <span class="math">r^2+s^2\le1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El volumen es <span class="math">\int_0^{2\pi}\int_0^{2\pi}\iint_{r^2+s^2\le1,\ r,s\ge0}r\,s\,dr\,ds\,d\alpha\,d\beta=4\pi^2\int_0^1r\int_0^{\sqrt{1-r^2}}s\,ds\,dr=4\pi^2\int_0^1\frac{r(1-r^2)}{2}dr=4\pi^2\cdot\frac18=\frac{\pi^2}{2}\approx4{,}935</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Elegir las coordenadas</h3></div><div class="code-copia"><pre><code>Dame seis integrales dobles y triples sobre regiones distintas (discos, anillos, conos, cilindros, paralelogramos, sólidos entre paraboloides) sin decirme cómo resolverlas. Para cada una, pídeme que elija las coordenadas, escriba los límites y el jacobiano, y revisa mi elección antes de que calcule. Si elijo coordenadas que complican el problema, muéstrame por qué.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi jacobiano</h3></div><div class="code-copia"><pre><code>Voy a calcular el determinante jacobiano de las coordenadas esféricas y de la transformación $u=xy$, $v=y/x$. No me des el resultado: revisa cada derivada parcial y cada paso del determinante, y dime si debo usar el jacobiano o su inverso en cada caso.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Al cambiar de coordenadas, el jacobiano es el precio de cambio entre áreas. Un rectangulito de lados <span class="math">\Delta u</span> y <span class="math">\Delta v</span> se transforma casi en un paralelogramo de área <span class="math">|\partial(x,y)/\partial(u,v)|\,\Delta u\,\Delta v</span>, y ese factor entra en la integral: <span class="math">r</span> en polares y cilíndricas, <span class="math">\rho^2\sin\varphi</span> en esféricas, <span class="math">|\det A|</span> en una sustitución lineal. Con polares, el disco del sendero del mirador se vuelve un rectángulo y su roca mide <span class="math">25\pi/8</span>; la integral de Gauss, que no tiene primitiva, sale elevándola al cuadrado. El mismo factor decide la convergencia de las integrales impropias, que depende de la dimensión, y Fubini permite derivar bajo el signo integral.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuánto vale el jacobiano de las coordenadas polares y qué significa?</summary><p><span class="math">r</span>: una celda de lados <span class="math">\Delta r</span> y <span class="math">\Delta\theta</span> tiene área <span class="math">r\,\Delta r\,\Delta\theta</span>, más grande cuanto más lejos del origen.</p></details><details><summary>¿Cuál es el elemento de volumen en esféricas, con <span class="math">\varphi</span> medido desde el eje <span class="math">z</span>?</summary><p><span class="math">dV=\rho^2\sin\varphi\,d\rho\,d\theta\,d\varphi</span>.</p></details><details><summary>¿Por qué el truco de Gauss necesita dos dimensiones?</summary><p>Porque en polares el factor <span class="math">r</span> convierte <span class="math">e^{-r^2}</span> en <span class="math">r\,e^{-r^2}</span>, que sí tiene primitiva, <span class="math">-\frac12e^{-r^2}</span>.</p></details><details><summary>Si la sustitución está dada como <span class="math">u=u(x,y)</span>, <span class="math">v=v(x,y)</span>, ¿qué factor va en la integral?</summary><p>El inverso de <span class="math">|\partial(u,v)/\partial(x,y)|</span>, que es <span class="math">|\partial(x,y)/\partial(u,v)|</span>.</p></details><details><summary>¿Para qué <span class="math">p</span> converge <span class="math">\iint_{r\ge1}(x^2+y^2)^{-p}dA</span>, y por qué no es la misma frontera que en una variable?</summary><p>Para <span class="math">p&gt;1</span>; el anillo de radio <span class="math">r</span> mide <span class="math">2\pi r</span>, y la función tiene que decaer más rápido para compensar.</p></details><details><summary>¿Cuánta roca hay sobre el disco del sendero del mirador?</summary><p><span class="math">\frac{25\pi}{8}\approx9{,}817</span> km²·hm.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la función gamma y por qué <span class="math">\Gamma(\frac12)=\sqrt\pi</span> es la integral de Gauss disfrazada?<small>Pista: busca «gamma function one half Gaussian integral».</small></li><li>¿Cuál es el volumen de la bola unidad en <span class="math">\mathbb R^n</span> y por qué tiende a cero cuando <span class="math">n</span> crece?<small>Pista: busca «volume of an n-ball».</small></li><li>¿Qué es la transformación de Radon y cómo la usa la tomografía computarizada para reconstruir una imagen?<small>Pista: busca «Radon transform computed tomography».</small></li><li>¿Cómo se integra numéricamente sobre la esfera, por ejemplo con la cuadratura de Lebedev, en química cuántica?<small>Pista: busca «Lebedev quadrature sphere».</small></li><li>¿Qué es el método de Marsaglia (método polar) y por qué evita calcular senos y cosenos?<small>Pista: busca «Marsaglia polar method».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals" target="_blank" rel="noopener">Change of Variables in Multiple Integrals (OpenStax Calculus 3) <small>el jacobiano y ejemplos resueltos, en inglés</small></a><a class="vid" href="https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates" target="_blank" rel="noopener">Double Integrals in Polar Coordinates (OpenStax Calculus 3) <small>regiones polares y volúmenes, en inglés</small></a><a class="vid" href="https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates" target="_blank" rel="noopener">Triple Integrals in Cylindrical and Spherical Coordinates (OpenStax Calculus 3) <small>los dos sistemas del espacio con ejercicios, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Gaussian_integral" target="_blank" rel="noopener">Gaussian integral <small>varias demostraciones y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Leibniz_integral_rule" target="_blank" rel="noopener">Leibniz integral rule <small>enunciados, demostraciones y el truco de Feynman, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.tplquad.html" target="_blank" rel="noopener">scipy.integrate.tplquad <small>integrales triples numéricas en Python, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  const RM=2,TAU=2*Math.PI;
+  const st=()=>({nr:+$('#v8a-nr').value,nt:+$('#v8a-nt').value,i:+$('#v8a-i').value,j:+$('#v8a-j').value});
+  const dibujar=canvasWidget($('#v8a-cv'),w=>w<560?1.7:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const s=st(),ancho=w>=560;
+    const pw=ancho?w/2:w,ph=ancho?h:h/2;
+    const acc=hexRgb(tok('--accent')),warm=tok('--warm'),mut=tok('--muted'),ink=tok('--ink');
+    ctx.font='12px '+tok('--f-mono');
+    // panel 1: rectángulo (r,θ)
+    const m=34,x0=m,y0=ph-28,W=pw-m-20,H=ph-50;
+    const X=r=>x0+r/RM*W,Y=t=>y0-t/TAU*H;
+    ctx.strokeStyle=mut;ctx.lineWidth=0.8;
+    for(let a=0;a<=s.nr;a++){ctx.beginPath();ctx.moveTo(X(RM*a/s.nr),y0);ctx.lineTo(X(RM*a/s.nr),Y(TAU));ctx.stroke();}
+    for(let b=0;b<=s.nt;b++){ctx.beginPath();ctx.moveTo(X(0),Y(TAU*b/s.nt));ctx.lineTo(X(RM),Y(TAU*b/s.nt));ctx.stroke();}
+    ctx.fillStyle='rgba('+acc.join(',')+',0.18)';
+    for(let a=0;a<s.nr;a++)for(let b=0;b<s.nt;b++){ctx.fillRect(X(RM*a/s.nr),Y(TAU*(b+1)/s.nt),W/s.nr,H/s.nt);}
+    ctx.fillStyle=tok('--warm-soft');ctx.strokeStyle=warm;ctx.lineWidth=2.5;
+    const cx1=X(RM*(s.i-1)/s.nr),cy1=Y(TAU*s.j/s.nt);
+    ctx.fillRect(cx1,cy1,W/s.nr,H/s.nt);ctx.strokeRect(cx1,cy1,W/s.nr,H/s.nt);
+    ctx.fillStyle=mut;ctx.textAlign='center';ctx.textBaseline='top';
+    ctx.fillText('0',X(0),y0+5);ctx.fillText('1',X(1),y0+5);ctx.fillText('2  r',X(2)-4,y0+5);
+    ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillText('2π',x0-5,Y(TAU));ctx.fillText('π',x0-5,Y(Math.PI));ctx.fillText('θ',x0-5,Y(TAU)+16);
+    ctx.textAlign='left';ctx.textBaseline='top';ctx.fillStyle=ink;ctx.font='600 13px '+tok('--f-body');
+    ctx.fillText('Plano (r, θ): celdas iguales',x0,4);
+    // panel 2: disco
+    const ox=ancho?pw:0,oy=ancho?0:ph;
+    const cx=ox+pw/2,cy=oy+ph/2+8,Rp=Math.min(pw,ph)/2-22;
+    const amax=(RM-RM/(2*s.nr));
+    for(let a=0;a<s.nr;a++){
+      const rm=RM*(a+0.5)/s.nr,al=0.08+0.55*rm/amax;
+      for(let b=0;b<s.nt;b++){
+        const t1=TAU*b/s.nt,t2=TAU*(b+1)/s.nt,r1=Rp*a/s.nr,r2=Rp*(a+1)/s.nr;
+        ctx.beginPath();ctx.arc(cx,cy,r2,-t1,-t2,true);ctx.arc(cx,cy,r1,-t2,-t1,false);ctx.closePath();
+        ctx.fillStyle='rgba('+acc.join(',')+','+al.toFixed(3)+')';ctx.fill();
+        ctx.strokeStyle=tok('--card');ctx.lineWidth=1;ctx.stroke();
+      }
+    }
+    const t1=TAU*(s.j-1)/s.nt,t2=TAU*s.j/s.nt,r1=Rp*(s.i-1)/s.nr,r2=Rp*s.i/s.nr;
+    ctx.beginPath();ctx.arc(cx,cy,r2,-t1,-t2,true);ctx.arc(cx,cy,r1,-t2,-t1,false);ctx.closePath();
+    ctx.fillStyle=tok('--warm-soft');ctx.fill();ctx.strokeStyle=warm;ctx.lineWidth=2.5;ctx.stroke();
+    ctx.fillStyle=ink;ctx.textAlign='left';ctx.textBaseline='top';ctx.font='600 13px '+tok('--f-body');
+    ctx.fillText('Plano (x, y): crecen con r',ox+10,oy+4);
+  });
+  function leer(){
+    const nr=+$('#v8a-nr').value,nt=+$('#v8a-nt').value;
+    const ei=$('#v8a-i'),ej=$('#v8a-j');ei.max=nr;ej.max=nt;if(+ei.value>nr)ei.value=nr;if(+ej.value>nt)ej.value=nt;
+    const s=st();
+    ['nr','nt','i','j'].forEach(k=>$('#v8a-'+k+'-o').textContent=$('#v8a-'+k).value);
+    const dr=RM/s.nr,dt=TAU/s.nt,r1=dr*(s.i-1),r2=dr*s.i,rm=(r1+r2)/2;
+    const ex=(r2*r2-r1*r1)/2*dt;
+    const g=(nm,v,ok)=>'<span>'+nm+' = '+dec(v,4)+(ok?' <b>(igual al exacto)</b>':(' ('+(v<ex?'se queda corto en ':'se pasa en ')+dec(Math.abs(v-ex)/ex*100,1)+' %)'))+'</span>';
+    let o='<span class="big">Área exacta de la celda: ((r₂² − r₁²)/2)·Δθ = '+dec(ex,4)+'</span>';
+    o+='<span>Δr = '+dec(dr,3)+', Δθ = '+dec(dt,3)+' rad: en el plano (r, θ) la celda mide Δr·Δθ = '+dec(dr*dt,4)+', igual que todas.</span>';
+    o+=g('radio medio · Δr·Δθ, con r = '+dec(rm,3),rm*dr*dt,true);
+    o+=g('radio de adentro · Δr·Δθ, con r = '+dec(r1,3),r1*dr*dt,Math.abs(r1*dr*dt-ex)<1e-12);
+    o+=g('radio de afuera · Δr·Δθ, con r = '+dec(r2,3),r2*dr*dt,false);
+    o+='<span>Factor de área (jacobiano en el centro): r = '+dec(rm,3)+'. La celda de la orilla mide '+dec((RM-dr/2)/(dr/2),0)+' veces la del centro.</span>';
+    $('#v8a-out').innerHTML=o;dibujar();
+  }
+  ['nr','nt','i','j'].forEach(k=>$('#v8a-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',');
+  const cam={az:-35*Math.PI/180,el:0.38};
+  const ZS=2; // la altura se dibuja ampliada 2 veces para que se lea
+  const OFF=0.9; // el origen se baja para centrar la campana
+  const g=(x,y)=>Math.exp(-(x*x+y*y));
+  function I1(R){const n=400,h=2*R/n;let s=0;for(let i=0;i<=n;i++){const x=-R+i*h,w=(i===0||i===n)?1:(i%2?4:2);s+=w*Math.exp(-x*x);}return s*h/3;}
+  let jugando=false,raf=0;
+  const dibujar=canvasWidget($('#v8b-cv'),w=>w<520?0.95:0.66,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const V0=vista3d(w,h,cam,2.25),V=Object.assign({},V0,{P:q=>V0.P([q[0],q[1],q[2]-OFF])});
+    const al=+$('#v8b-a').value*Math.PI/180,R=+$('#v8b-R').value;
+    ejes3d(ctx,V,2,k=>String(k).replace('-','−'));
+    const acc=hexRgb(tok('--accent'));
+    // regiones sobre el plano z = 0
+    const circ=(r,col,lw,dash)=>{const P=[];for(let i=0;i<=72;i++){const t=i/72*2*Math.PI;P.push([r*Math.cos(t),r*Math.sin(t),0]);}
+      for(let i=0;i<72;i++)linea3d(ctx,V,P[i],P[i+1],col,lw,dash);};
+    poli3d(ctx,V,[[-R,-R,0],[R,-R,0],[R,R,0],[-R,R,0]],'rgba('+acc.join(',')+',0.10)',tok('--accent'),2);
+    circ(R,tok('--good'),2.4);circ(R*Math.SQRT2,tok('--c-tra'),2,[6,4]);
+    // superficie barrida
+    if(al>0.01)caras3d(ctx,V,(r,t)=>[r*Math.cos(t),r*Math.sin(t),ZS*Math.exp(-r*r)],[0,2.5],[0,al],14,Math.max(2,Math.round(al/(2*Math.PI)*40)),acc,0.42,'rgba('+acc.join(',')+',0.35)');
+    // perfil en el plano que gira
+    const P=[];for(let i=0;i<=60;i++){const x=-2.5+5*i/60;P.push([x*Math.cos(al),x*Math.sin(al),ZS*Math.exp(-x*x)]);}
+    for(let i=0;i<60;i++)linea3d(ctx,V,P[i],P[i+1],tok('--warm'),3);
+  });
+  function leer(){
+    const R=+$('#v8b-R').value,a=+$('#v8b-a').value;
+    $('#v8b-a-o').textContent=a+'°';$('#v8b-R-o').textContent=dec(R,1);
+    const d1=Math.PI*(1-Math.exp(-R*R)),i1=I1(R),q=i1*i1,d2=Math.PI*(1-Math.exp(-2*R*R));
+    let o='<span class="big">'+dec(d1,4)+' ≤ '+dec(q,4)+' ≤ '+dec(d2,4)+'</span>';
+    o+='<span>Disco de radio R: π(1 − e^(−R²)) = '+dec(d1,4)+' (en polares, ∫₀^R e^(−r²)·r dr tiene primitiva).</span>';
+    o+='<span>Cuadrado [−R, R]²: (∫ de −R a R de e^(−x²) dx)² = '+dec(i1,4)+'² = '+dec(q,4)+'.</span>';
+    o+='<span>Disco de radio R√2: π(1 − e^(−2R²)) = '+dec(d2,4)+'.</span>';
+    o+='<span>El sándwich tiene ancho '+dec(d2-d1,4)+'; cuando R crece se cierra sobre π = 3,1416, y la integral de una variable sobre √π = 1,7725.</span>';
+    if(a<360)o+='<span>El perfil lleva '+a+'° de los 360° de la vuelta: la campana es el perfil girado, por eso en polares solo depende de r.</span>';
+    $('#v8b-out').innerHTML=o;dibujar();
+  }
+  function paso(){if(!jugando)return;const e=$('#v8b-a');let v=+e.value+5;if(v>360)v=0;e.value=v;leer();raf=requestAnimationFrame(paso);}
+  $('#v8b-play').addEventListener('click',()=>{jugando=!jugando;$('#v8b-play').setAttribute('aria-pressed',String(jugando));$('#v8b-play').textContent=jugando?'Detener':'Girar el perfil';if(jugando){cancelAnimationFrame(raf);paso();}});
+  $('#v8b-todo').addEventListener('click',()=>{jugando=false;$('#v8b-play').setAttribute('aria-pressed','false');$('#v8b-play').textContent='Girar el perfil';$('#v8b-a').value=360;leer();});
+  $('#v8b-a').addEventListener('input',leer);$('#v8b-R').addEventListener('input',leer);
+  const sinc=()=>{$('#v8b-g').value=Math.round(((cam.az*180/Math.PI+180)%360+360)%360-180);$('#v8b-g-o').textContent=$('#v8b-g').value+'°';};
+  girar3d($('#v8b-cv'),cam,()=>{sinc();dibujar();});
+  $('#v8b-g').addEventListener('input',()=>{cam.az=(+$('#v8b-g').value)*Math.PI/180;$('#v8b-g-o').textContent=$('#v8b-g').value+'°';dibujar();});
+  $('#v8b-g-o').textContent='−35°';
+  leer();
+})();
+</script>
+<script>
+(function(){
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+  const {$,tok,canvasWidget,hexRgb}=window.Lab;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const cam={az:-20*Math.PI/180,el:0.42};
+  const D=Math.PI/180;
+  const S=(r,t,p)=>[r*Math.sin(p)*Math.cos(t),r*Math.sin(p)*Math.sin(t),r*Math.cos(p)];
+  function lee(){const r=+$('#v8c-r').value,t=+$('#v8c-t').value*D,p=+$('#v8c-p').value*D;
+    const dr=+$('#v8c-dr').value,dt=+$('#v8c-dt').value*D,dp=Math.min(+$('#v8c-dp').value*D,Math.PI-p);return {r,t,p,dr,dt,dp};}
+  const dibujar=canvasWidget($('#v8c-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const q=lee(),V=vista3d(w,h,cam,3.2);
+    ejes3d(ctx,V,3,k=>String(k).replace('-','−'));
+    malla3d(ctx,V,(p,t)=>S(q.r,t,p),[0,Math.PI],[0,2*Math.PI],8,16,'rgba(128,138,160,0.28)',0.8);
+    const P=S(q.r,q.t,q.p),Sh=[P[0],P[1],0];
+    linea3d(ctx,V,[0,0,0],Sh,tok('--muted'),1.2,[4,4]);linea3d(ctx,V,P,Sh,tok('--muted'),1.2,[4,4]);
+    const a=Math.min(0.7,q.r*0.6),N=24;
+    for(let i=0;i<N;i++){linea3d(ctx,V,[a*Math.cos(q.t*i/N),a*Math.sin(q.t*i/N),0],[a*Math.cos(q.t*(i+1)/N),a*Math.sin(q.t*(i+1)/N),0],tok('--warm'),2.4);
+      linea3d(ctx,V,S(a,q.t,q.p*i/N),S(a,q.t,q.p*(i+1)/N),tok('--good'),2.4);}
+    // ladrillo: las seis caras en cuadritos, ordenados por profundidad
+    const r1=q.r,r2=q.r+q.dr,t1=q.t,t2=q.t+q.dt,p1=q.p,p2=q.p+q.dp,n=6,Q=[];
+    const cara=(f)=>{for(let i=0;i<n;i++)for(let j=0;j<n;j++){const c=[f(i/n,j/n),f((i+1)/n,j/n),f((i+1)/n,(j+1)/n),f(i/n,(j+1)/n)];Q.push([c.reduce((s,x)=>s+V.prof(x),0)/4,c]);}};
+    const L=(a,b,s)=>a+(b-a)*s;
+    [r1,r2].forEach(r=>cara((u,v)=>S(r,L(t1,t2,u),L(p1,p2,v))));
+    [t1,t2].forEach(t=>cara((u,v)=>S(L(r1,r2,u),t,L(p1,p2,v))));
+    [p1,p2].forEach(p=>cara((u,v)=>S(L(r1,r2,u),L(t1,t2,v),p)));
+    Q.sort((x,y)=>x[0]-y[0]);
+    const acc=hexRgb(tok('--accent'));
+    Q.forEach(([,c])=>poli3d(ctx,V,c,'rgba('+acc.join(',')+',0.22)','rgba('+acc.join(',')+',0.25)',0.5));
+    // aristas del ladrillo desde P
+    const ed=(f,col)=>{for(let i=0;i<16;i++)linea3d(ctx,V,f(i/16),f((i+1)/16),col,3);};
+    ed(s=>S(L(r1,r2,s),t1,p1),tok('--accent'));ed(s=>S(r1,t1,L(p1,p2,s)),tok('--good'));ed(s=>S(r1,L(t1,t2,s),p1),tok('--warm'));
+    linea3d(ctx,V,[0,0,0],P,tok('--accent'),2.6);
+    const pp=V.P(P);ctx.beginPath();ctx.arc(pp[0],pp[1],5,0,7);ctx.fillStyle=tok('--ink');ctx.fill();
+    ctx.font='600 14px '+tok('--f-body');ctx.fillText('P',pp[0]+8,pp[1]-8);
+  });
+  function leer(){
+    const q=lee();
+    $('#v8c-r-o').textContent=dec(q.r,2);$('#v8c-t-o').textContent=$('#v8c-t').value+'°';$('#v8c-p-o').textContent=$('#v8c-p').value+'°';
+    $('#v8c-dr-o').textContent=dec(q.dr,2);$('#v8c-dt-o').textContent=$('#v8c-dt').value+'°';$('#v8c-dp-o').textContent=$('#v8c-dp').value+'°';
+    const P=S(q.r,q.t,q.p),r2=q.r+q.dr,p2=q.p+q.dp;
+    const ex=(r2**3-q.r**3)/3*(Math.cos(q.p)-Math.cos(p2))*q.dt;
+    const ap=q.r*q.r*Math.sin(q.p)*q.dr*q.dt*q.dp;
+    const rc=q.r+q.dr/2,pc=q.p+q.dp/2,apc=rc*rc*Math.sin(pc)*q.dr*q.dt*q.dp;
+    let o='<span class="big">P = ('+dec(P[0],3)+', '+dec(P[1],3)+', '+dec(P[2],3)+')</span>';
+    o+='<span>x = ρ sen φ cos θ, y = ρ sen φ sen θ, z = ρ cos φ; la sombra está a distancia ρ sen φ = '+dec(q.r*Math.sin(q.p),3)+' del eje z.</span>';
+    o+='<span>Lados del ladrillo en P: Δρ = '+dec(q.dr,3)+', ρ·Δφ = '+dec(q.r*q.dp,3)+', ρ sen φ·Δθ = '+dec(q.r*Math.sin(q.p)*q.dt,3)+' (ángulos en radianes).</span>';
+    o+='<span>Volumen exacto: ((ρ₂³ − ρ₁³)/3)(cos φ₁ − cos φ₂)·Δθ = '+dec(ex,4)+'.</span>';
+    o+='<span>ρ² sen φ·ΔρΔθΔφ evaluado en P: '+dec(ap,4)+'; en el centro del ladrillo: '+dec(apc,4)+(ex>0?' (error '+dec(Math.abs(apc-ex)/ex*100,1)+' %)':'')+'. Achica los Δ y mira el error bajar.</span>';
+    if(q.p<0.01)o+='<span>Con φ = 0, P está en el eje z y sen φ = 0: el ladrillo es una cuña que toca el eje, y la aproximación en P da 0.</span>';
+    $('#v8c-out').innerHTML=o;dibujar();
+  }
+  ['r','t','p','dr','dt','dp'].forEach(k=>$('#v8c-'+k).addEventListener('input',leer));
+  const sinc=()=>{$('#v8c-g').value=Math.round(((cam.az*180/Math.PI+180)%360+360)%360-180);$('#v8c-g-o').textContent=$('#v8c-g').value+'°';};
+  girar3d($('#v8c-cv'),cam,()=>{sinc();dibujar();});
+  $('#v8c-g').addEventListener('input',()=>{cam.az=(+$('#v8c-g').value)*Math.PI/180;$('#v8c-g-o').textContent=$('#v8c-g').value+'°';dibujar();});
+  $('#v8c-g-o').textContent='−20°';
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const dec=(v,d)=>{const s=Math.abs(v)<5e-10?0:v;return s.toFixed(d).replace('.',',').replace('-','−');};
+  const sg=v=>v<0?'−'+Math.abs(v):String(v);
+  // cada paralelogramo: dos formas lineales [p,q] con su intervalo
+  const REG=[{f:[[1,1,0,2],[1,-2,0,3]]},{f:[[-1,1,0,1],[2,1,1,4]]},{f:[[1,1,-1,1],[1,-1,-1,1]]}];
+  const SUS=[[1,0,0,1],[1,1,1,-2],[-1,1,2,1],[1,1,1,-1],[2,0,1,1]];
+  function vertices(R){const [[p1,q1,a1,b1],[p2,q2,a2,b2]]=R.f,det=p1*q2-p2*q1;
+    const sol=(s,t)=>[(s*q2-q1*t)/det,(p1*t-p2*s)/det];return [sol(a1,a2),sol(b1,a2),sol(b1,b2),sol(a1,b2)];}
+  const area=P=>Math.abs(P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1];},0))/2;
+  const coef=()=>['a','b','c','d'].map(k=>+$('#v8d-'+k).value);
+  function panel(ctx,x0,y0,W,H,P,ejx,ejy,titulo){
+    const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
+    let mnx=Math.min(0,...xs),mxx=Math.max(0,...xs),mny=Math.min(0,...ys),mxy=Math.max(0,...ys);
+    const sp=Math.max(mxx-mnx,mxy-mny,1)*1.25,cx=(mnx+mxx)/2,cy=(mny+mxy)/2;
+    const s=Math.min(W,H-30)/sp,X=x=>x0+W/2+(x-cx)*s,Y=y=>y0+30+(H-30)/2-(y-cy)*s;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    const st=sp>8?2:1;
+    for(let k=Math.ceil((cx-sp/2)/st)*st;k<=cx+sp/2;k+=st){ctx.beginPath();ctx.moveTo(X(k),Y(cy-sp/2));ctx.lineTo(X(k),Y(cy+sp/2));ctx.stroke();}
+    for(let k=Math.ceil((cy-sp/2)/st)*st;k<=cy+sp/2;k+=st){ctx.beginPath();ctx.moveTo(X(cx-sp/2),Y(k));ctx.lineTo(X(cx+sp/2),Y(k));ctx.stroke();}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(X(cx-sp/2),Y(0));ctx.lineTo(X(cx+sp/2),Y(0));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(X(0),Y(cy-sp/2));ctx.lineTo(X(0),Y(cy+sp/2));ctx.stroke();
+    ctx.fillStyle=tok('--muted');ctx.font='12px '+tok('--f-mono');ctx.textAlign='right';ctx.textBaseline='top';
+    ctx.fillText(ejx,X(cx+sp/2)-2,Y(0)+3);ctx.textAlign='left';ctx.fillText(ejy,X(0)+4,Y(cy+sp/2)+2);
+    ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.closePath();ctx.fillStyle=tok('--accent-soft');ctx.fill();
+    const lado=(i,col)=>{const a=P[i],b=P[(i+1)%4];ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke();};
+    lado(0,tok('--warm'));lado(2,tok('--warm'));lado(1,tok('--accent'));lado(3,tok('--accent'));
+    ctx.fillStyle=tok('--ink');ctx.font='600 13px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText(titulo,x0+6,y0+4);
+  }
+  const dibujar=canvasWidget($('#v8d-cv'),w=>w<560?1.6:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const R=REG[+$('#v8d-reg').value],P=vertices(R),[a,b,c,d]=coef();
+    const Q=P.map(([x,y])=>[a*x+b*y,c*x+d*y]);
+    const ancho=w>=560,pw=ancho?w/2:w,ph=ancho?h:h/2;
+    panel(ctx,0,0,pw-8,ph,P,'x','y','Plano (x, y): la región D');
+    panel(ctx,ancho?pw+8:0,ancho?0:ph,pw-8,ph,Q,'u','v','Plano (u, v): la imagen');
+  });
+  function leer(){
+    const s=$('#v8d-sus').value;
+    if(s!=='m'){SUS[+s].forEach((v,i)=>{$('#v8d-'+'abcd'[i]).value=v;});}
+    ['a','b','c','d'].forEach(k=>$('#v8d-'+k+'-o').textContent=sg(+$('#v8d-'+k).value));
+    const R=REG[+$('#v8d-reg').value],P=vertices(R),[a,b,c,d]=coef();
+    const Q=P.map(([x,y])=>[a*x+b*y,c*x+d*y]),det=a*d-b*c;
+    const rect=Math.abs(det)>0&&[0,1,2,3].every(i=>{const p=Q[i],q=Q[(i+1)%4];return Math.abs(p[0]-q[0])<1e-9||Math.abs(p[1]-q[1])<1e-9;});
+    const AD=area(P),AQ=area(Q);
+    let o='<div class="v8d-pasos">';
+    o+='<span class="big">'+(det===0?'La sustitución aplasta el plano: no sirve':rect?'La imagen es un rectángulo: la sustitución sirve':'La imagen es otro paralelogramo: prueba otra')+'</span>';
+    o+='<span>1. Matriz ∂(u,v)/∂(x,y) = ( '+sg(a)+'  '+sg(b)+' ; '+sg(c)+'  '+sg(d)+' ).</span>';
+    o+='<span>2. Determinante: ad − bc = ('+sg(a)+')('+sg(d)+') − ('+sg(b)+')('+sg(c)+') = '+sg(det)+'.</span>';
+    if(det!==0){
+      o+='<span>3. Factor para la integral en (u, v): |∂(x,y)/∂(u,v)| = 1/|'+sg(det)+'| = '+dec(1/Math.abs(det),4)+'.</span>';
+      o+='<span>4. Área de la imagen: '+dec(AQ,4)+(rect?' (base por altura del rectángulo ['+dec(Math.min(...Q.map(q=>q[0])),2)+', '+dec(Math.max(...Q.map(q=>q[0])),2)+'] × ['+dec(Math.min(...Q.map(q=>q[1])),2)+', '+dec(Math.max(...Q.map(q=>q[1])),2)+'])':'')+'.</span>';
+      o+='<span>5. Área de D = área de la imagen × '+dec(1/Math.abs(det),4)+' = '+dec(AQ/Math.abs(det),4)+'; medida directamente en el plano (x, y): '+dec(AD,4)+'.</span>';
+    }else o+='<span>Con determinante 0 las dos filas son proporcionales: u y v miden lo mismo y todo D cae sobre una recta del plano (u, v), de área 0.</span>';
+    o+='</div>';
+    $('#v8d-out').innerHTML=o;dibujar();
+  }
+  $('#v8d-reg').addEventListener('change',leer);$('#v8d-sus').addEventListener('change',leer);
+  ['a','b','c','d'].forEach(k=>$('#v8d-'+k).addEventListener('input',()=>{$('#v8d-sus').value='m';leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve}=window.Lab;
+  const dec=(v,d)=>v.toFixed(d).replace('.',',').replace('-','−');
+  const YMAX=12;
+  // integral de r^(k−2p)·c entre 1 y R, con k = n − 1
+  const F=(n,p,R)=>{const c=[2,2*Math.PI,4*Math.PI][n-1]/(n===1?2:1),e=n-2*p;return Math.abs(e)<1e-9?c*Math.log(R):c*(Math.pow(R,e)-1)/e;};
+  const lim=(n,p)=>{const c=[1,2*Math.PI,4*Math.PI][n-1],e=2*p-n;return e>1e-9?c/e:Infinity;};
+  const cols=()=>[tok('--warm'),tok('--accent'),tok('--c-tra')];
+  const dibujar=canvasWidget($('#v8e-cv'),w=>w<520?0.85:0.55,(ctx,w,h)=>{
+    const p=+$('#v8e-p').value,L=+$('#v8e-R').value,tres=$('#v8e-3d').checked;
+    const Fr=frame(ctx,w,h,{x0:0,x1:4,y0:0,y1:YMAX,sx:1,sy:2,etiqueta:v=>String(v)});
+    const C=cols(),ns=tres?[1,2,3]:[1,2];
+    ns.forEach(n=>{const l=lim(n,p);if(isFinite(l)&&l<=YMAX){Fr.clip();ctx.strokeStyle=C[n-1];ctx.setLineDash([6,5]);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(Fr.X(0),Fr.Y(l));ctx.lineTo(Fr.X(4),Fr.Y(l));ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+      curve(ctx,Fr,t=>F(n,p,Math.pow(10,t)),C[n-1],3);});
+    Fr.clip();ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(Fr.X(L),Fr.Y(0));ctx.lineTo(Fr.X(L),Fr.Y(YMAX));ctx.stroke();ctx.restore();
+    ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='right';ctx.fillText('log₁₀ R',Fr.X(4)-2,Fr.Y(0)-6);
+  });
+  function leer(){
+    const p=+$('#v8e-p').value,L=+$('#v8e-R').value,R=Math.pow(10,L),tres=$('#v8e-3d').checked;
+    $('#v8e-p-o').textContent=dec(p,2);$('#v8e-R-o').textContent=R<100?dec(R,2):Math.round(R).toLocaleString('es');
+    const nom=['En la recta (n = 1)','En el plano (n = 2)','En el espacio (n = 3)'],fr=['p > 1/2','p > 1','p > 3/2'];
+    let o='<span class="big">p = '+dec(p,2)+': '+(p>1?'converge en el plano':'diverge en el plano')+'</span>';
+    (tres?[1,2,3]:[1,2]).forEach(n=>{const v=F(n,p,R),l=lim(n,p);
+      o+='<span>'+nom[n-1]+': hasta R vale '+dec(v,4)+'. '+(isFinite(l)?'Converge a '+dec(l,4)+' (porque '+fr[n-1]+').':'Diverge: crece sin cota (hace falta '+fr[n-1]+').')+'</span>';});
+    if(p>0.5&&p<=1)o+='<span class="ok">Estás en la franja 1/2 &lt; p ≤ 1: converge en la recta y diverge en el plano. El anillo de radio r mide 2πr, y eso le agrega un factor r al integrando.</span>';
+    $('#v8e-out').innerHTML=o;dibujar();
+  }
+  $('#v8e-p').addEventListener('input',leer);$('#v8e-R').addEventListener('input',leer);$('#v8e-3d').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>
