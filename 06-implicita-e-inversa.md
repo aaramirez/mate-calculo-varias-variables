@@ -254,7 +254,7 @@ $$
 \|\mathbf x_l-\mathbf x_k\|\le\sum_{j=k}^{l-1}q^j\,\|\mathbf x_1-\mathbf x_0\|\le\frac{q^k}{1-q}\,\|\mathbf x_1-\mathbf x_0\| ,
 $$
 
-que tiende a $0$: la sucesión es de Cauchy. Como $\mathbb R^n$ es completo, converge a algún $\mathbf x^*$, que está en $K$ porque $K$ es cerrado. $T$ es continua (es lipschitziana), así que $T(\mathbf x^*)=\lim T(\mathbf x_k)=\lim\mathbf x_{k+1}=\mathbf x^*$. Si hubiera otro punto fijo $\mathbf z$, $\|\mathbf x^*-\mathbf z\|=\|T\mathbf x^*-T\mathbf z\|\le q\|\mathbf x^*-\mathbf z\|$ obligaría a $\|\mathbf x^*-\mathbf z\|=0$. La cota [(6.3)](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#eq:cv06-error) sale de hacer $l\to\infty$. $\blacksquare$
+que tiende a $0$: la sucesión es de Cauchy. Como $\mathbb R^n$ es completo, converge a algún $\mathbf x^*$, que está en $K$ porque $K$ es cerrado. $T$ es continua (es lipschitziana), así que $T(\mathbf x^*)=\lim T(\mathbf x_k)=\lim\mathbf x_{k+1}=\mathbf x^*$. Si hubiera otro punto fijo $\mathbf z$, $\|\mathbf x^*-\mathbf z\|=\|T\mathbf x^*-T\mathbf z\|\le q\|\mathbf x^*-\mathbf z\|$ obligaría a $\|\mathbf x^*-\mathbf z\|=0$. La cota [(6.3)](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#eq:cv06-error) sale de hacer $l\to\infty$.
 
 ∎
 
@@ -286,7 +286,7 @@ $$
 \mathbf g(\mathbf y+\mathbf l)-\mathbf g(\mathbf y)-B^{-1}\mathbf l=\mathbf k-B^{-1}(B\mathbf k+\boldsymbol\epsilon)=-B^{-1}\boldsymbol\epsilon(\mathbf k),
 $$
 
-y $\dfrac{\|B^{-1}\boldsymbol\epsilon(\mathbf k)\|}{\|\mathbf l\|}\le\|B^{-1}\|\,\dfrac{\|\boldsymbol\epsilon(\mathbf k)\|}{\|\mathbf k\|}\cdot2\mu\to0$ cuando $\mathbf l\to\mathbf0$ (porque entonces $\mathbf k\to\mathbf0$). Así $D\mathbf g(\mathbf y)=B^{-1}$, que es [(6.2)](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#eq:cv06-inversa). Finalmente $D\mathbf g=(D\mathbf f\circ\mathbf g)^{-1}$ es continua: $\mathbf g$ es continua, $D\mathbf f$ también, y la inversa de una matriz es continua en sus entradas (fórmula de Cramer). $\blacksquare$
+y $\dfrac{\|B^{-1}\boldsymbol\epsilon(\mathbf k)\|}{\|\mathbf l\|}\le\|B^{-1}\|\,\dfrac{\|\boldsymbol\epsilon(\mathbf k)\|}{\|\mathbf k\|}\cdot2\mu\to0$ cuando $\mathbf l\to\mathbf0$ (porque entonces $\mathbf k\to\mathbf0$). Así $D\mathbf g(\mathbf y)=B^{-1}$, que es [(6.2)](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#eq:cv06-inversa). Finalmente $D\mathbf g=(D\mathbf f\circ\mathbf g)^{-1}$ es continua: $\mathbf g$ es continua, $D\mathbf f$ también, y la inversa de una matriz es continua en sus entradas (fórmula de Cramer).
 
 ∎
 
@@ -298,7 +298,7 @@ $$
 D\mathbf G=\begin{pmatrix}I_n&0\\ D_{\mathbf x}F&D_{\mathbf y}F\end{pmatrix},\qquad \det D\mathbf G=\det D_{\mathbf y}F ,
 $$
 
-que no se anula en $(\mathbf a,\mathbf b)$. Por el [Teorema 6.6](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#cv06-inversa), $\mathbf G$ tiene una inversa $C^1$ de un entorno de $\mathbf G(\mathbf a,\mathbf b)=(\mathbf a,\mathbf0)$ en un entorno de $(\mathbf a,\mathbf b)$, que se puede achicar a la forma $A'\times B$. Como $\mathbf G$ no cambia las $\mathbf x$, su inversa tampoco: $\mathbf G^{-1}(\mathbf x,\mathbf w)=(\mathbf x,\boldsymbol\psi(\mathbf x,\mathbf w))$ con $\boldsymbol\psi$ de clase $C^1$. Se define $\varphi(\mathbf x)=\boldsymbol\psi(\mathbf x,\mathbf0)$ en un abierto $A\ni\mathbf a$ donde $(\mathbf x,\mathbf0)$ está en el dominio de $\mathbf G^{-1}$. Para $(\mathbf x,\mathbf y)\in A\times B$: $F(\mathbf x,\mathbf y)=\mathbf0$ si y solo si $\mathbf G(\mathbf x,\mathbf y)=(\mathbf x,\mathbf0)$, si y solo si $\mathbf y=\boldsymbol\psi(\mathbf x,\mathbf0)=\varphi(\mathbf x)$. Derivar $F(\mathbf x,\varphi(\mathbf x))=\mathbf0$ con la regla de la cadena da $D_{\mathbf x}F+D_{\mathbf y}F\,D\varphi=0$, la fórmula del enunciado. $\blacksquare$
+que no se anula en $(\mathbf a,\mathbf b)$. Por el [Teorema 6.6](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#cv06-inversa), $\mathbf G$ tiene una inversa $C^1$ de un entorno de $\mathbf G(\mathbf a,\mathbf b)=(\mathbf a,\mathbf0)$ en un entorno de $(\mathbf a,\mathbf b)$, que se puede achicar a la forma $A'\times B$. Como $\mathbf G$ no cambia las $\mathbf x$, su inversa tampoco: $\mathbf G^{-1}(\mathbf x,\mathbf w)=(\mathbf x,\boldsymbol\psi(\mathbf x,\mathbf w))$ con $\boldsymbol\psi$ de clase $C^1$. Se define $\varphi(\mathbf x)=\boldsymbol\psi(\mathbf x,\mathbf0)$ en un abierto $A\ni\mathbf a$ donde $(\mathbf x,\mathbf0)$ está en el dominio de $\mathbf G^{-1}$. Para $(\mathbf x,\mathbf y)\in A\times B$: $F(\mathbf x,\mathbf y)=\mathbf0$ si y solo si $\mathbf G(\mathbf x,\mathbf y)=(\mathbf x,\mathbf0)$, si y solo si $\mathbf y=\boldsymbol\psi(\mathbf x,\mathbf0)=\varphi(\mathbf x)$. Derivar $F(\mathbf x,\varphi(\mathbf x))=\mathbf0$ con la regla de la cadena da $D_{\mathbf x}F+D_{\mathbf y}F\,D\varphi=0$, la fórmula del enunciado.
 
 ∎
 

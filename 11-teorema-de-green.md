@@ -89,7 +89,7 @@ $$
 
 El signo cambió respecto del caso de $P$ porque, con orientación positiva, el lado de valores grandes de $x$ se recorre en el sentido en que crece $y$, mientras que el lado de valores grandes de $y$ se recorre en el sentido en que decrece $x$. Sumando las dos igualdades sale [(11.1)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-green).
 
-*Regiones que se parten en piezas simples.* Si $D$ se corta con finitos segmentos o arcos en piezas $D_1,\dots,D_m$, cada una de tipo I y II, la fórmula vale en cada pieza. Al sumar, las integrales dobles se suman a $\iint_D$; en las integrales de línea, cada corte pertenece al borde de dos piezas vecinas y se recorre una vez en cada sentido, así que se cancela. Queda solo $\oint_{\partial D}$. $\blacksquare$
+*Regiones que se parten en piezas simples.* Si $D$ se corta con finitos segmentos o arcos en piezas $D_1,\dots,D_m$, cada una de tipo I y II, la fórmula vale en cada pieza. Al sumar, las integrales dobles se suman a $\iint_D$; en las integrales de línea, cada corte pertenece al borde de dos piezas vecinas y se recorre una vez en cada sentido, así que se cancela. Queda solo $\oint_{\partial D}$.
 
 ∎
 
@@ -139,7 +139,7 @@ $$
 \bigl(Q_x-P_y\bigr)(\mathbf a)=\lim_{r\to0}\frac{1}{\pi r^2}\oint_{C_r}\mathbf F\cdot d\mathbf r .
 $$
 
-**Demostración · [Corolario 11.6](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#cv11-densidad).** Sea $g=Q_x-P_y$, continua. Por Green, $\frac{1}{\pi r^2}\oint_{C_r}\mathbf F\cdot d\mathbf r=\frac{1}{\pi r^2}\iint_{B(\mathbf a,r)}g\,dA$, el promedio de $g$ en el disco. Dado $\varepsilon>0$, la continuidad da un $r_0$ con $|g(\mathbf x)-g(\mathbf a)|<\varepsilon$ en $B(\mathbf a,r_0)$; para $r<r_0$, el promedio dista menos de $\varepsilon$ de $g(\mathbf a)$. $\blacksquare$
+**Demostración · [Corolario 11.6](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#cv11-densidad).** Sea $g=Q_x-P_y$, continua. Por Green, $\frac{1}{\pi r^2}\oint_{C_r}\mathbf F\cdot d\mathbf r=\frac{1}{\pi r^2}\iint_{B(\mathbf a,r)}g\,dA$, el promedio de $g$ en el disco. Dado $\varepsilon>0$, la continuidad da un $r_0$ con $|g(\mathbf x)-g(\mathbf a)|<\varepsilon$ en $B(\mathbf a,r_0)$; para $r<r_0$, el promedio dista menos de $\varepsilon$ de $g(\mathbf a)$.
 
 ∎
 
@@ -175,7 +175,7 @@ $$
 \oint_{C_1}\mathbf F\cdot d\mathbf r-\oint_{C_2}\mathbf F\cdot d\mathbf r=\iint_D(Q_x-P_y)\,dA=0 .
 $$
 
-Si las curvas se cortan, se elige una circunferencia $C_\varepsilon$ alrededor de $\mathbf p$ tan chica que quede dentro de las dos, y se compara cada una con $C_\varepsilon$. $\blacksquare$
+Si las curvas se cortan, se elige una circunferencia $C_\varepsilon$ alrededor de $\mathbf p$ tan chica que quede dentro de las dos, y se compara cada una con $C_\varepsilon$.
 
 ∎
 
@@ -239,7 +239,7 @@ $$
 x\,dy-y\,dx=\bigl[x_i(y_{i+1}-y_i)-y_i(x_{i+1}-x_i)\bigr]dt=\bigl(x_iy_{i+1}-x_{i+1}y_i\bigr)\,dt,
 $$
 
-porque los términos en $t$ se cancelan. Integrando de 0 a 1 y sumando, [(11.2)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-area) da la fórmula. $\blacksquare$
+porque los términos en $t$ se cancelan. Integrando de 0 a 1 y sumando, [(11.2)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-area) da la fórmula.
 
 ∎
 
@@ -348,7 +348,7 @@ $$
 \oint_{\partial D}\mathbf F\cdot\mathbf n\,ds=\iint_D\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\right)dA=\iint_D\operatorname{div}\mathbf F\,dA .\tag{11.3}
 $$
 
-**Demostración · [Teorema 11.13](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#cv11-flujo).** Se aplica [(11.1)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-green) al campo $(\tilde P,\tilde Q)=(-Q,P)$, que también es $C^1$: $\oint-Q\,dx+P\,dy=\iint\bigl(\tilde Q_x-\tilde P_y\bigr)dA=\iint(P_x+Q_y)\,dA$. $\blacksquare$
+**Demostración · [Teorema 11.13](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#cv11-flujo).** Se aplica [(11.1)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-green) al campo $(\tilde P,\tilde Q)=(-Q,P)$, que también es $C^1$: $\oint-Q\,dx+P\,dy=\iint\bigl(\tilde Q_x-\tilde P_y\bigr)dA=\iint(P_x+Q_y)\,dA$.
 
 ∎
 
@@ -394,7 +394,7 @@ $$
 
 Con la primera expresión, solo el último término depende de $y$, y el teorema fundamental del cálculo da $\varphi_y(x,y)=Q(x,y)$. Con la segunda, solo el último depende de $x$, y da $\varphi_x(x,y)=P(x,y)$. Entonces $\nabla\varphi=\mathbf F$.
 
-Para un abierto simplemente conexo cualquiera, la misma idea funciona con caminos poligonales: Green, aplicado a las regiones que encierran dos de ellos, da independencia del camino. El detalle técnico, que dos poligonales pueden cortarse muchas veces, se resuelve en [Topología](https://aaramirez.github.io/mate-topologia/temario.html). $\blacksquare$
+Para un abierto simplemente conexo cualquiera, la misma idea funciona con caminos poligonales: Green, aplicado a las regiones que encierran dos de ellos, da independencia del camino. El detalle técnico, que dos poligonales pueden cortarse muchas veces, se resuelve en [Topología](https://aaramirez.github.io/mate-topologia/temario.html).
 
 ∎
 

@@ -111,7 +111,7 @@ $$
 |x_k|\le\|\mathbf x\|\le|x_1|+\dots+|x_n| ,\tag{1.4}
 $$
 
-la primera porque $x_k^2\le x_1^2+\dots+x_n^2$ y la segunda porque, al elevar al cuadrado, el lado derecho tiene todos los $x_k^2$ más productos dobles no negativos. Si $\mathbf r(t)\to\mathbf L$, dado $\varepsilon$ se toma el $\delta$ de la definición, y $|x_k(t)-L_k|\le\|\mathbf r(t)-\mathbf L\|<\varepsilon$. Recíprocamente, si cada $x_k(t)\to L_k$, dado $\varepsilon$ se elige $\delta_k$ con $|x_k(t)-L_k|<\varepsilon/n$ y $\delta=\min_k\delta_k$; entonces $\|\mathbf r(t)-\mathbf L\|\le\sum_k|x_k(t)-L_k|<\varepsilon$. $\blacksquare$
+la primera porque $x_k^2\le x_1^2+\dots+x_n^2$ y la segunda porque, al elevar al cuadrado, el lado derecho tiene todos los $x_k^2$ más productos dobles no negativos. Si $\mathbf r(t)\to\mathbf L$, dado $\varepsilon$ se toma el $\delta$ de la definición, y $|x_k(t)-L_k|\le\|\mathbf r(t)-\mathbf L\|<\varepsilon$. Recíprocamente, si cada $x_k(t)\to L_k$, dado $\varepsilon$ se elige $\delta_k$ con $|x_k(t)-L_k|<\varepsilon/n$ y $\delta=\min_k\delta_k$; entonces $\|\mathbf r(t)-\mathbf L\|\le\sum_k|x_k(t)-L_k|<\varepsilon$.
 
 ∎
 
@@ -131,13 +131,13 @@ Las reglas de derivación pasan a las funciones vectoriales con una precaución:
 
 **Proposición 1.6** (reglas de derivación). Sean $\mathbf r,\mathbf s:I\to\mathbb R^n$ y $\varphi:I\to\mathbb R$ derivables. Entonces **(a)** $(\mathbf r+\mathbf s)'=\mathbf r'+\mathbf s'$; **(b)** $(\varphi\,\mathbf r)'=\varphi'\,\mathbf r+\varphi\,\mathbf r'$; **(c)** $(\mathbf r\cdot\mathbf s)'=\mathbf r'\cdot\mathbf s+\mathbf r\cdot\mathbf s'$; **(d)** si $n=3$, $(\mathbf r\times\mathbf s)'=\mathbf r'\times\mathbf s+\mathbf r\times\mathbf s'$, en ese orden; **(e)** si $\varphi:J\to I$ es derivable, $(\mathbf r\circ\varphi)'(u)=\varphi'(u)\,\mathbf r'(\varphi(u))$.
 
-**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-reglas).** Todas se reducen a las componentes y a las reglas de una variable. Para (c), $\mathbf r\cdot\mathbf s=\sum_kx_ky_k$, y la regla del producto da $\sum_k(x_k'y_k+x_ky_k')=\mathbf r'\cdot\mathbf s+\mathbf r\cdot\mathbf s'$. Para (d), la primera componente de $\mathbf r\times\mathbf s$ es $x_2y_3-x_3y_2$, cuya derivada es $(x_2'y_3-x_3'y_2)+(x_2y_3'-x_3y_2')$, la primera componente de $\mathbf r'\times\mathbf s+\mathbf r\times\mathbf s'$; las otras dos son iguales. El orden importa porque $\mathbf a\times\mathbf b=-\mathbf b\times\mathbf a$. Para (e), cada componente cumple la regla de la cadena de una variable, $(x_k\circ\varphi)'=\varphi'\cdot(x_k'\circ\varphi)$. La (a) y la (b) son iguales. $\blacksquare$
+**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-reglas).** Todas se reducen a las componentes y a las reglas de una variable. Para (c), $\mathbf r\cdot\mathbf s=\sum_kx_ky_k$, y la regla del producto da $\sum_k(x_k'y_k+x_ky_k')=\mathbf r'\cdot\mathbf s+\mathbf r\cdot\mathbf s'$. Para (d), la primera componente de $\mathbf r\times\mathbf s$ es $x_2y_3-x_3y_2$, cuya derivada es $(x_2'y_3-x_3'y_2)+(x_2y_3'-x_3y_2')$, la primera componente de $\mathbf r'\times\mathbf s+\mathbf r\times\mathbf s'$; las otras dos son iguales. El orden importa porque $\mathbf a\times\mathbf b=-\mathbf b\times\mathbf a$. Para (e), cada componente cumple la regla de la cadena de una variable, $(x_k\circ\varphi)'=\varphi'\cdot(x_k'\circ\varphi)$. La (a) y la (b) son iguales.
 
 ∎
 
 **Corolario 1.7** (norma constante, derivada perpendicular). Si $\mathbf r$ es derivable y $\|\mathbf r(t)\|$ es constante, entonces $\mathbf r(t)\cdot\mathbf r'(t)=0$ para todo $t$.
 
-**Demostración · [Corolario 1.7](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-norma-constante).** $\mathbf r\cdot\mathbf r=\|\mathbf r\|^2$ es constante, así que su derivada es cero. Por la regla (c), $0=\mathbf r'\cdot\mathbf r+\mathbf r\cdot\mathbf r'=2\,\mathbf r\cdot\mathbf r'$. $\blacksquare$
+**Demostración · [Corolario 1.7](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-norma-constante).** $\mathbf r\cdot\mathbf r=\|\mathbf r\|^2$ es constante, así que su derivada es cero. Por la regla (c), $0=\mathbf r'\cdot\mathbf r+\mathbf r\cdot\mathbf r'=2\,\mathbf r\cdot\mathbf r'$.
 
 ∎
 
@@ -153,7 +153,7 @@ $$
 \|\mathbf v\|^2=\mathbf v\cdot\mathbf v=\int_a^b\mathbf v\cdot\mathbf r(t)\,dt\le\int_a^b\|\mathbf v\|\,\|\mathbf r(t)\|\,dt=\|\mathbf v\|\int_a^b\|\mathbf r(t)\|\,dt,
 $$
 
-por la desigualdad de Cauchy-Schwarz. Se divide entre $\|\mathbf v\|>0$. $\blacksquare$
+por la desigualdad de Cauchy-Schwarz. Se divide entre $\|\mathbf v\|>0$.
 
 ∎
 
@@ -211,7 +211,7 @@ $$
 \|\mathbf r'(t_i)\|\,\Delta_i=\Bigl\|\int_{t_{i-1}}^{t_i}\mathbf r'(t_i)\,dt\Bigr\|\le\Bigl\|\int_{t_{i-1}}^{t_i}\mathbf r'(t)\,dt\Bigr\|+\int_{t_{i-1}}^{t_i}\|\mathbf r'(t_i)-\mathbf r'(t)\|\,dt\le\|\mathbf r(t_i)-\mathbf r(t_{i-1})\|+\varepsilon\Delta_i .
 $$
 
-Juntando, $\int_{t_{i-1}}^{t_i}\|\mathbf r'\|\le\|\mathbf r(t_i)-\mathbf r(t_{i-1})\|+2\varepsilon\Delta_i$, y al sumar, $\int_a^b\|\mathbf r'\|\le\ell(P)+2\varepsilon(b-a)\le L+2\varepsilon(b-a)$. Como $\varepsilon$ es arbitrario, $\int_a^b\|\mathbf r'\|\le L$. $\blacksquare$
+Juntando, $\int_{t_{i-1}}^{t_i}\|\mathbf r'\|\le\|\mathbf r(t_i)-\mathbf r(t_{i-1})\|+2\varepsilon\Delta_i$, y al sumar, $\int_a^b\|\mathbf r'\|\le\ell(P)+2\varepsilon(b-a)\le L+2\varepsilon(b-a)$. Como $\varepsilon$ es arbitrario, $\int_a^b\|\mathbf r'\|\le L$.
 
 ∎
 
@@ -229,7 +229,7 @@ $$
 \int_c^d\|\boldsymbol\rho'(u)\|\,du=\int_c^d\|\mathbf r'(\varphi(u))\|\,\varphi'(u)\,du=\int_a^b\|\mathbf r'(t)\|\,dt .
 $$
 
-Si $\varphi'<0$, $|\varphi'|=-\varphi'$, y el cambio de variable invierte los límites, lo que compensa el signo. $\blacksquare$
+Si $\varphi'<0$, $|\varphi'|=-\varphi'$, y el cambio de variable invierte los límites, lo que compensa el signo.
 
 ∎
 
@@ -243,7 +243,7 @@ $$
 
 la **función longitud de arco** (*arc length function*). Entonces $s:[a,b]\to[0,L]$ es biyectiva y $C^1$, con inversa $t(s)$ también $C^1$, y la curva $\tilde{\mathbf r}(s)=\mathbf r(t(s))$ cumple $\|\tilde{\mathbf r}'(s)\|=1$ para todo $s\in[0,L]$.
 
-**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-por-arco).** Por el teorema fundamental del cálculo, $s'(t)=\|\mathbf r'(t)\|$, que es continua y positiva porque la curva es regular. Así $s$ es $C^1$ y estrictamente creciente, con $s(a)=0$ y $s(b)=L$, y es una biyección sobre $[0,L]$. Por el teorema de la [derivada de la inversa](https://aaramirez.github.io/mate-calculo/04-derivada.html), $t(s)$ es derivable con $t'(s)=1/s'(t(s))>0$, que es continua. Por la regla (e), $\tilde{\mathbf r}'(s)=t'(s)\,\mathbf r'(t(s))=\mathbf r'(t(s))/\|\mathbf r'(t(s))\|$, un vector unitario. $\blacksquare$
+**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-por-arco).** Por el teorema fundamental del cálculo, $s'(t)=\|\mathbf r'(t)\|$, que es continua y positiva porque la curva es regular. Así $s$ es $C^1$ y estrictamente creciente, con $s(a)=0$ y $s(b)=L$, y es una biyección sobre $[0,L]$. Por el teorema de la [derivada de la inversa](https://aaramirez.github.io/mate-calculo/04-derivada.html), $t(s)$ es derivable con $t'(s)=1/s'(t(s))>0$, que es continua. Por la regla (e), $\tilde{\mathbf r}'(s)=t'(s)\,\mathbf r'(t(s))=\mathbf r'(t(s))/\|\mathbf r'(t(s))\|$, un vector unitario.
 
 ∎
 

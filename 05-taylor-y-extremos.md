@@ -59,7 +59,7 @@ $$
 g''(t)=\sum_i\sum_j f_{x_ix_j}(\mathbf a+t\mathbf k)\,k_jk_i=\mathbf k^{\mathsf T}Hf(\mathbf a+t\mathbf k)\,\mathbf k,
 $$
 
-que es continua en $t$. La fórmula de Taylor de una variable con resto de Lagrange da $c\in(0,1)$ con $g(1)=g(0)+g'(0)+\tfrac12g''(c)$. Sustituyendo $g(1)=f(\mathbf a+\mathbf k)$, $g(0)=f(\mathbf a)$, $g'(0)=\nabla f(\mathbf a)\cdot\mathbf k$ y $g''(c)$ se obtiene [(5.2)](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#eq:cv05-taylor-resto). $\blacksquare$
+que es continua en $t$. La fórmula de Taylor de una variable con resto de Lagrange da $c\in(0,1)$ con $g(1)=g(0)+g'(0)+\tfrac12g''(c)$. Sustituyendo $g(1)=f(\mathbf a+\mathbf k)$, $g(0)=f(\mathbf a)$, $g'(0)=\nabla f(\mathbf a)\cdot\mathbf k$ y $g''(c)$ se obtiene [(5.2)](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#eq:cv05-taylor-resto).
 
 ∎
 
@@ -77,7 +77,7 @@ $$
 \frac{|R(\mathbf k)|}{\|\mathbf k\|^2}\le\frac12\sum_{i,j}\bigl|f_{x_ix_j}(\mathbf a+c\mathbf k)-f_{x_ix_j}(\mathbf a)\bigr|,
 $$
 
-y el lado derecho tiende a $0$ cuando $\mathbf k\to\mathbf0$, porque $\mathbf a+c\mathbf k\to\mathbf a$ y las segundas parciales son continuas. $\blacksquare$
+y el lado derecho tiende a $0$ cuando $\mathbf k\to\mathbf0$, porque $\mathbf a+c\mathbf k\to\mathbf a$ y las segundas parciales son continuas.
 
 ∎
 
@@ -105,7 +105,7 @@ Con $\mathbf k=(0{,}1;\,0{,}1)$ el valor real es $h(0{,}6;\,0{,}6)=3{,}2304$. El
 
 **Teorema 5.6** (condición necesaria de primer orden). Si $f$ tiene un extremo local en $\mathbf a$ y es diferenciable ahí, entonces $\nabla f(\mathbf a)=\mathbf0$.
 
-**Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-fermat).** Para cada $i$, la función de una variable $g_i(t)=f(\mathbf a+t\mathbf e_i)$ está definida cerca de $t=0$ y tiene un extremo local en $0$. Por el teorema de Fermat de una variable ([capítulo 6 de Cálculo](https://aaramirez.github.io/mate-calculo/06-graficar-y-optimizar.html)), $g_i'(0)=0$, y $g_i'(0)=f_{x_i}(\mathbf a)$. $\blacksquare$
+**Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-fermat).** Para cada $i$, la función de una variable $g_i(t)=f(\mathbf a+t\mathbf e_i)$ está definida cerca de $t=0$ y tiene un extremo local en $0$. Por el teorema de Fermat de una variable ([capítulo 6 de Cálculo](https://aaramirez.github.io/mate-calculo/06-graficar-y-optimizar.html)), $g_i'(0)=0$, y $g_i'(0)=f_{x_i}(\mathbf a)$.
 
 ∎
 
@@ -137,7 +137,7 @@ El teorema espectral y la clasificación de las formas cuadráticas por su signa
 
 **Lema 5.9** (una forma definida positiva está lejos de cero). Si $Q$ es definida positiva, existe $m>0$ tal que $Q(\mathbf k)\ge m\|\mathbf k\|^2$ para todo $\mathbf k\in\mathbb R^n$.
 
-**Demostración · [Lema 5.9](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-cota).** La esfera unidad $S=\{\mathbf u:\|\mathbf u\|=1\}$ es cerrada y acotada, y $Q$ es continua (es un polinomio). Por el teorema de los valores extremos ([Teorema 5.13](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-weierstrass), más abajo), $Q$ alcanza en $S$ un mínimo $m=Q(\mathbf u_0)$, y $m>0$ porque $\mathbf u_0\ne\mathbf0$. Para $\mathbf k\ne\mathbf0$, $Q(\mathbf k)=\|\mathbf k\|^2\,Q(\mathbf k/\|\mathbf k\|)\ge m\|\mathbf k\|^2$ porque $Q$ es homogénea de grado $2$; para $\mathbf k=\mathbf0$ es una igualdad. $\blacksquare$
+**Demostración · [Lema 5.9](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-cota).** La esfera unidad $S=\{\mathbf u:\|\mathbf u\|=1\}$ es cerrada y acotada, y $Q$ es continua (es un polinomio). Por el teorema de los valores extremos ([Teorema 5.13](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-weierstrass), más abajo), $Q$ alcanza en $S$ un mínimo $m=Q(\mathbf u_0)$, y $m>0$ porque $\mathbf u_0\ne\mathbf0$. Para $\mathbf k\ne\mathbf0$, $Q(\mathbf k)=\|\mathbf k\|^2\,Q(\mathbf k/\|\mathbf k\|)\ge m\|\mathbf k\|^2$ porque $Q$ es homogénea de grado $2$; para $\mathbf k=\mathbf0$ es una igualdad.
 
 ∎
 
@@ -161,7 +161,7 @@ $$
 \frac{f(\mathbf a+t\mathbf u)-f(\mathbf a)}{t^2}=\frac\alpha2+\frac{R(t\mathbf u)}{t^2}\ \longrightarrow\ \frac\alpha2>0,
 $$
 
-porque $\|t\mathbf u\|^2=t^2$. Así $f(\mathbf a+t\mathbf u)>f(\mathbf a)$ para $t$ pequeño, y del mismo modo $f(\mathbf a+t\mathbf w)<f(\mathbf a)$. En toda bola alrededor de $\mathbf a$ hay valores mayores y menores que $f(\mathbf a)$: no es extremo. $\blacksquare$
+porque $\|t\mathbf u\|^2=t^2$. Así $f(\mathbf a+t\mathbf u)>f(\mathbf a)$ para $t$ pequeño, y del mismo modo $f(\mathbf a+t\mathbf w)<f(\mathbf a)$. En toda bola alrededor de $\mathbf a$ hay valores mayores y menores que $f(\mathbf a)$: no es extremo.
 
 ∎
 
@@ -169,7 +169,7 @@ En dos variables no hace falta calcular autovalores. Con $D=\det Hf(\mathbf a)=f
 
 **Corolario 5.11** (el criterio en dos variables). Sea $f$ de clase $C^2$ cerca de un punto crítico $\mathbf a\in\mathbb R^2$. Si $D>0$ y $f_{xx}(\mathbf a)>0$, hay un mínimo local; si $D>0$ y $f_{xx}(\mathbf a)<0$, un máximo local; si $D<0$, un punto de silla. Si $D=0$, el criterio no decide.
 
-**Demostración · [Corolario 5.11](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-hessiano-2).** Los autovalores $\lambda_1,\lambda_2$ de la hessiana cumplen $\lambda_1\lambda_2=D$ y $\lambda_1+\lambda_2=f_{xx}+f_{yy}$. Si $D<0$ tienen signos opuestos: silla, por el [Teorema 5.10](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-hessiano). Si $D>0$ tienen el mismo signo, y además $f_{xx}f_{yy}>f_{xy}^2\ge0$, así que $f_{xx}$ y $f_{yy}$ tienen el mismo signo, el de su suma, que es el de los autovalores. $\blacksquare$
+**Demostración · [Corolario 5.11](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-hessiano-2).** Los autovalores $\lambda_1,\lambda_2$ de la hessiana cumplen $\lambda_1\lambda_2=D$ y $\lambda_1+\lambda_2=f_{xx}+f_{yy}$. Si $D<0$ tienen signos opuestos: silla, por el [Teorema 5.10](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-hessiano). Si $D>0$ tienen el mismo signo, y además $f_{xx}f_{yy}>f_{xy}^2\ge0$, así que $f_{xx}$ y $f_{yy}$ tienen el mismo signo, el de su suma, que es el de los autovalores.
 
 ∎
 
@@ -371,7 +371,7 @@ $$
 0=F'(a_1)=\nabla f(\mathbf a)\cdot\mathbf r'(a_1)=f_x(\mathbf a)+f_y(\mathbf a)\,\varphi'(a_1)=f_x(\mathbf a)-f_y(\mathbf a)\frac{g_x(\mathbf a)}{g_y(\mathbf a)} .
 $$
 
-Con $\lambda=f_y(\mathbf a)/g_y(\mathbf a)$ esto dice $f_x(\mathbf a)=\lambda g_x(\mathbf a)$, y la definición de $\lambda$ da $f_y(\mathbf a)=\lambda g_y(\mathbf a)$. Es [(5.5)](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#eq:cv05-lagrange). $\blacksquare$
+Con $\lambda=f_y(\mathbf a)/g_y(\mathbf a)$ esto dice $f_x(\mathbf a)=\lambda g_x(\mathbf a)$, y la definición de $\lambda$ da $f_y(\mathbf a)=\lambda g_y(\mathbf a)$. Es [(5.5)](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#eq:cv05-lagrange).
 
 ∎
 

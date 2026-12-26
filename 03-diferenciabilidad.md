@@ -137,7 +137,7 @@ $$
 \frac{g(ta,tb)-g(0,0)}{t}=\frac{1}{t}\cdot\frac{t^3a^2b}{t^4a^4+t^2b^2}=\frac{a^2b}{t^2a^4+b^2}\ \xrightarrow[t\to0]{}\ \frac{a^2b}{b^2}=\frac{a^2}{b}.
 $$
 
-Si $b=0$, $\mathbf u=(\pm1,0)$ y $g(\pm t,0)=0$, así que el cociente es $0$. Para la continuidad, sobre la parábola $y=x^2$ con $x\ne0$: $g(x,x^2)=\dfrac{x^4}{x^4+x^4}=\tfrac12$. Los puntos $(x,x^2)$ tienden al origen cuando $x\to0$, y $g$ en ellos no tiende a $g(0,0)=0$. $\blacksquare$
+Si $b=0$, $\mathbf u=(\pm1,0)$ y $g(\pm t,0)=0$, así que el cociente es $0$. Para la continuidad, sobre la parábola $y=x^2$ con $x\ne0$: $g(x,x^2)=\dfrac{x^4}{x^4+x^4}=\tfrac12$. Los puntos $(x,x^2)$ tienden al origen cuando $x\to0$, y $g$ en ellos no tiende a $g(0,0)=0$.
 
 ∎
 
@@ -205,7 +205,7 @@ $$
 
 Así el cociente de [(3.3)](https://aaramirez.github.io/mate-calculo-varias-variables/03-diferenciabilidad.html#eq:cv03-direccional) tiende a $T\mathbf u$.
 
-(3) Con $\mathbf u=\mathbf e_j$, (2) dice que $T\mathbf e_j$, la columna $j$ de la matriz, es $\partial f/\partial x_j(\mathbf a)$. Como las columnas quedan determinadas por $f$, $T$ es única. $\blacksquare$
+(3) Con $\mathbf u=\mathbf e_j$, (2) dice que $T\mathbf e_j$, la columna $j$ de la matriz, es $\partial f/\partial x_j(\mathbf a)$. Como las columnas quedan determinadas por $f$, $T$ es única.
 
 ∎
 
@@ -276,7 +276,7 @@ $$
 Los puntos $(\xi_1,a_2)$ y $(a_1+h_1,\xi_2)$ están a distancia menor que $\|\mathbf h\|$ de $\mathbf a$, así que tienden a $\mathbf a$ cuando $\mathbf h\to\mathbf 0$, y por la continuidad de $f_x$ y $f_y$ en $\mathbf a$ los dos corchetes tienden a $0$. Como $|h_1|,|h_2|\le\|\mathbf h\|$,
 
 $$
-\frac{|r(\mathbf h)|}{\|\mathbf h\|}\le\bigl|f_x(\xi_1,a_2)-f_x(\mathbf a)\bigr|+\bigl|f_y(a_1+h_1,\xi_2)-f_y(\mathbf a)\bigr|\to0. \qquad\blacksquare
+\frac{|r(\mathbf h)|}{\|\mathbf h\|}\le\bigl|f_x(\xi_1,a_2)-f_x(\mathbf a)\bigr|+\bigl|f_y(a_1+h_1,\xi_2)-f_y(\mathbf a)\bigr|\to0.
 $$
 
 ∎
@@ -331,7 +331,7 @@ $$
 f_{xy}(\xi,\eta)=f_{yx}(\xi',\eta').
 $$
 
-Cuando $(h,k)\to(0,0)$, los dos puntos tienden a $\mathbf a$, y por la continuidad de las cruzadas en $\mathbf a$ el lado izquierdo tiende a $f_{xy}(\mathbf a)$ y el derecho a $f_{yx}(\mathbf a)$. $\blacksquare$
+Cuando $(h,k)\to(0,0)$, los dos puntos tienden a $\mathbf a$, y por la continuidad de las cruzadas en $\mathbf a$ el lado izquierdo tiende a $f_{xy}(\mathbf a)$ y el derecho a $f_{yx}(\mathbf a)$.
 
 ∎
 

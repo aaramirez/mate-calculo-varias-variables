@@ -444,7 +444,7 @@ $$
 |x_k|\le\|\mathbf x\|\le|x_1|+\dots+|x_n| ,\tag{1.4}
 $$
 
-la primera porque $x_k^2\le x_1^2+\dots+x_n^2$ y la segunda porque, al elevar al cuadrado, el lado derecho tiene todos los $x_k^2$ más productos dobles no negativos. Si $\mathbf r(t)\to\mathbf L$, dado $\varepsilon$ se toma el $\delta$ de la definición, y $|x_k(t)-L_k|\le\|\mathbf r(t)-\mathbf L\|<\varepsilon$. Recíprocamente, si cada $x_k(t)\to L_k$, dado $\varepsilon$ se elige $\delta_k$ con $|x_k(t)-L_k|<\varepsilon/n$ y $\delta=\min_k\delta_k$; entonces $\|\mathbf r(t)-\mathbf L\|\le\sum_k|x_k(t)-L_k|<\varepsilon$. $\blacksquare$
+la primera porque $x_k^2\le x_1^2+\dots+x_n^2$ y la segunda porque, al elevar al cuadrado, el lado derecho tiene todos los $x_k^2$ más productos dobles no negativos. Si $\mathbf r(t)\to\mathbf L$, dado $\varepsilon$ se toma el $\delta$ de la definición, y $|x_k(t)-L_k|\le\|\mathbf r(t)-\mathbf L\|<\varepsilon$. Recíprocamente, si cada $x_k(t)\to L_k$, dado $\varepsilon$ se elige $\delta_k$ con $|x_k(t)-L_k|<\varepsilon/n$ y $\delta=\min_k\delta_k$; entonces $\|\mathbf r(t)-\mathbf L\|\le\sum_k|x_k(t)-L_k|<\varepsilon$.
 
 ∎
 
@@ -464,13 +464,13 @@ Las reglas de derivación pasan a las funciones vectoriales con una precaución:
 
 **Proposición 1.6** (reglas de derivación). Sean $\mathbf r,\mathbf s:I\to\mathbb R^n$ y $\varphi:I\to\mathbb R$ derivables. Entonces **(a)** $(\mathbf r+\mathbf s)'=\mathbf r'+\mathbf s'$; **(b)** $(\varphi\,\mathbf r)'=\varphi'\,\mathbf r+\varphi\,\mathbf r'$; **(c)** $(\mathbf r\cdot\mathbf s)'=\mathbf r'\cdot\mathbf s+\mathbf r\cdot\mathbf s'$; **(d)** si $n=3$, $(\mathbf r\times\mathbf s)'=\mathbf r'\times\mathbf s+\mathbf r\times\mathbf s'$, en ese orden; **(e)** si $\varphi:J\to I$ es derivable, $(\mathbf r\circ\varphi)'(u)=\varphi'(u)\,\mathbf r'(\varphi(u))$.
 
-**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-reglas).** Todas se reducen a las componentes y a las reglas de una variable. Para (c), $\mathbf r\cdot\mathbf s=\sum_kx_ky_k$, y la regla del producto da $\sum_k(x_k'y_k+x_ky_k')=\mathbf r'\cdot\mathbf s+\mathbf r\cdot\mathbf s'$. Para (d), la primera componente de $\mathbf r\times\mathbf s$ es $x_2y_3-x_3y_2$, cuya derivada es $(x_2'y_3-x_3'y_2)+(x_2y_3'-x_3y_2')$, la primera componente de $\mathbf r'\times\mathbf s+\mathbf r\times\mathbf s'$; las otras dos son iguales. El orden importa porque $\mathbf a\times\mathbf b=-\mathbf b\times\mathbf a$. Para (e), cada componente cumple la regla de la cadena de una variable, $(x_k\circ\varphi)'=\varphi'\cdot(x_k'\circ\varphi)$. La (a) y la (b) son iguales. $\blacksquare$
+**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-reglas).** Todas se reducen a las componentes y a las reglas de una variable. Para (c), $\mathbf r\cdot\mathbf s=\sum_kx_ky_k$, y la regla del producto da $\sum_k(x_k'y_k+x_ky_k')=\mathbf r'\cdot\mathbf s+\mathbf r\cdot\mathbf s'$. Para (d), la primera componente de $\mathbf r\times\mathbf s$ es $x_2y_3-x_3y_2$, cuya derivada es $(x_2'y_3-x_3'y_2)+(x_2y_3'-x_3y_2')$, la primera componente de $\mathbf r'\times\mathbf s+\mathbf r\times\mathbf s'$; las otras dos son iguales. El orden importa porque $\mathbf a\times\mathbf b=-\mathbf b\times\mathbf a$. Para (e), cada componente cumple la regla de la cadena de una variable, $(x_k\circ\varphi)'=\varphi'\cdot(x_k'\circ\varphi)$. La (a) y la (b) son iguales.
 
 ∎
 
 **Corolario 1.7** (norma constante, derivada perpendicular). Si $\mathbf r$ es derivable y $\|\mathbf r(t)\|$ es constante, entonces $\mathbf r(t)\cdot\mathbf r'(t)=0$ para todo $t$.
 
-**Demostración · [Corolario 1.7](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-norma-constante).** $\mathbf r\cdot\mathbf r=\|\mathbf r\|^2$ es constante, así que su derivada es cero. Por la regla (c), $0=\mathbf r'\cdot\mathbf r+\mathbf r\cdot\mathbf r'=2\,\mathbf r\cdot\mathbf r'$. $\blacksquare$
+**Demostración · [Corolario 1.7](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-norma-constante).** $\mathbf r\cdot\mathbf r=\|\mathbf r\|^2$ es constante, así que su derivada es cero. Por la regla (c), $0=\mathbf r'\cdot\mathbf r+\mathbf r\cdot\mathbf r'=2\,\mathbf r\cdot\mathbf r'$.
 
 ∎
 
@@ -486,7 +486,7 @@ $$
 \|\mathbf v\|^2=\mathbf v\cdot\mathbf v=\int_a^b\mathbf v\cdot\mathbf r(t)\,dt\le\int_a^b\|\mathbf v\|\,\|\mathbf r(t)\|\,dt=\|\mathbf v\|\int_a^b\|\mathbf r(t)\|\,dt,
 $$
 
-por la desigualdad de Cauchy-Schwarz. Se divide entre $\|\mathbf v\|>0$. $\blacksquare$
+por la desigualdad de Cauchy-Schwarz. Se divide entre $\|\mathbf v\|>0$.
 
 ∎
 
@@ -544,7 +544,7 @@ $$
 \|\mathbf r'(t_i)\|\,\Delta_i=\Bigl\|\int_{t_{i-1}}^{t_i}\mathbf r'(t_i)\,dt\Bigr\|\le\Bigl\|\int_{t_{i-1}}^{t_i}\mathbf r'(t)\,dt\Bigr\|+\int_{t_{i-1}}^{t_i}\|\mathbf r'(t_i)-\mathbf r'(t)\|\,dt\le\|\mathbf r(t_i)-\mathbf r(t_{i-1})\|+\varepsilon\Delta_i .
 $$
 
-Juntando, $\int_{t_{i-1}}^{t_i}\|\mathbf r'\|\le\|\mathbf r(t_i)-\mathbf r(t_{i-1})\|+2\varepsilon\Delta_i$, y al sumar, $\int_a^b\|\mathbf r'\|\le\ell(P)+2\varepsilon(b-a)\le L+2\varepsilon(b-a)$. Como $\varepsilon$ es arbitrario, $\int_a^b\|\mathbf r'\|\le L$. $\blacksquare$
+Juntando, $\int_{t_{i-1}}^{t_i}\|\mathbf r'\|\le\|\mathbf r(t_i)-\mathbf r(t_{i-1})\|+2\varepsilon\Delta_i$, y al sumar, $\int_a^b\|\mathbf r'\|\le\ell(P)+2\varepsilon(b-a)\le L+2\varepsilon(b-a)$. Como $\varepsilon$ es arbitrario, $\int_a^b\|\mathbf r'\|\le L$.
 
 ∎
 
@@ -562,7 +562,7 @@ $$
 \int_c^d\|\boldsymbol\rho'(u)\|\,du=\int_c^d\|\mathbf r'(\varphi(u))\|\,\varphi'(u)\,du=\int_a^b\|\mathbf r'(t)\|\,dt .
 $$
 
-Si $\varphi'<0$, $|\varphi'|=-\varphi'$, y el cambio de variable invierte los límites, lo que compensa el signo. $\blacksquare$
+Si $\varphi'<0$, $|\varphi'|=-\varphi'$, y el cambio de variable invierte los límites, lo que compensa el signo.
 
 ∎
 
@@ -576,7 +576,7 @@ $$
 
 la **función longitud de arco** (*arc length function*). Entonces $s:[a,b]\to[0,L]$ es biyectiva y $C^1$, con inversa $t(s)$ también $C^1$, y la curva $\tilde{\mathbf r}(s)=\mathbf r(t(s))$ cumple $\|\tilde{\mathbf r}'(s)\|=1$ para todo $s\in[0,L]$.
 
-**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-por-arco).** Por el teorema fundamental del cálculo, $s'(t)=\|\mathbf r'(t)\|$, que es continua y positiva porque la curva es regular. Así $s$ es $C^1$ y estrictamente creciente, con $s(a)=0$ y $s(b)=L$, y es una biyección sobre $[0,L]$. Por el teorema de la [derivada de la inversa](https://aaramirez.github.io/mate-calculo/04-derivada.html), $t(s)$ es derivable con $t'(s)=1/s'(t(s))>0$, que es continua. Por la regla (e), $\tilde{\mathbf r}'(s)=t'(s)\,\mathbf r'(t(s))=\mathbf r'(t(s))/\|\mathbf r'(t(s))\|$, un vector unitario. $\blacksquare$
+**Demostración · [Teorema 1.16](https://aaramirez.github.io/mate-calculo-varias-variables/01-curvas-parametricas.html#cv01-por-arco).** Por el teorema fundamental del cálculo, $s'(t)=\|\mathbf r'(t)\|$, que es continua y positiva porque la curva es regular. Así $s$ es $C^1$ y estrictamente creciente, con $s(a)=0$ y $s(b)=L$, y es una biyección sobre $[0,L]$. Por el teorema de la [derivada de la inversa](https://aaramirez.github.io/mate-calculo/04-derivada.html), $t(s)$ es derivable con $t'(s)=1/s'(t(s))>0$, que es continua. Por la regla (e), $\tilde{\mathbf r}'(s)=t'(s)\,\mathbf r'(t(s))=\mathbf r'(t(s))/\|\mathbf r'(t(s))\|$, un vector unitario.
 
 ∎
 
@@ -1067,7 +1067,7 @@ Para hablar de límites hace falta decir qué significa «cerca». En $\mathbb R
 
 La idea: un punto de la bola tiene un margen hasta el borde, $r-\|\mathbf x-\mathbf a\|$, y una bola de ese radio cabe dentro.
 
-**Demostración · [Proposición 2.7](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-bola-abierta).** Sea $\mathbf x\in B(\mathbf a,r)$ y $\rho=r-\|\mathbf x-\mathbf a\|>0$. Si $\mathbf y\in B(\mathbf x,\rho)$, por la desigualdad triangular $\|\mathbf y-\mathbf a\|\le\|\mathbf y-\mathbf x\|+\|\mathbf x-\mathbf a\|<\rho+\|\mathbf x-\mathbf a\|=r$, así que $\mathbf y\in B(\mathbf a,r)$. Luego $B(\mathbf x,\rho)\subseteq B(\mathbf a,r)$ y $\mathbf x$ es interior. $\blacksquare$
+**Demostración · [Proposición 2.7](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-bola-abierta).** Sea $\mathbf x\in B(\mathbf a,r)$ y $\rho=r-\|\mathbf x-\mathbf a\|>0$. Si $\mathbf y\in B(\mathbf x,\rho)$, por la desigualdad triangular $\|\mathbf y-\mathbf a\|\le\|\mathbf y-\mathbf x\|+\|\mathbf x-\mathbf a\|<\rho+\|\mathbf x-\mathbf a\|=r$, así que $\mathbf y\in B(\mathbf a,r)$. Luego $B(\mathbf x,\rho)\subseteq B(\mathbf a,r)$ y $\mathbf x$ es interior.
 
 ∎
 
@@ -1091,7 +1091,7 @@ La condición $0<\|\mathbf x-\mathbf a\|$ dice que el valor en $\mathbf a$ no cu
 
 **Teorema 2.10** (el límite se hereda a todos los caminos). Si $\lim_{\mathbf x\to\mathbf a}f(\mathbf x)=L$, entonces $\lim_{t\to t_0}f(\mathbf r(t))=L$ para toda curva $\mathbf r$ como en [Definición 2.9](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-limite-curva).
 
-**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-caminos).** Dado $\varepsilon>0$, sea $\delta$ el de [(2.2)](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#eq:cv02-limite). Como $\mathbf r(t)\to\mathbf a$, existe $\eta>0$ tal que $0<|t-t_0|<\eta$ implica $\|\mathbf r(t)-\mathbf a\|<\delta$, y además $\mathbf r(t)\ne\mathbf a$ y $\mathbf r(t)\in D$. Entonces $0<\|\mathbf r(t)-\mathbf a\|<\delta$ y, por [(2.2)](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#eq:cv02-limite), $|f(\mathbf r(t))-L|<\varepsilon$. $\blacksquare$
+**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-caminos).** Dado $\varepsilon>0$, sea $\delta$ el de [(2.2)](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#eq:cv02-limite). Como $\mathbf r(t)\to\mathbf a$, existe $\eta>0$ tal que $0<|t-t_0|<\eta$ implica $\|\mathbf r(t)-\mathbf a\|<\delta$, y además $\mathbf r(t)\ne\mathbf a$ y $\mathbf r(t)\in D$. Entonces $0<\|\mathbf r(t)-\mathbf a\|<\delta$ y, por [(2.2)](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#eq:cv02-limite), $|f(\mathbf r(t))-L|<\varepsilon$.
 
 ∎
 
@@ -1153,7 +1153,7 @@ Las proyecciones $\mathbf x\mapsto x_k$ son continuas, porque $|x_k-a_k|\le\|\ma
 
 **Proposición 2.14** (desigualdades estrictas dan abiertos). Si $g:\mathbb R^n\to\mathbb R$ es continua, el conjunto $\{\mathbf x:g(\mathbf x)>0\}$ es abierto y el conjunto $\{\mathbf x:g(\mathbf x)\ge0\}$ es cerrado.
 
-**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-abiertos).** Si $g(\mathbf a)>0$, se toma $\varepsilon=g(\mathbf a)$ en la definición de continuidad: existe $\delta$ con $|g(\mathbf x)-g(\mathbf a)|<g(\mathbf a)$ si $\|\mathbf x-\mathbf a\|<\delta$, y entonces $g(\mathbf x)>0$. Así $B(\mathbf a,\delta)$ queda dentro del conjunto, y $\mathbf a$ es interior. Para el segundo: el mismo argumento muestra que $\{g<0\}$ es abierto, así que ningún punto con $g<0$ es de la frontera de $\{g\ge0\}$ (tiene una bola entera fuera). Todo punto de esa frontera cumple $g\ge0$ y pertenece al conjunto. $\blacksquare$
+**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-abiertos).** Si $g(\mathbf a)>0$, se toma $\varepsilon=g(\mathbf a)$ en la definición de continuidad: existe $\delta$ con $|g(\mathbf x)-g(\mathbf a)|<g(\mathbf a)$ si $\|\mathbf x-\mathbf a\|<\delta$, y entonces $g(\mathbf x)>0$. Así $B(\mathbf a,\delta)$ queda dentro del conjunto, y $\mathbf a$ es interior. Para el segundo: el mismo argumento muestra que $\{g<0\}$ es abierto, así que ningún punto con $g<0$ es de la frontera de $\{g\ge0\}$ (tiene una bola entera fuera). Todo punto de esa frontera cumple $g\ge0$ y pertenece al conjunto.
 
 ∎
 
@@ -1177,7 +1177,7 @@ La demostración usa la compacidad de $K$ y está en [Análisis real](https://aa
 
 **Teorema 2.17** (si existe el límite doble, los iterados que existen coinciden con él). Si $\lim_{(x,y)\to(0,0)}f(x,y)=L$ y, para cada $y\ne0$ cercano a 0, existe $g(y)=\lim_{x\to0}f(x,y)$, entonces $\lim_{y\to0}g(y)=L$.
 
-**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-iterado).** Dado $\varepsilon>0$, sea $\delta$ tal que $|f(x,y)-L|<\varepsilon$ si $0<\|(x,y)\|<\delta$. Fijo $y$ con $0<|y|<\delta/2$, para todo $x$ con $|x|<\delta/2$ se tiene $0<\|(x,y)\|<\delta$ y $|f(x,y)-L|<\varepsilon$. Haciendo $x\to0$, la desigualdad no estricta se conserva en el límite: $|g(y)-L|\le\varepsilon$. Como vale para todo $y$ con $0<|y|<\delta/2$, $g(y)\to L$. $\blacksquare$
+**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-iterado).** Dado $\varepsilon>0$, sea $\delta$ tal que $|f(x,y)-L|<\varepsilon$ si $0<\|(x,y)\|<\delta$. Fijo $y$ con $0<|y|<\delta/2$, para todo $x$ con $|x|<\delta/2$ se tiene $0<\|(x,y)\|<\delta$ y $|f(x,y)-L|<\varepsilon$. Haciendo $x\to0$, la desigualdad no estricta se conserva en el límite: $|g(y)-L|\le\varepsilon$. Como vale para todo $y$ con $0<|y|<\delta/2$, $g(y)\to L$.
 
 ∎
 
@@ -1438,7 +1438,7 @@ $$
 \frac{g(ta,tb)-g(0,0)}{t}=\frac{1}{t}\cdot\frac{t^3a^2b}{t^4a^4+t^2b^2}=\frac{a^2b}{t^2a^4+b^2}\ \xrightarrow[t\to0]{}\ \frac{a^2b}{b^2}=\frac{a^2}{b}.
 $$
 
-Si $b=0$, $\mathbf u=(\pm1,0)$ y $g(\pm t,0)=0$, así que el cociente es $0$. Para la continuidad, sobre la parábola $y=x^2$ con $x\ne0$: $g(x,x^2)=\dfrac{x^4}{x^4+x^4}=\tfrac12$. Los puntos $(x,x^2)$ tienden al origen cuando $x\to0$, y $g$ en ellos no tiende a $g(0,0)=0$. $\blacksquare$
+Si $b=0$, $\mathbf u=(\pm1,0)$ y $g(\pm t,0)=0$, así que el cociente es $0$. Para la continuidad, sobre la parábola $y=x^2$ con $x\ne0$: $g(x,x^2)=\dfrac{x^4}{x^4+x^4}=\tfrac12$. Los puntos $(x,x^2)$ tienden al origen cuando $x\to0$, y $g$ en ellos no tiende a $g(0,0)=0$.
 
 ∎
 
@@ -1506,7 +1506,7 @@ $$
 
 Así el cociente de [(3.3)](https://aaramirez.github.io/mate-calculo-varias-variables/03-diferenciabilidad.html#eq:cv03-direccional) tiende a $T\mathbf u$.
 
-(3) Con $\mathbf u=\mathbf e_j$, (2) dice que $T\mathbf e_j$, la columna $j$ de la matriz, es $\partial f/\partial x_j(\mathbf a)$. Como las columnas quedan determinadas por $f$, $T$ es única. $\blacksquare$
+(3) Con $\mathbf u=\mathbf e_j$, (2) dice que $T\mathbf e_j$, la columna $j$ de la matriz, es $\partial f/\partial x_j(\mathbf a)$. Como las columnas quedan determinadas por $f$, $T$ es única.
 
 ∎
 
@@ -1577,7 +1577,7 @@ $$
 Los puntos $(\xi_1,a_2)$ y $(a_1+h_1,\xi_2)$ están a distancia menor que $\|\mathbf h\|$ de $\mathbf a$, así que tienden a $\mathbf a$ cuando $\mathbf h\to\mathbf 0$, y por la continuidad de $f_x$ y $f_y$ en $\mathbf a$ los dos corchetes tienden a $0$. Como $|h_1|,|h_2|\le\|\mathbf h\|$,
 
 $$
-\frac{|r(\mathbf h)|}{\|\mathbf h\|}\le\bigl|f_x(\xi_1,a_2)-f_x(\mathbf a)\bigr|+\bigl|f_y(a_1+h_1,\xi_2)-f_y(\mathbf a)\bigr|\to0. \qquad\blacksquare
+\frac{|r(\mathbf h)|}{\|\mathbf h\|}\le\bigl|f_x(\xi_1,a_2)-f_x(\mathbf a)\bigr|+\bigl|f_y(a_1+h_1,\xi_2)-f_y(\mathbf a)\bigr|\to0.
 $$
 
 ∎
@@ -1632,7 +1632,7 @@ $$
 f_{xy}(\xi,\eta)=f_{yx}(\xi',\eta').
 $$
 
-Cuando $(h,k)\to(0,0)$, los dos puntos tienden a $\mathbf a$, y por la continuidad de las cruzadas en $\mathbf a$ el lado izquierdo tiende a $f_{xy}(\mathbf a)$ y el derecho a $f_{yx}(\mathbf a)$. $\blacksquare$
+Cuando $(h,k)\to(0,0)$, los dos puntos tienden a $\mathbf a$, y por la continuidad de las cruzadas en $\mathbf a$ el lado izquierdo tiende a $f_{xy}(\mathbf a)$ y el derecho a $f_{yx}(\mathbf a)$.
 
 ∎
 
@@ -1905,7 +1905,7 @@ $$
 D_{\mathbf u}f(\mathbf a)=\nabla f(\mathbf a)\cdot\mathbf u=\sum_{i=1}^n\frac{\partial f}{\partial x_i}(\mathbf a)\,u_i .\tag{4.2}
 $$
 
-**Demostración · [Teorema 4.2](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-producto).** Por la proposición «lo que da la diferenciabilidad» del [cap. 3](https://aaramirez.github.io/mate-calculo-varias-variables/03-diferenciabilidad.html), $D_{\mathbf u}f(\mathbf a)=Df(\mathbf a)\mathbf u$, y las entradas de la fila $Df(\mathbf a)$ son las parciales. El producto de una fila por una columna es la suma de los productos, que es el producto escalar. $\blacksquare$
+**Demostración · [Teorema 4.2](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-producto).** Por la proposición «lo que da la diferenciabilidad» del [cap. 3](https://aaramirez.github.io/mate-calculo-varias-variables/03-diferenciabilidad.html), $D_{\mathbf u}f(\mathbf a)=Df(\mathbf a)\mathbf u$, y las entradas de la fila $Df(\mathbf a)$ son las parciales. El producto de una fila por una columna es la suma de los productos, que es el producto escalar.
 
 ∎
 
@@ -1923,7 +1923,7 @@ Como $\|\mathbf u\|=1$, el producto escalar es $\nabla f\cdot\mathbf u=\|\nabla 
 2. es mínima en la dirección opuesta, donde vale $-\|\nabla f(\mathbf a)\|$;
 3. se anula en las direcciones perpendiculares a $\nabla f(\mathbf a)$.
 
-**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-maximo).** Por la desigualdad de Cauchy-Schwarz, $|\nabla f(\mathbf a)\cdot\mathbf u|\le\|\nabla f(\mathbf a)\|\,\|\mathbf u\|=\|\nabla f(\mathbf a)\|$, con igualdad si y solo si $\mathbf u$ es paralelo a $\nabla f(\mathbf a)$. Así $-\|\nabla f\|\le D_{\mathbf u}f\le\|\nabla f\|$; con $\mathbf u=\nabla f/\|\nabla f\|$ se alcanza la cota de arriba, porque $\nabla f\cdot\nabla f/\|\nabla f\|=\|\nabla f\|$, y con $-\mathbf u$ la de abajo. La tercera afirmación es $\nabla f\cdot\mathbf u=0$. $\blacksquare$
+**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-maximo).** Por la desigualdad de Cauchy-Schwarz, $|\nabla f(\mathbf a)\cdot\mathbf u|\le\|\nabla f(\mathbf a)\|\,\|\mathbf u\|=\|\nabla f(\mathbf a)\|$, con igualdad si y solo si $\mathbf u$ es paralelo a $\nabla f(\mathbf a)$. Así $-\|\nabla f\|\le D_{\mathbf u}f\le\|\nabla f\|$; con $\mathbf u=\nabla f/\|\nabla f\|$ se alcanza la cota de arriba, porque $\nabla f\cdot\nabla f/\|\nabla f\|=\|\nabla f\|$, y con $-\mathbf u$ la de abajo. La tercera afirmación es $\nabla f\cdot\mathbf u=0$.
 
 ∎
 
@@ -1945,13 +1945,13 @@ $$
 \frac{f(\mathbf r(t_0+s))-f(\mathbf a)}{s}=\nabla f(\mathbf a)\cdot\frac{\mathbf k(s)}{s}+\varepsilon(\mathbf k(s))\,\frac{\|\mathbf k(s)\|}{s}.
 $$
 
-Cuando $s\to0$, $\mathbf k(s)/s\to\mathbf r'(t_0)$; el factor $\|\mathbf k(s)\|/|s|$ queda acotado, porque tiende a $\|\mathbf r'(t_0)\|$, y $\varepsilon(\mathbf k(s))\to0$ porque $\mathbf k(s)\to\mathbf 0$ (la curva es continua en $t_0$). $\blacksquare$
+Cuando $s\to0$, $\mathbf k(s)/s\to\mathbf r'(t_0)$; el factor $\|\mathbf k(s)\|/|s|$ queda acotado, porque tiende a $\|\mathbf r'(t_0)\|$, y $\varepsilon(\mathbf k(s))\to0$ porque $\mathbf k(s)\to\mathbf 0$ (la curva es continua en $t_0$).
 
 ∎
 
 **Corolario 4.5** (el gradiente es perpendicular a las curvas de nivel). Si $\mathbf r(t)$ es una curva derivable contenida en el conjunto de nivel $\{f=c\}$ y $f$ es diferenciable, entonces $\nabla f(\mathbf r(t))\cdot\mathbf r'(t)=0$: el gradiente es perpendicular a la velocidad de cualquier curva que se mueve dentro del nivel.
 
-**Demostración · [Corolario 4.5](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-perpendicular).** $f(\mathbf r(t))=c$ para todo $t$, así que su derivada es $0$, y por el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva) esa derivada es $\nabla f(\mathbf r(t))\cdot\mathbf r'(t)$. $\blacksquare$
+**Demostración · [Corolario 4.5](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-perpendicular).** $f(\mathbf r(t))=c$ para todo $t$, así que su derivada es $0$, y por el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva) esa derivada es $\nabla f(\mathbf r(t))\cdot\mathbf r'(t)$.
 
 ∎
 
@@ -2003,7 +2003,7 @@ $$
 
 y contiene la recta tangente de toda curva derivable de la superficie que pase por $\mathbf p$.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-plano-implicito).** Si $\mathbf r(t)$ está en la superficie y $\mathbf r(t_0)=\mathbf p$, el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva) aplicado a $F(\mathbf r(t))=c$ da $\nabla F(\mathbf p)\cdot\mathbf r'(t_0)=0$. Así $\mathbf r'(t_0)$ es perpendicular a $\nabla F(\mathbf p)$, y la recta $\mathbf p+s\,\mathbf r'(t_0)$ está en el plano $\nabla F(\mathbf p)\cdot(\mathbf x-\mathbf p)=0$. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-plano-implicito).** Si $\mathbf r(t)$ está en la superficie y $\mathbf r(t_0)=\mathbf p$, el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva) aplicado a $F(\mathbf r(t))=c$ da $\nabla F(\mathbf p)\cdot\mathbf r'(t_0)=0$. Así $\mathbf r'(t_0)$ es perpendicular a $\nabla F(\mathbf p)$, y la recta $\mathbf p+s\,\mathbf r'(t_0)$ está en el plano $\nabla F(\mathbf p)\cdot(\mathbf x-\mathbf p)=0$.
 
 ∎
 
@@ -2063,7 +2063,7 @@ $$
 f(g(\mathbf a+\mathbf h))-f(\mathbf b)-BA\mathbf h=B\,\mathbf r(\mathbf h)+\varepsilon(\mathbf k(\mathbf h))\,\|\mathbf k(\mathbf h)\| .
 $$
 
-Hay que ver que los dos términos, divididos entre $\|\mathbf h\|$, tienden a $\mathbf 0$. Las transformaciones lineales son acotadas: $\|B\mathbf v\|\le C_B\|\mathbf v\|$ y $\|A\mathbf h\|\le C_A\|\mathbf h\|$. El primero: $\|B\mathbf r(\mathbf h)\|/\|\mathbf h\|\le C_B\|\mathbf r(\mathbf h)\|/\|\mathbf h\|\to0$. El segundo: $\|\mathbf k(\mathbf h)\|\le C_A\|\mathbf h\|+\|\mathbf r(\mathbf h)\|$, así que $\|\mathbf k(\mathbf h)\|/\|\mathbf h\|$ queda acotado cerca de $\mathbf 0$, y $\mathbf k(\mathbf h)\to\mathbf 0$, de modo que $\varepsilon(\mathbf k(\mathbf h))\to\mathbf 0$. El producto tiende a $\mathbf 0$. Entonces $f\circ g$ es diferenciable en $\mathbf a$ con diferencial $BA$. $\blacksquare$
+Hay que ver que los dos términos, divididos entre $\|\mathbf h\|$, tienden a $\mathbf 0$. Las transformaciones lineales son acotadas: $\|B\mathbf v\|\le C_B\|\mathbf v\|$ y $\|A\mathbf h\|\le C_A\|\mathbf h\|$. El primero: $\|B\mathbf r(\mathbf h)\|/\|\mathbf h\|\le C_B\|\mathbf r(\mathbf h)\|/\|\mathbf h\|\to0$. El segundo: $\|\mathbf k(\mathbf h)\|\le C_A\|\mathbf h\|+\|\mathbf r(\mathbf h)\|$, así que $\|\mathbf k(\mathbf h)\|/\|\mathbf h\|$ queda acotado cerca de $\mathbf 0$, y $\mathbf k(\mathbf h)\to\mathbf 0$, de modo que $\varepsilon(\mathbf k(\mathbf h))\to\mathbf 0$. El producto tiende a $\mathbf 0$. Entonces $f\circ g$ es diferenciable en $\mathbf a$ con diferencial $BA$.
 
 ∎
 
@@ -2120,7 +2120,7 @@ $$
 
 La idea: restringida al segmento, $f$ es una función de una variable, y se le aplica el teorema de una variable.
 
-**Demostración · [Teorema 4.14](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-valor-medio).** Sea $\varphi(t)=f(\mathbf a+t(\mathbf b-\mathbf a))$ para $t$ en un intervalo abierto que contiene a $[0,1]$ (existe porque $U$ es abierto y el segmento es compacto; basta saber que $\varphi$ está definida y es derivable en $[0,1]$). Por el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva), con $\mathbf r(t)=\mathbf a+t(\mathbf b-\mathbf a)$ y $\mathbf r'(t)=\mathbf b-\mathbf a$, $\varphi$ es derivable y $\varphi'(t)=\nabla f(\mathbf r(t))\cdot(\mathbf b-\mathbf a)$; en particular es continua en $[0,1]$. El teorema del valor medio de una variable ([capítulo 5 de Cálculo](https://aaramirez.github.io/mate-calculo/05-valor-medio.html)) da $t_0\in(0,1)$ con $\varphi(1)-\varphi(0)=\varphi'(t_0)$. Con $\mathbf c=\mathbf r(t_0)$ queda la [(4.7)](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#eq:cv04-valor-medio). $\blacksquare$
+**Demostración · [Teorema 4.14](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-valor-medio).** Sea $\varphi(t)=f(\mathbf a+t(\mathbf b-\mathbf a))$ para $t$ en un intervalo abierto que contiene a $[0,1]$ (existe porque $U$ es abierto y el segmento es compacto; basta saber que $\varphi$ está definida y es derivable en $[0,1]$). Por el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva), con $\mathbf r(t)=\mathbf a+t(\mathbf b-\mathbf a)$ y $\mathbf r'(t)=\mathbf b-\mathbf a$, $\varphi$ es derivable y $\varphi'(t)=\nabla f(\mathbf r(t))\cdot(\mathbf b-\mathbf a)$; en particular es continua en $[0,1]$. El teorema del valor medio de una variable ([capítulo 5 de Cálculo](https://aaramirez.github.io/mate-calculo/05-valor-medio.html)) da $t_0\in(0,1)$ con $\varphi(1)-\varphi(0)=\varphi'(t_0)$. Con $\mathbf c=\mathbf r(t_0)$ queda la [(4.7)](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#eq:cv04-valor-medio).
 
 ∎
 
@@ -2130,7 +2130,7 @@ La idea: restringida al segmento, $f$ es una función de una variable, y se le a
 
 **Corolario 4.16** (gradiente nulo y cotas). Sea $U$ abierto y convexo y $f$ diferenciable en $U$. **(a)** Si $\nabla f=\mathbf 0$ en $U$, $f$ es constante en $U$. **(b)** Si $\|\nabla f\|\le M$ en $U$, entonces $|f(\mathbf b)-f(\mathbf a)|\le M\|\mathbf b-\mathbf a\|$ para todo $\mathbf a,\mathbf b\in U$.
 
-**Demostración · [Corolario 4.16](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-constante).** Por el teorema y Cauchy-Schwarz, $|f(\mathbf b)-f(\mathbf a)|=|\nabla f(\mathbf c)\cdot(\mathbf b-\mathbf a)|\le\|\nabla f(\mathbf c)\|\,\|\mathbf b-\mathbf a\|$. Con $\nabla f=\mathbf 0$ da (a), y con la cota $M$ da (b). $\blacksquare$
+**Demostración · [Corolario 4.16](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-constante).** Por el teorema y Cauchy-Schwarz, $|f(\mathbf b)-f(\mathbf a)|=|\nabla f(\mathbf c)\cdot(\mathbf b-\mathbf a)|\le\|\nabla f(\mathbf c)\|\,\|\mathbf b-\mathbf a\|$. Con $\nabla f=\mathbf 0$ da (a), y con la cota $M$ da (b).
 
 ∎
 
@@ -2168,7 +2168,7 @@ $$
 \psi'(\lambda)=-k\lambda^{-k-1}f(\lambda\mathbf x)+\lambda^{-k}\nabla f(\lambda\mathbf x)\cdot\mathbf x=\lambda^{-k-1}\bigl(-kf(\lambda\mathbf x)+(\lambda\mathbf x)\cdot\nabla f(\lambda\mathbf x)\bigr)=0,
 $$
 
-usando la [(4.8)](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#eq:cv04-euler) en el punto $\lambda\mathbf x$. Así $\psi$ es constante en $(0,\infty)$ y $\psi(\lambda)=\psi(1)=f(\mathbf x)$, que es la homogeneidad. $\blacksquare$
+usando la [(4.8)](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#eq:cv04-euler) en el punto $\lambda\mathbf x$. Así $\psi$ es constante en $(0,\infty)$ y $\psi(\lambda)=\psi(1)=f(\mathbf x)$, que es la homogeneidad.
 
 ∎
 
@@ -2198,7 +2198,7 @@ Cada paso baja si es suficientemente corto: por la diferenciabilidad, $f(\mathbf
 
 **Proposición 4.20** (el umbral del paso en un valle cuadrático). Para $f(x,y)=\tfrac12(x^2+10y^2)$, el descenso por gradiente converge al mínimo $(0,0)$ desde cualquier punto inicial si y solo si $0<\eta<\tfrac2{10}$.
 
-**Demostración · [Proposición 4.20](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-paso).** Como $\nabla f=(x,10y)$, la iteración es $x_{k+1}=(1-\eta)x_k$ y $y_{k+1}=(1-10\eta)y_k$, así que $x_k=(1-\eta)^kx_0$ y $y_k=(1-10\eta)^ky_0$. Las dos tienden a 0 para todo punto inicial si y solo si $|1-\eta|<1$ y $|1-10\eta|<1$, es decir, $0<\eta<2$ y $0<\eta<\tfrac15$. La segunda condición es la que manda. $\blacksquare$
+**Demostración · [Proposición 4.20](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-paso).** Como $\nabla f=(x,10y)$, la iteración es $x_{k+1}=(1-\eta)x_k$ y $y_{k+1}=(1-10\eta)y_k$, así que $x_k=(1-\eta)^kx_0$ y $y_k=(1-10\eta)^ky_0$. Las dos tienden a 0 para todo punto inicial si y solo si $|1-\eta|<1$ y $|1-10\eta|<1$, es decir, $0<\eta<2$ y $0<\eta<\tfrac15$. La segunda condición es la que manda.
 
 ∎
 
@@ -2482,7 +2482,7 @@ $$
 g''(t)=\sum_i\sum_j f_{x_ix_j}(\mathbf a+t\mathbf k)\,k_jk_i=\mathbf k^{\mathsf T}Hf(\mathbf a+t\mathbf k)\,\mathbf k,
 $$
 
-que es continua en $t$. La fórmula de Taylor de una variable con resto de Lagrange da $c\in(0,1)$ con $g(1)=g(0)+g'(0)+\tfrac12g''(c)$. Sustituyendo $g(1)=f(\mathbf a+\mathbf k)$, $g(0)=f(\mathbf a)$, $g'(0)=\nabla f(\mathbf a)\cdot\mathbf k$ y $g''(c)$ se obtiene [(5.2)](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#eq:cv05-taylor-resto). $\blacksquare$
+que es continua en $t$. La fórmula de Taylor de una variable con resto de Lagrange da $c\in(0,1)$ con $g(1)=g(0)+g'(0)+\tfrac12g''(c)$. Sustituyendo $g(1)=f(\mathbf a+\mathbf k)$, $g(0)=f(\mathbf a)$, $g'(0)=\nabla f(\mathbf a)\cdot\mathbf k$ y $g''(c)$ se obtiene [(5.2)](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#eq:cv05-taylor-resto).
 
 ∎
 
@@ -2500,7 +2500,7 @@ $$
 \frac{|R(\mathbf k)|}{\|\mathbf k\|^2}\le\frac12\sum_{i,j}\bigl|f_{x_ix_j}(\mathbf a+c\mathbf k)-f_{x_ix_j}(\mathbf a)\bigr|,
 $$
 
-y el lado derecho tiende a $0$ cuando $\mathbf k\to\mathbf0$, porque $\mathbf a+c\mathbf k\to\mathbf a$ y las segundas parciales son continuas. $\blacksquare$
+y el lado derecho tiende a $0$ cuando $\mathbf k\to\mathbf0$, porque $\mathbf a+c\mathbf k\to\mathbf a$ y las segundas parciales son continuas.
 
 ∎
 
@@ -2528,7 +2528,7 @@ Con $\mathbf k=(0{,}1;\,0{,}1)$ el valor real es $h(0{,}6;\,0{,}6)=3{,}2304$. El
 
 **Teorema 5.6** (condición necesaria de primer orden). Si $f$ tiene un extremo local en $\mathbf a$ y es diferenciable ahí, entonces $\nabla f(\mathbf a)=\mathbf0$.
 
-**Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-fermat).** Para cada $i$, la función de una variable $g_i(t)=f(\mathbf a+t\mathbf e_i)$ está definida cerca de $t=0$ y tiene un extremo local en $0$. Por el teorema de Fermat de una variable ([capítulo 6 de Cálculo](https://aaramirez.github.io/mate-calculo/06-graficar-y-optimizar.html)), $g_i'(0)=0$, y $g_i'(0)=f_{x_i}(\mathbf a)$. $\blacksquare$
+**Demostración · [Teorema 5.6](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-fermat).** Para cada $i$, la función de una variable $g_i(t)=f(\mathbf a+t\mathbf e_i)$ está definida cerca de $t=0$ y tiene un extremo local en $0$. Por el teorema de Fermat de una variable ([capítulo 6 de Cálculo](https://aaramirez.github.io/mate-calculo/06-graficar-y-optimizar.html)), $g_i'(0)=0$, y $g_i'(0)=f_{x_i}(\mathbf a)$.
 
 ∎
 
@@ -2560,7 +2560,7 @@ El teorema espectral y la clasificación de las formas cuadráticas por su signa
 
 **Lema 5.9** (una forma definida positiva está lejos de cero). Si $Q$ es definida positiva, existe $m>0$ tal que $Q(\mathbf k)\ge m\|\mathbf k\|^2$ para todo $\mathbf k\in\mathbb R^n$.
 
-**Demostración · [Lema 5.9](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-cota).** La esfera unidad $S=\{\mathbf u:\|\mathbf u\|=1\}$ es cerrada y acotada, y $Q$ es continua (es un polinomio). Por el teorema de los valores extremos ([Teorema 5.13](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-weierstrass), más abajo), $Q$ alcanza en $S$ un mínimo $m=Q(\mathbf u_0)$, y $m>0$ porque $\mathbf u_0\ne\mathbf0$. Para $\mathbf k\ne\mathbf0$, $Q(\mathbf k)=\|\mathbf k\|^2\,Q(\mathbf k/\|\mathbf k\|)\ge m\|\mathbf k\|^2$ porque $Q$ es homogénea de grado $2$; para $\mathbf k=\mathbf0$ es una igualdad. $\blacksquare$
+**Demostración · [Lema 5.9](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-cota).** La esfera unidad $S=\{\mathbf u:\|\mathbf u\|=1\}$ es cerrada y acotada, y $Q$ es continua (es un polinomio). Por el teorema de los valores extremos ([Teorema 5.13](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-weierstrass), más abajo), $Q$ alcanza en $S$ un mínimo $m=Q(\mathbf u_0)$, y $m>0$ porque $\mathbf u_0\ne\mathbf0$. Para $\mathbf k\ne\mathbf0$, $Q(\mathbf k)=\|\mathbf k\|^2\,Q(\mathbf k/\|\mathbf k\|)\ge m\|\mathbf k\|^2$ porque $Q$ es homogénea de grado $2$; para $\mathbf k=\mathbf0$ es una igualdad.
 
 ∎
 
@@ -2584,7 +2584,7 @@ $$
 \frac{f(\mathbf a+t\mathbf u)-f(\mathbf a)}{t^2}=\frac\alpha2+\frac{R(t\mathbf u)}{t^2}\ \longrightarrow\ \frac\alpha2>0,
 $$
 
-porque $\|t\mathbf u\|^2=t^2$. Así $f(\mathbf a+t\mathbf u)>f(\mathbf a)$ para $t$ pequeño, y del mismo modo $f(\mathbf a+t\mathbf w)<f(\mathbf a)$. En toda bola alrededor de $\mathbf a$ hay valores mayores y menores que $f(\mathbf a)$: no es extremo. $\blacksquare$
+porque $\|t\mathbf u\|^2=t^2$. Así $f(\mathbf a+t\mathbf u)>f(\mathbf a)$ para $t$ pequeño, y del mismo modo $f(\mathbf a+t\mathbf w)<f(\mathbf a)$. En toda bola alrededor de $\mathbf a$ hay valores mayores y menores que $f(\mathbf a)$: no es extremo.
 
 ∎
 
@@ -2592,7 +2592,7 @@ En dos variables no hace falta calcular autovalores. Con $D=\det Hf(\mathbf a)=f
 
 **Corolario 5.11** (el criterio en dos variables). Sea $f$ de clase $C^2$ cerca de un punto crítico $\mathbf a\in\mathbb R^2$. Si $D>0$ y $f_{xx}(\mathbf a)>0$, hay un mínimo local; si $D>0$ y $f_{xx}(\mathbf a)<0$, un máximo local; si $D<0$, un punto de silla. Si $D=0$, el criterio no decide.
 
-**Demostración · [Corolario 5.11](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-hessiano-2).** Los autovalores $\lambda_1,\lambda_2$ de la hessiana cumplen $\lambda_1\lambda_2=D$ y $\lambda_1+\lambda_2=f_{xx}+f_{yy}$. Si $D<0$ tienen signos opuestos: silla, por el [Teorema 5.10](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-hessiano). Si $D>0$ tienen el mismo signo, y además $f_{xx}f_{yy}>f_{xy}^2\ge0$, así que $f_{xx}$ y $f_{yy}$ tienen el mismo signo, el de su suma, que es el de los autovalores. $\blacksquare$
+**Demostración · [Corolario 5.11](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-hessiano-2).** Los autovalores $\lambda_1,\lambda_2$ de la hessiana cumplen $\lambda_1\lambda_2=D$ y $\lambda_1+\lambda_2=f_{xx}+f_{yy}$. Si $D<0$ tienen signos opuestos: silla, por el [Teorema 5.10](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#cv05-hessiano). Si $D>0$ tienen el mismo signo, y además $f_{xx}f_{yy}>f_{xy}^2\ge0$, así que $f_{xx}$ y $f_{yy}$ tienen el mismo signo, el de su suma, que es el de los autovalores.
 
 ∎
 
@@ -2794,7 +2794,7 @@ $$
 0=F'(a_1)=\nabla f(\mathbf a)\cdot\mathbf r'(a_1)=f_x(\mathbf a)+f_y(\mathbf a)\,\varphi'(a_1)=f_x(\mathbf a)-f_y(\mathbf a)\frac{g_x(\mathbf a)}{g_y(\mathbf a)} .
 $$
 
-Con $\lambda=f_y(\mathbf a)/g_y(\mathbf a)$ esto dice $f_x(\mathbf a)=\lambda g_x(\mathbf a)$, y la definición de $\lambda$ da $f_y(\mathbf a)=\lambda g_y(\mathbf a)$. Es [(5.5)](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#eq:cv05-lagrange). $\blacksquare$
+Con $\lambda=f_y(\mathbf a)/g_y(\mathbf a)$ esto dice $f_x(\mathbf a)=\lambda g_x(\mathbf a)$, y la definición de $\lambda$ da $f_y(\mathbf a)=\lambda g_y(\mathbf a)$. Es [(5.5)](https://aaramirez.github.io/mate-calculo-varias-variables/05-taylor-y-extremos.html#eq:cv05-lagrange).
 
 ∎
 
@@ -3177,7 +3177,7 @@ $$
 \|\mathbf x_l-\mathbf x_k\|\le\sum_{j=k}^{l-1}q^j\,\|\mathbf x_1-\mathbf x_0\|\le\frac{q^k}{1-q}\,\|\mathbf x_1-\mathbf x_0\| ,
 $$
 
-que tiende a $0$: la sucesión es de Cauchy. Como $\mathbb R^n$ es completo, converge a algún $\mathbf x^*$, que está en $K$ porque $K$ es cerrado. $T$ es continua (es lipschitziana), así que $T(\mathbf x^*)=\lim T(\mathbf x_k)=\lim\mathbf x_{k+1}=\mathbf x^*$. Si hubiera otro punto fijo $\mathbf z$, $\|\mathbf x^*-\mathbf z\|=\|T\mathbf x^*-T\mathbf z\|\le q\|\mathbf x^*-\mathbf z\|$ obligaría a $\|\mathbf x^*-\mathbf z\|=0$. La cota [(6.3)](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#eq:cv06-error) sale de hacer $l\to\infty$. $\blacksquare$
+que tiende a $0$: la sucesión es de Cauchy. Como $\mathbb R^n$ es completo, converge a algún $\mathbf x^*$, que está en $K$ porque $K$ es cerrado. $T$ es continua (es lipschitziana), así que $T(\mathbf x^*)=\lim T(\mathbf x_k)=\lim\mathbf x_{k+1}=\mathbf x^*$. Si hubiera otro punto fijo $\mathbf z$, $\|\mathbf x^*-\mathbf z\|=\|T\mathbf x^*-T\mathbf z\|\le q\|\mathbf x^*-\mathbf z\|$ obligaría a $\|\mathbf x^*-\mathbf z\|=0$. La cota [(6.3)](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#eq:cv06-error) sale de hacer $l\to\infty$.
 
 ∎
 
@@ -3209,7 +3209,7 @@ $$
 \mathbf g(\mathbf y+\mathbf l)-\mathbf g(\mathbf y)-B^{-1}\mathbf l=\mathbf k-B^{-1}(B\mathbf k+\boldsymbol\epsilon)=-B^{-1}\boldsymbol\epsilon(\mathbf k),
 $$
 
-y $\dfrac{\|B^{-1}\boldsymbol\epsilon(\mathbf k)\|}{\|\mathbf l\|}\le\|B^{-1}\|\,\dfrac{\|\boldsymbol\epsilon(\mathbf k)\|}{\|\mathbf k\|}\cdot2\mu\to0$ cuando $\mathbf l\to\mathbf0$ (porque entonces $\mathbf k\to\mathbf0$). Así $D\mathbf g(\mathbf y)=B^{-1}$, que es [(6.2)](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#eq:cv06-inversa). Finalmente $D\mathbf g=(D\mathbf f\circ\mathbf g)^{-1}$ es continua: $\mathbf g$ es continua, $D\mathbf f$ también, y la inversa de una matriz es continua en sus entradas (fórmula de Cramer). $\blacksquare$
+y $\dfrac{\|B^{-1}\boldsymbol\epsilon(\mathbf k)\|}{\|\mathbf l\|}\le\|B^{-1}\|\,\dfrac{\|\boldsymbol\epsilon(\mathbf k)\|}{\|\mathbf k\|}\cdot2\mu\to0$ cuando $\mathbf l\to\mathbf0$ (porque entonces $\mathbf k\to\mathbf0$). Así $D\mathbf g(\mathbf y)=B^{-1}$, que es [(6.2)](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#eq:cv06-inversa). Finalmente $D\mathbf g=(D\mathbf f\circ\mathbf g)^{-1}$ es continua: $\mathbf g$ es continua, $D\mathbf f$ también, y la inversa de una matriz es continua en sus entradas (fórmula de Cramer).
 
 ∎
 
@@ -3221,7 +3221,7 @@ $$
 D\mathbf G=\begin{pmatrix}I_n&0\\ D_{\mathbf x}F&D_{\mathbf y}F\end{pmatrix},\qquad \det D\mathbf G=\det D_{\mathbf y}F ,
 $$
 
-que no se anula en $(\mathbf a,\mathbf b)$. Por el [Teorema 6.6](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#cv06-inversa), $\mathbf G$ tiene una inversa $C^1$ de un entorno de $\mathbf G(\mathbf a,\mathbf b)=(\mathbf a,\mathbf0)$ en un entorno de $(\mathbf a,\mathbf b)$, que se puede achicar a la forma $A'\times B$. Como $\mathbf G$ no cambia las $\mathbf x$, su inversa tampoco: $\mathbf G^{-1}(\mathbf x,\mathbf w)=(\mathbf x,\boldsymbol\psi(\mathbf x,\mathbf w))$ con $\boldsymbol\psi$ de clase $C^1$. Se define $\varphi(\mathbf x)=\boldsymbol\psi(\mathbf x,\mathbf0)$ en un abierto $A\ni\mathbf a$ donde $(\mathbf x,\mathbf0)$ está en el dominio de $\mathbf G^{-1}$. Para $(\mathbf x,\mathbf y)\in A\times B$: $F(\mathbf x,\mathbf y)=\mathbf0$ si y solo si $\mathbf G(\mathbf x,\mathbf y)=(\mathbf x,\mathbf0)$, si y solo si $\mathbf y=\boldsymbol\psi(\mathbf x,\mathbf0)=\varphi(\mathbf x)$. Derivar $F(\mathbf x,\varphi(\mathbf x))=\mathbf0$ con la regla de la cadena da $D_{\mathbf x}F+D_{\mathbf y}F\,D\varphi=0$, la fórmula del enunciado. $\blacksquare$
+que no se anula en $(\mathbf a,\mathbf b)$. Por el [Teorema 6.6](https://aaramirez.github.io/mate-calculo-varias-variables/06-implicita-e-inversa.html#cv06-inversa), $\mathbf G$ tiene una inversa $C^1$ de un entorno de $\mathbf G(\mathbf a,\mathbf b)=(\mathbf a,\mathbf0)$ en un entorno de $(\mathbf a,\mathbf b)$, que se puede achicar a la forma $A'\times B$. Como $\mathbf G$ no cambia las $\mathbf x$, su inversa tampoco: $\mathbf G^{-1}(\mathbf x,\mathbf w)=(\mathbf x,\boldsymbol\psi(\mathbf x,\mathbf w))$ con $\boldsymbol\psi$ de clase $C^1$. Se define $\varphi(\mathbf x)=\boldsymbol\psi(\mathbf x,\mathbf0)$ en un abierto $A\ni\mathbf a$ donde $(\mathbf x,\mathbf0)$ está en el dominio de $\mathbf G^{-1}$. Para $(\mathbf x,\mathbf y)\in A\times B$: $F(\mathbf x,\mathbf y)=\mathbf0$ si y solo si $\mathbf G(\mathbf x,\mathbf y)=(\mathbf x,\mathbf0)$, si y solo si $\mathbf y=\boldsymbol\psi(\mathbf x,\mathbf0)=\varphi(\mathbf x)$. Derivar $F(\mathbf x,\varphi(\mathbf x))=\mathbf0$ con la regla de la cadena da $D_{\mathbf x}F+D_{\mathbf y}F\,D\varphi=0$, la fórmula del enunciado.
 
 ∎
 
@@ -3460,7 +3460,7 @@ $$
 U(f,P)-L(f,P)=\sum_{i,j}(M_{ij}-m_{ij})\,\Delta A_{ij}<\eta\sum_{i,j}\Delta A_{ij}=\varepsilon,
 $$
 
-y el [Teorema 7.4](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-criterio) concluye. $\blacksquare$
+y el [Teorema 7.4](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-criterio) concluye.
 
 ∎
 
@@ -3472,13 +3472,13 @@ Un punto, un segmento y una unión finita de ellos tienen contenido cero; un dis
 
 **Lema 7.7** (la gráfica de una continua tiene contenido cero). Si $g\colon[a,b]\to\mathbb R$ es continua, su gráfica $\{(x,g(x)):a\le x\le b\}$ tiene contenido cero.
 
-**Demostración · [Lema 7.7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-grafica).** $g$ es uniformemente continua: dado $\varepsilon>0$, hay $\delta$ con $|g(x)-g(x')|<\varepsilon/(b-a)$ si $|x-x'|<\delta$. Corta $[a,b]$ en trozos $[x_{k-1},x_k]$ de largo menor que $\delta$. Sobre cada trozo la gráfica queda dentro del rectángulo $[x_{k-1},x_k]\times[g(x_k)-\varepsilon/(b-a),\,g(x_k)+\varepsilon/(b-a)]$, de área $2\varepsilon\,\Delta x_k/(b-a)$. La suma de esas áreas es $2\varepsilon$, tan chica como se quiera. $\blacksquare$
+**Demostración · [Lema 7.7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-grafica).** $g$ es uniformemente continua: dado $\varepsilon>0$, hay $\delta$ con $|g(x)-g(x')|<\varepsilon/(b-a)$ si $|x-x'|<\delta$. Corta $[a,b]$ en trozos $[x_{k-1},x_k]$ de largo menor que $\delta$. Sobre cada trozo la gráfica queda dentro del rectángulo $[x_{k-1},x_k]\times[g(x_k)-\varepsilon/(b-a),\,g(x_k)+\varepsilon/(b-a)]$, de área $2\varepsilon\,\Delta x_k/(b-a)$. La suma de esas áreas es $2\varepsilon$, tan chica como se quiera.
 
 ∎
 
 **Teorema 7.8** (integrabilidad con discontinuidades). Si $f$ es acotada en $R$ y continua salvo en un conjunto de contenido cero, es integrable.
 
-**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-saltos).** Idea de la prueba. Sea $|f|\le B$. Se cubren las discontinuidades con rectángulos de área total menor que $\varepsilon$ y se arma una partición que los use como celdas: en ellas, $M_{ij}-m_{ij}\le2B$, y aportan a $U-L$ menos de $2B\varepsilon$. El resto de $R$ es una unión finita de rectángulos cerrados donde $f$ es continua, y allí la demostración del [Teorema 7.5](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-continuas) hace su aporte menor que $\varepsilon$. Así $U-L<(2B+1)\varepsilon$. $\blacksquare$
+**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-saltos).** Idea de la prueba. Sea $|f|\le B$. Se cubren las discontinuidades con rectángulos de área total menor que $\varepsilon$ y se arma una partición que los use como celdas: en ellas, $M_{ij}-m_{ij}\le2B$, y aportan a $U-L$ menos de $2B\varepsilon$. El resto de $R$ es una unión finita de rectángulos cerrados donde $f$ es continua, y allí la demostración del [Teorema 7.5](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-continuas) hace su aporte menor que $\varepsilon$. Así $U-L<(2B+1)\varepsilon$.
 
 ∎
 
@@ -3524,7 +3524,7 @@ $$
 L(f,P)\le L(A,P_1)\le U(A,P_1)\le U(f,P).\tag{7.4}
 $$
 
-Como $f$ es integrable ([Teorema 7.5](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-continuas)), para cada $\varepsilon$ hay una $P$ con $U(f,P)-L(f,P)<\varepsilon$, y entonces $U(A,P_1)-L(A,P_1)<\varepsilon$: $A$ es integrable en $[a,b]$. Además $\int_a^bA$ y $\iint_Rf$ están los dos entre $L(f,P)$ y $U(f,P)$ para toda $P$, que se acercan tanto como se quiera: son iguales. El otro orden se prueba igual, con franjas horizontales. $\blacksquare$
+Como $f$ es integrable ([Teorema 7.5](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-continuas)), para cada $\varepsilon$ hay una $P$ con $U(f,P)-L(f,P)<\varepsilon$, y entonces $U(A,P_1)-L(A,P_1)<\varepsilon$: $A$ es integrable en $[a,b]$. Además $\int_a^bA$ y $\iint_Rf$ están los dos entre $L(f,P)$ y $U(f,P)$ para toda $P$, que se acercan tanto como se quiera: son iguales. El otro orden se prueba igual, con franjas horizontales.
 
 ∎
 
@@ -3572,7 +3572,7 @@ $$
 
 Con una región de tipo II, $\iint_Df\,dA=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\,dy$.
 
-**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-tipo-I).** Sea $R=[a,b]\times[c,d]$ un rectángulo que contiene a $D$ y $f_D$ la extensión por cero [(7.2)](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#eq:cv07-extension). La frontera de $D$ está formada por las gráficas de $g_1$ y $g_2$ y dos segmentos verticales, que tienen contenido cero por el [Lema 7.7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-grafica); como $f_D$ es continua fuera de ellos, es integrable por el [Teorema 7.8](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-saltos). Para cada $x$ fijo, $y\mapsto f_D(x,y)$ vale $f(x,y)$ en $[g_1(x),g_2(x)]$ y $0$ fuera, así que es integrable con integral $\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy$. Esas son las dos hipótesis que usó la demostración del [Teorema 7.9](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-fubini), y la fórmula sale. $\blacksquare$
+**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-tipo-I).** Sea $R=[a,b]\times[c,d]$ un rectángulo que contiene a $D$ y $f_D$ la extensión por cero [(7.2)](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#eq:cv07-extension). La frontera de $D$ está formada por las gráficas de $g_1$ y $g_2$ y dos segmentos verticales, que tienen contenido cero por el [Lema 7.7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-grafica); como $f_D$ es continua fuera de ellos, es integrable por el [Teorema 7.8](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-saltos). Para cada $x$ fijo, $y\mapsto f_D(x,y)$ vale $f(x,y)$ en $[g_1(x),g_2(x)]$ y $0$ fuera, así que es integrable con integral $\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy$. Esas son las dos hipótesis que usó la demostración del [Teorema 7.9](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-fubini), y la fórmula sale.
 
 ∎
 
@@ -3777,7 +3777,7 @@ $$
 I_\ell=\iint_D(\mathbf x\cdot\mathbf n-d)^2\rho\,dA=\iint_D(\mathbf x\cdot\mathbf n)^2\rho\,dA-2d\,\mathbf n\cdot\iint_D\mathbf x\,\rho\,dA+d^2\iint_D\rho\,dA .
 $$
 
-El primer término es $I_{\ell_c}$, el segundo es cero y el tercero es $md^2$. $\blacksquare$
+El primer término es $I_{\ell_c}$, el segundo es cero y el tercero es $md^2$.
 
 ∎
 
@@ -3945,7 +3945,7 @@ Primero el caso lineal, que ya se conoce de Álgebra lineal: una transformación
 
 **Proposición 8.1** (una transformación lineal multiplica áreas por |det A|). Si $A$ es una matriz $2\times2$ y $S$ es un rectángulo, el área de $A(S)$ es $|\det A|$ por el área de $S$. Lo mismo vale para toda región $S$ con área, y en $\mathbb R^3$ para volúmenes.
 
-**Demostración · [Proposición 8.1](https://aaramirez.github.io/mate-calculo-varias-variables/08-cambio-de-variables.html#cv08-lineal).** Un rectángulo $S=[a,a+h]\times[b,b+k]$ es $\mathbf p+[0,h]\times[0,k]$, y $A(S)=A\mathbf p+$ el paralelogramo de lados $hA\mathbf e_1$ y $kA\mathbf e_2$. El área de ese paralelogramo es $|\det(hA\mathbf e_1,kA\mathbf e_2)|=hk\,|\det A|$. Para una región general, se encierra $S$ entre uniones de rectángulos de la cuadrícula cuyas áreas difieren en menos de $\varepsilon$ (eso significa que $S$ tenga área, [capítulo 7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html)); sus imágenes son uniones de paralelogramos que no se solapan y encierran $A(S)$, con áreas que difieren en menos de $|\det A|\,\varepsilon$. $\blacksquare$
+**Demostración · [Proposición 8.1](https://aaramirez.github.io/mate-calculo-varias-variables/08-cambio-de-variables.html#cv08-lineal).** Un rectángulo $S=[a,a+h]\times[b,b+k]$ es $\mathbf p+[0,h]\times[0,k]$, y $A(S)=A\mathbf p+$ el paralelogramo de lados $hA\mathbf e_1$ y $kA\mathbf e_2$. El área de ese paralelogramo es $|\det(hA\mathbf e_1,kA\mathbf e_2)|=hk\,|\det A|$. Para una región general, se encierra $S$ entre uniones de rectángulos de la cuadrícula cuyas áreas difieren en menos de $\varepsilon$ (eso significa que $S$ tenga área, [capítulo 7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html)); sus imágenes son uniones de paralelogramos que no se solapan y encierran $A(S)$, con áreas que difieren en menos de $|\det A|\,\varepsilon$.
 
 ∎
 
@@ -4015,7 +4015,7 @@ $$
 \sum_{i,j}f(\bar r_i\cos\bar\theta_j,\bar r_i\sin\bar\theta_j)\,\text{área}(D_{ij})=\sum_{i,j}f(\bar r_i\cos\bar\theta_j,\bar r_i\sin\bar\theta_j)\,\bar r_i\,\Delta r_i\,\Delta\theta_j .
 $$
 
-El lado izquierdo es una suma de Riemann de $\iint_Df\,dA$ para una partición de $D$ en piezas de diámetro pequeño, y el derecho es una suma de Riemann de la función continua $f(r\cos\theta,r\sin\theta)\,r$ en el rectángulo. Al refinar, por la continuidad uniforme de $f$ en el compacto $D$, el izquierdo tiende a $\iint_Df\,dA$ y el derecho, por Fubini, a la integral iterada. $\blacksquare$
+El lado izquierdo es una suma de Riemann de $\iint_Df\,dA$ para una partición de $D$ en piezas de diámetro pequeño, y el derecho es una suma de Riemann de la función continua $f(r\cos\theta,r\sin\theta)\,r$ en el rectángulo. Al refinar, por la continuidad uniforme de $f$ en el compacto $D$, el izquierdo tiende a $\iint_Df\,dA$ y el derecho, por Fubini, a la integral iterada.
 
 ∎
 
@@ -4071,7 +4071,7 @@ $$
 \pi\bigl(1-e^{-R^2}\bigr)\le I(R)^2\le\pi\bigl(1-e^{-2R^2}\bigr).
 $$
 
-Cuando $R\to\infty$, los dos extremos tienden a $\pi$, así que $I^2=\pi$, y como $I>0$, $I=\sqrt\pi$. $\blacksquare$
+Cuando $R\to\infty$, los dos extremos tienden a $\pi$, así que $I^2=\pi$, y como $I>0$, $I=\sqrt\pi$.
 
 ∎
 
@@ -4129,7 +4129,7 @@ $$
 \begin{pmatrix}\sin\varphi\cos\theta&-\rho\sin\varphi\sin\theta&\rho\cos\varphi\cos\theta\\\sin\varphi\sin\theta&\rho\sin\varphi\cos\theta&\rho\cos\varphi\sin\theta\\\cos\varphi&0&-\rho\sin\varphi\end{pmatrix}.
 $$
 
-Desarrollando por la última fila: $\cos\varphi\,(-\rho^2\sin\varphi\cos\varphi)$ (el menor de la esquina da $-\rho^2\sin\varphi\cos\varphi\sin^2\theta-\rho^2\sin\varphi\cos\varphi\cos^2\theta$) más $(-\rho\sin\varphi)(\rho\sin^2\varphi)$ (el menor de las dos primeras columnas vale $\rho\sin^2\varphi$). La suma es $-\rho^2\sin\varphi(\cos^2\varphi+\sin^2\varphi)=-\rho^2\sin\varphi$. El signo menos solo dice que el orden $(\rho,\theta,\varphi)$ invierte la orientación; el factor de volumen es su valor absoluto, $\rho^2\sin\varphi$, porque $\sin\varphi\ge0$ en $[0,\pi]$. $\blacksquare$
+Desarrollando por la última fila: $\cos\varphi\,(-\rho^2\sin\varphi\cos\varphi)$ (el menor de la esquina da $-\rho^2\sin\varphi\cos\varphi\sin^2\theta-\rho^2\sin\varphi\cos\varphi\cos^2\theta$) más $(-\rho\sin\varphi)(\rho\sin^2\varphi)$ (el menor de las dos primeras columnas vale $\rho\sin^2\varphi$). La suma es $-\rho^2\sin\varphi(\cos^2\varphi+\sin^2\varphi)=-\rho^2\sin\varphi$. El signo menos solo dice que el orden $(\rho,\theta,\varphi)$ invierte la orientación; el factor de volumen es su valor absoluto, $\rho^2\sin\varphi$, porque $\sin\varphi\ge0$ en $[0,\pi]$.
 
 ∎
 
@@ -4236,7 +4236,7 @@ $$
 \iint_{1\le r\le R}\frac{dA}{r^{2p}}=\int_0^{2\pi}\int_1^Rr^{1-2p}\,dr\,d\theta=2\pi\int_1^Rr^{1-2p}\,dr .
 $$
 
-La integral de una variable $\int_1^\infty r^{1-2p}dr$ converge si y solo si $1-2p<-1$, es decir $p>1$, y entonces vale $\frac1{2p-2}$; multiplicada por $2\pi$ da $\frac{\pi}{p-1}$. El segundo caso es igual con los anillos $\varepsilon\le r\le1$: $\int_0^1r^{1-2p}dr$ converge si y solo si $1-2p>-1$, o sea $p<1$. $\blacksquare$
+La integral de una variable $\int_1^\infty r^{1-2p}dr$ converge si y solo si $1-2p<-1$, es decir $p>1$, y entonces vale $\frac1{2p-2}$; multiplicada por $2\pi$ da $\frac{\pi}{p-1}$. El segundo caso es igual con los anillos $\varepsilon\le r\le1$: $\int_0^1r^{1-2p}dr$ converge si y solo si $1-2p>-1$, o sea $p<1$.
 
 ∎
 
@@ -4270,7 +4270,7 @@ $$
 \int_c^tG(s)\,ds=\int_a^b\int_c^tf_t(x,s)\,ds\,dx=\int_a^b\bigl(f(x,t)-f(x,c)\bigr)dx=F(t)-F(c).
 $$
 
-El lado izquierdo es derivable con derivada $G(t)$, por el [teorema fundamental](https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html) y la continuidad de $G$. Entonces $F'(t)=G(t)$. $\blacksquare$
+El lado izquierdo es derivable con derivada $G(t)$, por el [teorema fundamental](https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html) y la continuidad de $G$. Entonces $F'(t)=G(t)$.
 
 ∎
 
@@ -4633,7 +4633,7 @@ $$
 \left|\frac{\Phi(\ell)}{\ell^2}-\operatorname{div}\mathbf F(\mathbf a)\right|=\frac1{\ell^2}\left|\iint_{C_\ell}\bigl(\operatorname{div}\mathbf F-\operatorname{div}\mathbf F(\mathbf a)\bigr)dA\right|\le\varepsilon .
 $$
 
-En el espacio la cuenta es la misma con tres pares de caras. $\blacksquare$
+En el espacio la cuenta es la misma con tres pares de caras.
 
 ∎
 
@@ -4693,7 +4693,7 @@ $$
 \int_{a-s}^{a+s}\bigl[P(x,b-s)-P(x,b+s)\bigr]dx=-\int_{a-s}^{a+s}\int_{b-s}^{b+s}P_y\,dy\,dx,
 $$
 
-y los de la derecha y la izquierda, $\int\!\!\int Q_x$, por el teorema fundamental del cálculo, igual que en el [Proposición 9.7](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-div-limite). Sumando y usando Fubini sale la primera igualdad. El límite se obtiene por la continuidad de $Q_x-P_y$, con la misma acotación por $\varepsilon$. $\blacksquare$
+y los de la derecha y la izquierda, $\int\!\!\int Q_x$, por el teorema fundamental del cálculo, igual que en el [Proposición 9.7](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-div-limite). Sumando y usando Fubini sale la primera igualdad. El límite se obtiene por la continuidad de $Q_x-P_y$, con la misma acotación por $\varepsilon$.
 
 ∎
 
@@ -4838,7 +4838,7 @@ $$
 \Delta u=f''(\rho)\frac{\rho^2}{\rho^2}+f'(\rho)\left(\frac3\rho-\frac{\rho^2}{\rho^3}\right)=f''(\rho)+\frac2\rho f'(\rho).
 $$
 
-La segunda forma es la regla del producto: $(\rho^2f')'=2\rho f'+\rho^2f''$. En el plano hay dos términos y sale $2/r-1/r=1/r$. $\blacksquare$
+La segunda forma es la regla del producto: $(\rho^2f')'=2\rho f'+\rho^2f''$. En el plano hay dos términos y sale $2/r-1/r=1/r$.
 
 ∎
 
@@ -4880,7 +4880,7 @@ En el plano, la primera dice que $\operatorname{rot}\nabla f=f_{yx}-f_{xy}=0$.
 **Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-identidades).** Por el teorema de Schwarz ([capítulo 3](https://aaramirez.github.io/mate-calculo-varias-variables/03-diferenciabilidad.html)), para funciones $C^2$ las derivadas cruzadas no dependen del orden.
 
 1. Con $\nabla f=(f_x,f_y,f_z)$ en [(9.4)](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#eq:cv09-rot), la primera componente es $\partial_y f_z-\partial_z f_y=f_{zy}-f_{yz}=0$, y las otras dos se anulan igual.
-2. $\nabla\cdot(\nabla\times\mathbf F)=\partial_x(R_y-Q_z)+\partial_y(P_z-R_x)+\partial_z(Q_x-P_y)=(R_{yx}-R_{xy})+(P_{zy}-P_{yz})+(Q_{xz}-Q_{zx})=0$. $\blacksquare$
+2. $\nabla\cdot(\nabla\times\mathbf F)=\partial_x(R_y-Q_z)+\partial_y(P_z-R_x)+\partial_z(Q_x-P_y)=(R_{yx}-R_{xy})+(P_{zy}-P_{yz})+(Q_{xz}-Q_{zx})=0$.
 
 ∎
 
@@ -4904,7 +4904,7 @@ $$
 \nabla\cdot(f\mathbf F)=\nabla f\cdot\mathbf F+f\,\nabla\cdot\mathbf F,\qquad\nabla\times(f\mathbf F)=\nabla f\times\mathbf F+f\,\nabla\times\mathbf F .
 $$
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-producto).** Para la primera, $\partial_x(fP)=f_xP+fP_x$, y lo mismo con $Q$ y $R$; al sumar, los primeros términos forman $\nabla f\cdot\mathbf F$ y los segundos $f\operatorname{div}\mathbf F$. La segunda se prueba igual, componente por componente. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-producto).** Para la primera, $\partial_x(fP)=f_xP+fP_x$, y lo mismo con $Q$ y $R$; al sumar, los primeros términos forman $\nabla f\cdot\mathbf F$ y los segundos $f\operatorname{div}\mathbf F$. La segunda se prueba igual, componente por componente.
 
 ∎
 
@@ -5138,7 +5138,7 @@ $$
 |\mathbf r(t_i)-\mathbf r(t_{i-1})|\ge|\mathbf r'(t_i)|\Delta t_i-\Bigl|\int_{t_{i-1}}^{t_i}\bigl(\mathbf r'(t)-\mathbf r'(t_i)\bigr)dt\Bigr|\ge|\mathbf r'(t_i)|\Delta t_i-\varepsilon\Delta t_i .
 $$
 
-Sumando, $\ell(P)\ge\sum|\mathbf r'(t_i)|\Delta t_i-\varepsilon(b-a)$. La suma es de Riemann para $|\mathbf r'|$, que es continua; con particiones finas está tan cerca de la integral como se quiera. Así $L\ge\int_a^b|\mathbf r'|-2\varepsilon(b-a)$ para todo $\varepsilon$. $\blacksquare$
+Sumando, $\ell(P)\ge\sum|\mathbf r'(t_i)|\Delta t_i-\varepsilon(b-a)$. La suma es de Riemann para $|\mathbf r'|$, que es continua; con particiones finas está tan cerca de la integral como se quiera. Así $L\ge\int_a^b|\mathbf r'|-2\varepsilon(b-a)$ para todo $\varepsilon$.
 
 ∎
 
@@ -5159,7 +5159,7 @@ $$
 \int_c^d\mathbf F(\mathbf r(\varphi(u)))\cdot\mathbf r'(\varphi(u))\,\varphi'(u)\,du=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt .
 $$
 
-Si $\varphi'<0$, $\varphi(c)=b$ y $\varphi(d)=a$: la misma sustitución deja los límites invertidos y aparece un signo menos. Para $ds$, el factor es $|\boldsymbol\rho'(u)|=|\mathbf r'(\varphi(u))|\,|\varphi'(u)|$: si $\varphi'<0$, el valor absoluto da $-\varphi'$, que compensa los límites invertidos, y no hay cambio de signo. $\blacksquare$
+Si $\varphi'<0$, $\varphi(c)=b$ y $\varphi(d)=a$: la misma sustitución deja los límites invertidos y aparece un signo menos. Para $ds$, el factor es $|\boldsymbol\rho'(u)|=|\mathbf r'(\varphi(u))|\,|\varphi'(u)|$: si $\varphi'<0$, el valor absoluto da $-\varphi'$, que compensa los límites invertidos, y no hay cambio de signo.
 
 ∎
 
@@ -5177,7 +5177,7 @@ En física se usa la energía potencial $U=-f$, con $\mathbf F=-\nabla U$: la gr
 
 **Proposición 10.11** (condición necesaria). Si $\mathbf F=(P,Q)$ es de clase $C^1$ y conservativo en $D$, entonces $\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}$ en $D$. En el espacio, $\nabla\times\mathbf F=\mathbf 0$.
 
-**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-calculo-varias-variables/10-integrales-de-linea.html#cv10-necesaria).** Si $\nabla f=\mathbf F$ con $\mathbf F$ de clase $C^1$, entonces $f$ es $C^2$ y, por Schwarz, $P_y=f_{xy}=f_{yx}=Q_x$. En el espacio es la identidad $\nabla\times\nabla f=\mathbf 0$ del [capítulo 9](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html). $\blacksquare$
+**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-calculo-varias-variables/10-integrales-de-linea.html#cv10-necesaria).** Si $\nabla f=\mathbf F$ con $\mathbf F$ de clase $C^1$, entonces $f$ es $C^2$ y, por Schwarz, $P_y=f_{xy}=f_{yx}=Q_x$. En el espacio es la identidad $\nabla\times\nabla f=\mathbf 0$ del [capítulo 9](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html).
 
 ∎
 
@@ -5207,7 +5207,7 @@ $$
 f_x(x,y)=P(x,y_0)+\int_{y_0}^yQ_x(x,s)\,ds=P(x,y_0)+\int_{y_0}^yP_y(x,s)\,ds=P(x,y_0)+P(x,y)-P(x,y_0)=P(x,y).
 $$
 
-Así $\nabla f=\mathbf F$. $\blacksquare$
+Así $\nabla f=\mathbf F$.
 
 ∎
 
@@ -5239,7 +5239,7 @@ $$
 \int_C\nabla f\cdot d\mathbf r=\int_a^bg'(t)\,dt=g(b)-g(a)=f(B)-f(A).
 $$
 
-Si la curva es $C^1$ por trozos, con puntos intermedios $A=Q_0,Q_1,\dots,Q_k=B$, cada trozo aporta $f(Q_j)-f(Q_{j-1})$ y la suma es telescópica. $\blacksquare$
+Si la curva es $C^1$ por trozos, con puntos intermedios $A=Q_0,Q_1,\dots,Q_k=B$, cada trozo aporta $f(Q_j)-f(Q_{j-1})$ y la suma es telescópica.
 
 ∎
 
@@ -5267,7 +5267,7 @@ $$
 \frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}=\frac1{\Delta x}\int_x^{x+\Delta x}P(t,y)\,dt\ \longrightarrow\ P(x,y),
 $$
 
-por la continuidad de $P$ (el valor medio de una función continua en un intervalo que se achica tiende a su valor en el punto). Igual con un segmento vertical, $f_y=Q$, y en el espacio con la tercera coordenada. Las parciales son continuas, así que $f$ es $C^1$ y $\nabla f=\mathbf F$. $\blacksquare$
+por la continuidad de $P$ (el valor medio de una función continua en un intervalo que se achica tiende a su valor en el punto). Igual con un segmento vertical, $f_y=Q$, y en el espacio con la tercera coordenada. Las parciales son continuas, así que $f$ es $C^1$ y $\nabla f=\mathbf F$.
 
 ∎
 
@@ -5597,7 +5597,7 @@ $$
 
 El signo cambió respecto del caso de $P$ porque, con orientación positiva, el lado de valores grandes de $x$ se recorre en el sentido en que crece $y$, mientras que el lado de valores grandes de $y$ se recorre en el sentido en que decrece $x$. Sumando las dos igualdades sale [(11.1)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-green).
 
-*Regiones que se parten en piezas simples.* Si $D$ se corta con finitos segmentos o arcos en piezas $D_1,\dots,D_m$, cada una de tipo I y II, la fórmula vale en cada pieza. Al sumar, las integrales dobles se suman a $\iint_D$; en las integrales de línea, cada corte pertenece al borde de dos piezas vecinas y se recorre una vez en cada sentido, así que se cancela. Queda solo $\oint_{\partial D}$. $\blacksquare$
+*Regiones que se parten en piezas simples.* Si $D$ se corta con finitos segmentos o arcos en piezas $D_1,\dots,D_m$, cada una de tipo I y II, la fórmula vale en cada pieza. Al sumar, las integrales dobles se suman a $\iint_D$; en las integrales de línea, cada corte pertenece al borde de dos piezas vecinas y se recorre una vez en cada sentido, así que se cancela. Queda solo $\oint_{\partial D}$.
 
 ∎
 
@@ -5647,7 +5647,7 @@ $$
 \bigl(Q_x-P_y\bigr)(\mathbf a)=\lim_{r\to0}\frac{1}{\pi r^2}\oint_{C_r}\mathbf F\cdot d\mathbf r .
 $$
 
-**Demostración · [Corolario 11.6](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#cv11-densidad).** Sea $g=Q_x-P_y$, continua. Por Green, $\frac{1}{\pi r^2}\oint_{C_r}\mathbf F\cdot d\mathbf r=\frac{1}{\pi r^2}\iint_{B(\mathbf a,r)}g\,dA$, el promedio de $g$ en el disco. Dado $\varepsilon>0$, la continuidad da un $r_0$ con $|g(\mathbf x)-g(\mathbf a)|<\varepsilon$ en $B(\mathbf a,r_0)$; para $r<r_0$, el promedio dista menos de $\varepsilon$ de $g(\mathbf a)$. $\blacksquare$
+**Demostración · [Corolario 11.6](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#cv11-densidad).** Sea $g=Q_x-P_y$, continua. Por Green, $\frac{1}{\pi r^2}\oint_{C_r}\mathbf F\cdot d\mathbf r=\frac{1}{\pi r^2}\iint_{B(\mathbf a,r)}g\,dA$, el promedio de $g$ en el disco. Dado $\varepsilon>0$, la continuidad da un $r_0$ con $|g(\mathbf x)-g(\mathbf a)|<\varepsilon$ en $B(\mathbf a,r_0)$; para $r<r_0$, el promedio dista menos de $\varepsilon$ de $g(\mathbf a)$.
 
 ∎
 
@@ -5683,7 +5683,7 @@ $$
 \oint_{C_1}\mathbf F\cdot d\mathbf r-\oint_{C_2}\mathbf F\cdot d\mathbf r=\iint_D(Q_x-P_y)\,dA=0 .
 $$
 
-Si las curvas se cortan, se elige una circunferencia $C_\varepsilon$ alrededor de $\mathbf p$ tan chica que quede dentro de las dos, y se compara cada una con $C_\varepsilon$. $\blacksquare$
+Si las curvas se cortan, se elige una circunferencia $C_\varepsilon$ alrededor de $\mathbf p$ tan chica que quede dentro de las dos, y se compara cada una con $C_\varepsilon$.
 
 ∎
 
@@ -5747,7 +5747,7 @@ $$
 x\,dy-y\,dx=\bigl[x_i(y_{i+1}-y_i)-y_i(x_{i+1}-x_i)\bigr]dt=\bigl(x_iy_{i+1}-x_{i+1}y_i\bigr)\,dt,
 $$
 
-porque los términos en $t$ se cancelan. Integrando de 0 a 1 y sumando, [(11.2)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-area) da la fórmula. $\blacksquare$
+porque los términos en $t$ se cancelan. Integrando de 0 a 1 y sumando, [(11.2)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-area) da la fórmula.
 
 ∎
 
@@ -5856,7 +5856,7 @@ $$
 \oint_{\partial D}\mathbf F\cdot\mathbf n\,ds=\iint_D\left(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\right)dA=\iint_D\operatorname{div}\mathbf F\,dA .\tag{11.3}
 $$
 
-**Demostración · [Teorema 11.13](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#cv11-flujo).** Se aplica [(11.1)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-green) al campo $(\tilde P,\tilde Q)=(-Q,P)$, que también es $C^1$: $\oint-Q\,dx+P\,dy=\iint\bigl(\tilde Q_x-\tilde P_y\bigr)dA=\iint(P_x+Q_y)\,dA$. $\blacksquare$
+**Demostración · [Teorema 11.13](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#cv11-flujo).** Se aplica [(11.1)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-green) al campo $(\tilde P,\tilde Q)=(-Q,P)$, que también es $C^1$: $\oint-Q\,dx+P\,dy=\iint\bigl(\tilde Q_x-\tilde P_y\bigr)dA=\iint(P_x+Q_y)\,dA$.
 
 ∎
 
@@ -5902,7 +5902,7 @@ $$
 
 Con la primera expresión, solo el último término depende de $y$, y el teorema fundamental del cálculo da $\varphi_y(x,y)=Q(x,y)$. Con la segunda, solo el último depende de $x$, y da $\varphi_x(x,y)=P(x,y)$. Entonces $\nabla\varphi=\mathbf F$.
 
-Para un abierto simplemente conexo cualquiera, la misma idea funciona con caminos poligonales: Green, aplicado a las regiones que encierran dos de ellos, da independencia del camino. El detalle técnico, que dos poligonales pueden cortarse muchas veces, se resuelve en [Topología](https://aaramirez.github.io/mate-topologia/temario.html). $\blacksquare$
+Para un abierto simplemente conexo cualquiera, la misma idea funciona con caminos poligonales: Green, aplicado a las regiones que encierran dos de ellos, da independencia del camino. El detalle técnico, que dos poligonales pueden cortarse muchas veces, se resuelve en [Topología](https://aaramirez.github.io/mate-topologia/temario.html).
 
 ∎
 
@@ -6128,7 +6128,7 @@ $$
 \tilde{\mathbf r}_s\times\tilde{\mathbf r}_t=(u_sv_t-v_su_t)\,\mathbf r_u\times\mathbf r_v .
 $$
 
-El paréntesis es el determinante jacobiano de $\Phi$. Tomando normas, $|\tilde{\mathbf r}_s\times\tilde{\mathbf r}_t|=\bigl|\tfrac{\partial(u,v)}{\partial(s,t)}\bigr|\,|\mathbf r_u\times\mathbf r_v|$, y el teorema de cambio de variables del [capítulo 8](https://aaramirez.github.io/mate-calculo-varias-variables/08-cambio-de-variables.html) convierte $\iint_{D'}f(\tilde{\mathbf r})\,|\tilde{\mathbf r}_s\times\tilde{\mathbf r}_t|\,ds\,dt$ en $\iint_Df(\mathbf r)\,|\mathbf r_u\times\mathbf r_v|\,du\,dv$. $\blacksquare$
+El paréntesis es el determinante jacobiano de $\Phi$. Tomando normas, $|\tilde{\mathbf r}_s\times\tilde{\mathbf r}_t|=\bigl|\tfrac{\partial(u,v)}{\partial(s,t)}\bigr|\,|\mathbf r_u\times\mathbf r_v|$, y el teorema de cambio de variables del [capítulo 8](https://aaramirez.github.io/mate-calculo-varias-variables/08-cambio-de-variables.html) convierte $\iint_{D'}f(\tilde{\mathbf r})\,|\tilde{\mathbf r}_s\times\tilde{\mathbf r}_t|\,ds\,dt$ en $\iint_Df(\mathbf r)\,|\mathbf r_u\times\mathbf r_v|\,du\,dv$.
 
 ∎
 
@@ -6285,7 +6285,7 @@ $$
 \tilde Q_x-\tilde P_y=(R_y-Q_z)(-f_x)+(P_z-R_x)(-f_y)+(Q_x-P_y)\cdot1=(\operatorname{rot}\mathbf F)\cdot(-f_x,-f_y,1).
 $$
 
-*El lado derecho.* Por [(12.4)](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#eq:cv12-flujo) con $\mathbf N=(-f_x,-f_y,1)$, eso es exactamente el integrando de $\iint_S(\operatorname{rot}\mathbf F)\cdot d\mathbf S$. Las dos integrales coinciden. $\blacksquare$
+*El lado derecho.* Por [(12.4)](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#eq:cv12-flujo) con $\mathbf N=(-f_x,-f_y,1)$, eso es exactamente el integrando de $\iint_S(\operatorname{rot}\mathbf F)\cdot d\mathbf S$. Las dos integrales coinciden.
 
 ∎
 
@@ -6299,7 +6299,7 @@ El teorema tiene una consecuencia sorprendente: el lado derecho solo depende del
 
 **Corolario 12.17** (mismo borde, mismo flujo del rotacional). Si $S_1$ y $S_2$ son dos superficies orientadas con el mismo borde, recorrido en el mismo sentido, entonces $\iint_{S_1}\operatorname{rot}\mathbf F\cdot d\mathbf S=\iint_{S_2}\operatorname{rot}\mathbf F\cdot d\mathbf S$. Y si $S$ es una superficie cerrada (sin borde), $\iint_S\operatorname{rot}\mathbf F\cdot d\mathbf S=0$.
 
-**Demostración · [Corolario 12.17](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#cv12-misma-frontera).** Por el [Teorema 12.16](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#cv12-stokes), las dos integrales valen la misma circulación $\oint_C\mathbf F\cdot d\mathbf r$. Una superficie cerrada se corta con una curva en dos pedazos $S_1$ y $S_2$ con ese borde común; con la normal exterior, los bordes inducidos de los dos pedazos recorren la curva en sentidos opuestos, y las dos circulaciones se cancelan. $\blacksquare$
+**Demostración · [Corolario 12.17](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#cv12-misma-frontera).** Por el [Teorema 12.16](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#cv12-stokes), las dos integrales valen la misma circulación $\oint_C\mathbf F\cdot d\mathbf r$. Una superficie cerrada se corta con una curva en dos pedazos $S_1$ y $S_2$ con ese borde común; con la normal exterior, los bordes inducidos de los dos pedazos recorren la curva en sentidos opuestos, y las dos circulaciones se cancelan.
 
 ∎
 
@@ -6357,7 +6357,7 @@ $$
 \iiint_ER_z\,dV=\iint_D\Bigl(\int_{g_1}^{g_2}R_z\,dz\Bigr)dA=\iint_D\Bigl(R\bigl(x,y,g_2(x,y)\bigr)-R\bigl(x,y,g_1(x,y)\bigr)\Bigr)dA .
 $$
 
-*La frontera.* $\partial E$ tiene tres partes: la tapa de arriba $z=g_2$, la de abajo $z=g_1$ y, quizá, una pared vertical sobre $\partial D$. En la pared la normal es horizontal, $n_z=0$, y no aporta. En la tapa de arriba la normal exterior apunta hacia arriba, $\mathbf N=(-g_{2,x},-g_{2,y},1)$, y por [(12.4)](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#eq:cv12-flujo) el aporte de $(0,0,R)$ es $\iint_DR(x,y,g_2)\,dA$. En la de abajo la normal exterior apunta hacia abajo, $-(-g_{1,x},-g_{1,y},1)$, y el aporte es $-\iint_DR(x,y,g_1)\,dA$. La suma es la misma expresión de arriba. $\blacksquare$
+*La frontera.* $\partial E$ tiene tres partes: la tapa de arriba $z=g_2$, la de abajo $z=g_1$ y, quizá, una pared vertical sobre $\partial D$. En la pared la normal es horizontal, $n_z=0$, y no aporta. En la tapa de arriba la normal exterior apunta hacia arriba, $\mathbf N=(-g_{2,x},-g_{2,y},1)$, y por [(12.4)](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#eq:cv12-flujo) el aporte de $(0,0,R)$ es $\iint_DR(x,y,g_2)\,dA$. En la de abajo la normal exterior apunta hacia abajo, $-(-g_{1,x},-g_{1,y},1)$, y el aporte es $-\iint_DR(x,y,g_1)\,dA$. La suma es la misma expresión de arriba.
 
 ∎
 

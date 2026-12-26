@@ -82,7 +82,7 @@ $$
 U(f,P)-L(f,P)=\sum_{i,j}(M_{ij}-m_{ij})\,\Delta A_{ij}<\eta\sum_{i,j}\Delta A_{ij}=\varepsilon,
 $$
 
-y el [Teorema 7.4](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-criterio) concluye. $\blacksquare$
+y el [Teorema 7.4](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-criterio) concluye.
 
 ∎
 
@@ -94,13 +94,13 @@ Un punto, un segmento y una unión finita de ellos tienen contenido cero; un dis
 
 **Lema 7.7** (la gráfica de una continua tiene contenido cero). Si $g\colon[a,b]\to\mathbb R$ es continua, su gráfica $\{(x,g(x)):a\le x\le b\}$ tiene contenido cero.
 
-**Demostración · [Lema 7.7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-grafica).** $g$ es uniformemente continua: dado $\varepsilon>0$, hay $\delta$ con $|g(x)-g(x')|<\varepsilon/(b-a)$ si $|x-x'|<\delta$. Corta $[a,b]$ en trozos $[x_{k-1},x_k]$ de largo menor que $\delta$. Sobre cada trozo la gráfica queda dentro del rectángulo $[x_{k-1},x_k]\times[g(x_k)-\varepsilon/(b-a),\,g(x_k)+\varepsilon/(b-a)]$, de área $2\varepsilon\,\Delta x_k/(b-a)$. La suma de esas áreas es $2\varepsilon$, tan chica como se quiera. $\blacksquare$
+**Demostración · [Lema 7.7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-grafica).** $g$ es uniformemente continua: dado $\varepsilon>0$, hay $\delta$ con $|g(x)-g(x')|<\varepsilon/(b-a)$ si $|x-x'|<\delta$. Corta $[a,b]$ en trozos $[x_{k-1},x_k]$ de largo menor que $\delta$. Sobre cada trozo la gráfica queda dentro del rectángulo $[x_{k-1},x_k]\times[g(x_k)-\varepsilon/(b-a),\,g(x_k)+\varepsilon/(b-a)]$, de área $2\varepsilon\,\Delta x_k/(b-a)$. La suma de esas áreas es $2\varepsilon$, tan chica como se quiera.
 
 ∎
 
 **Teorema 7.8** (integrabilidad con discontinuidades). Si $f$ es acotada en $R$ y continua salvo en un conjunto de contenido cero, es integrable.
 
-**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-saltos).** Idea de la prueba. Sea $|f|\le B$. Se cubren las discontinuidades con rectángulos de área total menor que $\varepsilon$ y se arma una partición que los use como celdas: en ellas, $M_{ij}-m_{ij}\le2B$, y aportan a $U-L$ menos de $2B\varepsilon$. El resto de $R$ es una unión finita de rectángulos cerrados donde $f$ es continua, y allí la demostración del [Teorema 7.5](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-continuas) hace su aporte menor que $\varepsilon$. Así $U-L<(2B+1)\varepsilon$. $\blacksquare$
+**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-saltos).** Idea de la prueba. Sea $|f|\le B$. Se cubren las discontinuidades con rectángulos de área total menor que $\varepsilon$ y se arma una partición que los use como celdas: en ellas, $M_{ij}-m_{ij}\le2B$, y aportan a $U-L$ menos de $2B\varepsilon$. El resto de $R$ es una unión finita de rectángulos cerrados donde $f$ es continua, y allí la demostración del [Teorema 7.5](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-continuas) hace su aporte menor que $\varepsilon$. Así $U-L<(2B+1)\varepsilon$.
 
 ∎
 
@@ -146,7 +146,7 @@ $$
 L(f,P)\le L(A,P_1)\le U(A,P_1)\le U(f,P).\tag{7.4}
 $$
 
-Como $f$ es integrable ([Teorema 7.5](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-continuas)), para cada $\varepsilon$ hay una $P$ con $U(f,P)-L(f,P)<\varepsilon$, y entonces $U(A,P_1)-L(A,P_1)<\varepsilon$: $A$ es integrable en $[a,b]$. Además $\int_a^bA$ y $\iint_Rf$ están los dos entre $L(f,P)$ y $U(f,P)$ para toda $P$, que se acercan tanto como se quiera: son iguales. El otro orden se prueba igual, con franjas horizontales. $\blacksquare$
+Como $f$ es integrable ([Teorema 7.5](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-continuas)), para cada $\varepsilon$ hay una $P$ con $U(f,P)-L(f,P)<\varepsilon$, y entonces $U(A,P_1)-L(A,P_1)<\varepsilon$: $A$ es integrable en $[a,b]$. Además $\int_a^bA$ y $\iint_Rf$ están los dos entre $L(f,P)$ y $U(f,P)$ para toda $P$, que se acercan tanto como se quiera: son iguales. El otro orden se prueba igual, con franjas horizontales.
 
 ∎
 
@@ -194,7 +194,7 @@ $$
 
 Con una región de tipo II, $\iint_Df\,dA=\int_c^d\int_{h_1(y)}^{h_2(y)}f(x,y)\,dx\,dy$.
 
-**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-tipo-I).** Sea $R=[a,b]\times[c,d]$ un rectángulo que contiene a $D$ y $f_D$ la extensión por cero [(7.2)](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#eq:cv07-extension). La frontera de $D$ está formada por las gráficas de $g_1$ y $g_2$ y dos segmentos verticales, que tienen contenido cero por el [Lema 7.7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-grafica); como $f_D$ es continua fuera de ellos, es integrable por el [Teorema 7.8](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-saltos). Para cada $x$ fijo, $y\mapsto f_D(x,y)$ vale $f(x,y)$ en $[g_1(x),g_2(x)]$ y $0$ fuera, así que es integrable con integral $\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy$. Esas son las dos hipótesis que usó la demostración del [Teorema 7.9](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-fubini), y la fórmula sale. $\blacksquare$
+**Demostración · [Teorema 7.13](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-tipo-I).** Sea $R=[a,b]\times[c,d]$ un rectángulo que contiene a $D$ y $f_D$ la extensión por cero [(7.2)](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#eq:cv07-extension). La frontera de $D$ está formada por las gráficas de $g_1$ y $g_2$ y dos segmentos verticales, que tienen contenido cero por el [Lema 7.7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-grafica); como $f_D$ es continua fuera de ellos, es integrable por el [Teorema 7.8](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-saltos). Para cada $x$ fijo, $y\mapsto f_D(x,y)$ vale $f(x,y)$ en $[g_1(x),g_2(x)]$ y $0$ fuera, así que es integrable con integral $\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy$. Esas son las dos hipótesis que usó la demostración del [Teorema 7.9](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html#cv07-fubini), y la fórmula sale.
 
 ∎
 
@@ -399,7 +399,7 @@ $$
 I_\ell=\iint_D(\mathbf x\cdot\mathbf n-d)^2\rho\,dA=\iint_D(\mathbf x\cdot\mathbf n)^2\rho\,dA-2d\,\mathbf n\cdot\iint_D\mathbf x\,\rho\,dA+d^2\iint_D\rho\,dA .
 $$
 
-El primer término es $I_{\ell_c}$, el segundo es cero y el tercero es $md^2$. $\blacksquare$
+El primer término es $I_{\ell_c}$, el segundo es cero y el tercero es $md^2$.
 
 ∎
 

@@ -45,7 +45,7 @@ $$
 D_{\mathbf u}f(\mathbf a)=\nabla f(\mathbf a)\cdot\mathbf u=\sum_{i=1}^n\frac{\partial f}{\partial x_i}(\mathbf a)\,u_i .\tag{4.2}
 $$
 
-**Demostración · [Teorema 4.2](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-producto).** Por la proposición «lo que da la diferenciabilidad» del [cap. 3](https://aaramirez.github.io/mate-calculo-varias-variables/03-diferenciabilidad.html), $D_{\mathbf u}f(\mathbf a)=Df(\mathbf a)\mathbf u$, y las entradas de la fila $Df(\mathbf a)$ son las parciales. El producto de una fila por una columna es la suma de los productos, que es el producto escalar. $\blacksquare$
+**Demostración · [Teorema 4.2](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-producto).** Por la proposición «lo que da la diferenciabilidad» del [cap. 3](https://aaramirez.github.io/mate-calculo-varias-variables/03-diferenciabilidad.html), $D_{\mathbf u}f(\mathbf a)=Df(\mathbf a)\mathbf u$, y las entradas de la fila $Df(\mathbf a)$ son las parciales. El producto de una fila por una columna es la suma de los productos, que es el producto escalar.
 
 ∎
 
@@ -63,7 +63,7 @@ Como $\|\mathbf u\|=1$, el producto escalar es $\nabla f\cdot\mathbf u=\|\nabla 
 2. es mínima en la dirección opuesta, donde vale $-\|\nabla f(\mathbf a)\|$;
 3. se anula en las direcciones perpendiculares a $\nabla f(\mathbf a)$.
 
-**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-maximo).** Por la desigualdad de Cauchy-Schwarz, $|\nabla f(\mathbf a)\cdot\mathbf u|\le\|\nabla f(\mathbf a)\|\,\|\mathbf u\|=\|\nabla f(\mathbf a)\|$, con igualdad si y solo si $\mathbf u$ es paralelo a $\nabla f(\mathbf a)$. Así $-\|\nabla f\|\le D_{\mathbf u}f\le\|\nabla f\|$; con $\mathbf u=\nabla f/\|\nabla f\|$ se alcanza la cota de arriba, porque $\nabla f\cdot\nabla f/\|\nabla f\|=\|\nabla f\|$, y con $-\mathbf u$ la de abajo. La tercera afirmación es $\nabla f\cdot\mathbf u=0$. $\blacksquare$
+**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-maximo).** Por la desigualdad de Cauchy-Schwarz, $|\nabla f(\mathbf a)\cdot\mathbf u|\le\|\nabla f(\mathbf a)\|\,\|\mathbf u\|=\|\nabla f(\mathbf a)\|$, con igualdad si y solo si $\mathbf u$ es paralelo a $\nabla f(\mathbf a)$. Así $-\|\nabla f\|\le D_{\mathbf u}f\le\|\nabla f\|$; con $\mathbf u=\nabla f/\|\nabla f\|$ se alcanza la cota de arriba, porque $\nabla f\cdot\nabla f/\|\nabla f\|=\|\nabla f\|$, y con $-\mathbf u$ la de abajo. La tercera afirmación es $\nabla f\cdot\mathbf u=0$.
 
 ∎
 
@@ -85,13 +85,13 @@ $$
 \frac{f(\mathbf r(t_0+s))-f(\mathbf a)}{s}=\nabla f(\mathbf a)\cdot\frac{\mathbf k(s)}{s}+\varepsilon(\mathbf k(s))\,\frac{\|\mathbf k(s)\|}{s}.
 $$
 
-Cuando $s\to0$, $\mathbf k(s)/s\to\mathbf r'(t_0)$; el factor $\|\mathbf k(s)\|/|s|$ queda acotado, porque tiende a $\|\mathbf r'(t_0)\|$, y $\varepsilon(\mathbf k(s))\to0$ porque $\mathbf k(s)\to\mathbf 0$ (la curva es continua en $t_0$). $\blacksquare$
+Cuando $s\to0$, $\mathbf k(s)/s\to\mathbf r'(t_0)$; el factor $\|\mathbf k(s)\|/|s|$ queda acotado, porque tiende a $\|\mathbf r'(t_0)\|$, y $\varepsilon(\mathbf k(s))\to0$ porque $\mathbf k(s)\to\mathbf 0$ (la curva es continua en $t_0$).
 
 ∎
 
 **Corolario 4.5** (el gradiente es perpendicular a las curvas de nivel). Si $\mathbf r(t)$ es una curva derivable contenida en el conjunto de nivel $\{f=c\}$ y $f$ es diferenciable, entonces $\nabla f(\mathbf r(t))\cdot\mathbf r'(t)=0$: el gradiente es perpendicular a la velocidad de cualquier curva que se mueve dentro del nivel.
 
-**Demostración · [Corolario 4.5](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-perpendicular).** $f(\mathbf r(t))=c$ para todo $t$, así que su derivada es $0$, y por el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva) esa derivada es $\nabla f(\mathbf r(t))\cdot\mathbf r'(t)$. $\blacksquare$
+**Demostración · [Corolario 4.5](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-perpendicular).** $f(\mathbf r(t))=c$ para todo $t$, así que su derivada es $0$, y por el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva) esa derivada es $\nabla f(\mathbf r(t))\cdot\mathbf r'(t)$.
 
 ∎
 
@@ -143,7 +143,7 @@ $$
 
 y contiene la recta tangente de toda curva derivable de la superficie que pase por $\mathbf p$.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-plano-implicito).** Si $\mathbf r(t)$ está en la superficie y $\mathbf r(t_0)=\mathbf p$, el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva) aplicado a $F(\mathbf r(t))=c$ da $\nabla F(\mathbf p)\cdot\mathbf r'(t_0)=0$. Así $\mathbf r'(t_0)$ es perpendicular a $\nabla F(\mathbf p)$, y la recta $\mathbf p+s\,\mathbf r'(t_0)$ está en el plano $\nabla F(\mathbf p)\cdot(\mathbf x-\mathbf p)=0$. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-plano-implicito).** Si $\mathbf r(t)$ está en la superficie y $\mathbf r(t_0)=\mathbf p$, el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva) aplicado a $F(\mathbf r(t))=c$ da $\nabla F(\mathbf p)\cdot\mathbf r'(t_0)=0$. Así $\mathbf r'(t_0)$ es perpendicular a $\nabla F(\mathbf p)$, y la recta $\mathbf p+s\,\mathbf r'(t_0)$ está en el plano $\nabla F(\mathbf p)\cdot(\mathbf x-\mathbf p)=0$.
 
 ∎
 
@@ -203,7 +203,7 @@ $$
 f(g(\mathbf a+\mathbf h))-f(\mathbf b)-BA\mathbf h=B\,\mathbf r(\mathbf h)+\varepsilon(\mathbf k(\mathbf h))\,\|\mathbf k(\mathbf h)\| .
 $$
 
-Hay que ver que los dos términos, divididos entre $\|\mathbf h\|$, tienden a $\mathbf 0$. Las transformaciones lineales son acotadas: $\|B\mathbf v\|\le C_B\|\mathbf v\|$ y $\|A\mathbf h\|\le C_A\|\mathbf h\|$. El primero: $\|B\mathbf r(\mathbf h)\|/\|\mathbf h\|\le C_B\|\mathbf r(\mathbf h)\|/\|\mathbf h\|\to0$. El segundo: $\|\mathbf k(\mathbf h)\|\le C_A\|\mathbf h\|+\|\mathbf r(\mathbf h)\|$, así que $\|\mathbf k(\mathbf h)\|/\|\mathbf h\|$ queda acotado cerca de $\mathbf 0$, y $\mathbf k(\mathbf h)\to\mathbf 0$, de modo que $\varepsilon(\mathbf k(\mathbf h))\to\mathbf 0$. El producto tiende a $\mathbf 0$. Entonces $f\circ g$ es diferenciable en $\mathbf a$ con diferencial $BA$. $\blacksquare$
+Hay que ver que los dos términos, divididos entre $\|\mathbf h\|$, tienden a $\mathbf 0$. Las transformaciones lineales son acotadas: $\|B\mathbf v\|\le C_B\|\mathbf v\|$ y $\|A\mathbf h\|\le C_A\|\mathbf h\|$. El primero: $\|B\mathbf r(\mathbf h)\|/\|\mathbf h\|\le C_B\|\mathbf r(\mathbf h)\|/\|\mathbf h\|\to0$. El segundo: $\|\mathbf k(\mathbf h)\|\le C_A\|\mathbf h\|+\|\mathbf r(\mathbf h)\|$, así que $\|\mathbf k(\mathbf h)\|/\|\mathbf h\|$ queda acotado cerca de $\mathbf 0$, y $\mathbf k(\mathbf h)\to\mathbf 0$, de modo que $\varepsilon(\mathbf k(\mathbf h))\to\mathbf 0$. El producto tiende a $\mathbf 0$. Entonces $f\circ g$ es diferenciable en $\mathbf a$ con diferencial $BA$.
 
 ∎
 
@@ -260,7 +260,7 @@ $$
 
 La idea: restringida al segmento, $f$ es una función de una variable, y se le aplica el teorema de una variable.
 
-**Demostración · [Teorema 4.14](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-valor-medio).** Sea $\varphi(t)=f(\mathbf a+t(\mathbf b-\mathbf a))$ para $t$ en un intervalo abierto que contiene a $[0,1]$ (existe porque $U$ es abierto y el segmento es compacto; basta saber que $\varphi$ está definida y es derivable en $[0,1]$). Por el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva), con $\mathbf r(t)=\mathbf a+t(\mathbf b-\mathbf a)$ y $\mathbf r'(t)=\mathbf b-\mathbf a$, $\varphi$ es derivable y $\varphi'(t)=\nabla f(\mathbf r(t))\cdot(\mathbf b-\mathbf a)$; en particular es continua en $[0,1]$. El teorema del valor medio de una variable ([capítulo 5 de Cálculo](https://aaramirez.github.io/mate-calculo/05-valor-medio.html)) da $t_0\in(0,1)$ con $\varphi(1)-\varphi(0)=\varphi'(t_0)$. Con $\mathbf c=\mathbf r(t_0)$ queda la [(4.7)](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#eq:cv04-valor-medio). $\blacksquare$
+**Demostración · [Teorema 4.14](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-valor-medio).** Sea $\varphi(t)=f(\mathbf a+t(\mathbf b-\mathbf a))$ para $t$ en un intervalo abierto que contiene a $[0,1]$ (existe porque $U$ es abierto y el segmento es compacto; basta saber que $\varphi$ está definida y es derivable en $[0,1]$). Por el [Lema 4.4](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-curva), con $\mathbf r(t)=\mathbf a+t(\mathbf b-\mathbf a)$ y $\mathbf r'(t)=\mathbf b-\mathbf a$, $\varphi$ es derivable y $\varphi'(t)=\nabla f(\mathbf r(t))\cdot(\mathbf b-\mathbf a)$; en particular es continua en $[0,1]$. El teorema del valor medio de una variable ([capítulo 5 de Cálculo](https://aaramirez.github.io/mate-calculo/05-valor-medio.html)) da $t_0\in(0,1)$ con $\varphi(1)-\varphi(0)=\varphi'(t_0)$. Con $\mathbf c=\mathbf r(t_0)$ queda la [(4.7)](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#eq:cv04-valor-medio).
 
 ∎
 
@@ -270,7 +270,7 @@ La idea: restringida al segmento, $f$ es una función de una variable, y se le a
 
 **Corolario 4.16** (gradiente nulo y cotas). Sea $U$ abierto y convexo y $f$ diferenciable en $U$. **(a)** Si $\nabla f=\mathbf 0$ en $U$, $f$ es constante en $U$. **(b)** Si $\|\nabla f\|\le M$ en $U$, entonces $|f(\mathbf b)-f(\mathbf a)|\le M\|\mathbf b-\mathbf a\|$ para todo $\mathbf a,\mathbf b\in U$.
 
-**Demostración · [Corolario 4.16](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-constante).** Por el teorema y Cauchy-Schwarz, $|f(\mathbf b)-f(\mathbf a)|=|\nabla f(\mathbf c)\cdot(\mathbf b-\mathbf a)|\le\|\nabla f(\mathbf c)\|\,\|\mathbf b-\mathbf a\|$. Con $\nabla f=\mathbf 0$ da (a), y con la cota $M$ da (b). $\blacksquare$
+**Demostración · [Corolario 4.16](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-constante).** Por el teorema y Cauchy-Schwarz, $|f(\mathbf b)-f(\mathbf a)|=|\nabla f(\mathbf c)\cdot(\mathbf b-\mathbf a)|\le\|\nabla f(\mathbf c)\|\,\|\mathbf b-\mathbf a\|$. Con $\nabla f=\mathbf 0$ da (a), y con la cota $M$ da (b).
 
 ∎
 
@@ -308,7 +308,7 @@ $$
 \psi'(\lambda)=-k\lambda^{-k-1}f(\lambda\mathbf x)+\lambda^{-k}\nabla f(\lambda\mathbf x)\cdot\mathbf x=\lambda^{-k-1}\bigl(-kf(\lambda\mathbf x)+(\lambda\mathbf x)\cdot\nabla f(\lambda\mathbf x)\bigr)=0,
 $$
 
-usando la [(4.8)](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#eq:cv04-euler) en el punto $\lambda\mathbf x$. Así $\psi$ es constante en $(0,\infty)$ y $\psi(\lambda)=\psi(1)=f(\mathbf x)$, que es la homogeneidad. $\blacksquare$
+usando la [(4.8)](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#eq:cv04-euler) en el punto $\lambda\mathbf x$. Así $\psi$ es constante en $(0,\infty)$ y $\psi(\lambda)=\psi(1)=f(\mathbf x)$, que es la homogeneidad.
 
 ∎
 
@@ -338,7 +338,7 @@ Cada paso baja si es suficientemente corto: por la diferenciabilidad, $f(\mathbf
 
 **Proposición 4.20** (el umbral del paso en un valle cuadrático). Para $f(x,y)=\tfrac12(x^2+10y^2)$, el descenso por gradiente converge al mínimo $(0,0)$ desde cualquier punto inicial si y solo si $0<\eta<\tfrac2{10}$.
 
-**Demostración · [Proposición 4.20](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-paso).** Como $\nabla f=(x,10y)$, la iteración es $x_{k+1}=(1-\eta)x_k$ y $y_{k+1}=(1-10\eta)y_k$, así que $x_k=(1-\eta)^kx_0$ y $y_k=(1-10\eta)^ky_0$. Las dos tienden a 0 para todo punto inicial si y solo si $|1-\eta|<1$ y $|1-10\eta|<1$, es decir, $0<\eta<2$ y $0<\eta<\tfrac15$. La segunda condición es la que manda. $\blacksquare$
+**Demostración · [Proposición 4.20](https://aaramirez.github.io/mate-calculo-varias-variables/04-gradiente-y-regla-de-la-cadena.html#cv04-paso).** Como $\nabla f=(x,10y)$, la iteración es $x_{k+1}=(1-\eta)x_k$ y $y_{k+1}=(1-10\eta)y_k$, así que $x_k=(1-\eta)^kx_0$ y $y_k=(1-10\eta)^ky_0$. Las dos tienden a 0 para todo punto inicial si y solo si $|1-\eta|<1$ y $|1-10\eta|<1$, es decir, $0<\eta<2$ y $0<\eta<\tfrac15$. La segunda condición es la que manda.
 
 ∎
 

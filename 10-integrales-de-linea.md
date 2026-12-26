@@ -118,7 +118,7 @@ $$
 |\mathbf r(t_i)-\mathbf r(t_{i-1})|\ge|\mathbf r'(t_i)|\Delta t_i-\Bigl|\int_{t_{i-1}}^{t_i}\bigl(\mathbf r'(t)-\mathbf r'(t_i)\bigr)dt\Bigr|\ge|\mathbf r'(t_i)|\Delta t_i-\varepsilon\Delta t_i .
 $$
 
-Sumando, $\ell(P)\ge\sum|\mathbf r'(t_i)|\Delta t_i-\varepsilon(b-a)$. La suma es de Riemann para $|\mathbf r'|$, que es continua; con particiones finas está tan cerca de la integral como se quiera. Así $L\ge\int_a^b|\mathbf r'|-2\varepsilon(b-a)$ para todo $\varepsilon$. $\blacksquare$
+Sumando, $\ell(P)\ge\sum|\mathbf r'(t_i)|\Delta t_i-\varepsilon(b-a)$. La suma es de Riemann para $|\mathbf r'|$, que es continua; con particiones finas está tan cerca de la integral como se quiera. Así $L\ge\int_a^b|\mathbf r'|-2\varepsilon(b-a)$ para todo $\varepsilon$.
 
 ∎
 
@@ -139,7 +139,7 @@ $$
 \int_c^d\mathbf F(\mathbf r(\varphi(u)))\cdot\mathbf r'(\varphi(u))\,\varphi'(u)\,du=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt .
 $$
 
-Si $\varphi'<0$, $\varphi(c)=b$ y $\varphi(d)=a$: la misma sustitución deja los límites invertidos y aparece un signo menos. Para $ds$, el factor es $|\boldsymbol\rho'(u)|=|\mathbf r'(\varphi(u))|\,|\varphi'(u)|$: si $\varphi'<0$, el valor absoluto da $-\varphi'$, que compensa los límites invertidos, y no hay cambio de signo. $\blacksquare$
+Si $\varphi'<0$, $\varphi(c)=b$ y $\varphi(d)=a$: la misma sustitución deja los límites invertidos y aparece un signo menos. Para $ds$, el factor es $|\boldsymbol\rho'(u)|=|\mathbf r'(\varphi(u))|\,|\varphi'(u)|$: si $\varphi'<0$, el valor absoluto da $-\varphi'$, que compensa los límites invertidos, y no hay cambio de signo.
 
 ∎
 
@@ -157,7 +157,7 @@ En física se usa la energía potencial $U=-f$, con $\mathbf F=-\nabla U$: la gr
 
 **Proposición 10.11** (condición necesaria). Si $\mathbf F=(P,Q)$ es de clase $C^1$ y conservativo en $D$, entonces $\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x}$ en $D$. En el espacio, $\nabla\times\mathbf F=\mathbf 0$.
 
-**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-calculo-varias-variables/10-integrales-de-linea.html#cv10-necesaria).** Si $\nabla f=\mathbf F$ con $\mathbf F$ de clase $C^1$, entonces $f$ es $C^2$ y, por Schwarz, $P_y=f_{xy}=f_{yx}=Q_x$. En el espacio es la identidad $\nabla\times\nabla f=\mathbf 0$ del [capítulo 9](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html). $\blacksquare$
+**Demostración · [Proposición 10.11](https://aaramirez.github.io/mate-calculo-varias-variables/10-integrales-de-linea.html#cv10-necesaria).** Si $\nabla f=\mathbf F$ con $\mathbf F$ de clase $C^1$, entonces $f$ es $C^2$ y, por Schwarz, $P_y=f_{xy}=f_{yx}=Q_x$. En el espacio es la identidad $\nabla\times\nabla f=\mathbf 0$ del [capítulo 9](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html).
 
 ∎
 
@@ -187,7 +187,7 @@ $$
 f_x(x,y)=P(x,y_0)+\int_{y_0}^yQ_x(x,s)\,ds=P(x,y_0)+\int_{y_0}^yP_y(x,s)\,ds=P(x,y_0)+P(x,y)-P(x,y_0)=P(x,y).
 $$
 
-Así $\nabla f=\mathbf F$. $\blacksquare$
+Así $\nabla f=\mathbf F$.
 
 ∎
 
@@ -219,7 +219,7 @@ $$
 \int_C\nabla f\cdot d\mathbf r=\int_a^bg'(t)\,dt=g(b)-g(a)=f(B)-f(A).
 $$
 
-Si la curva es $C^1$ por trozos, con puntos intermedios $A=Q_0,Q_1,\dots,Q_k=B$, cada trozo aporta $f(Q_j)-f(Q_{j-1})$ y la suma es telescópica. $\blacksquare$
+Si la curva es $C^1$ por trozos, con puntos intermedios $A=Q_0,Q_1,\dots,Q_k=B$, cada trozo aporta $f(Q_j)-f(Q_{j-1})$ y la suma es telescópica.
 
 ∎
 
@@ -247,7 +247,7 @@ $$
 \frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}=\frac1{\Delta x}\int_x^{x+\Delta x}P(t,y)\,dt\ \longrightarrow\ P(x,y),
 $$
 
-por la continuidad de $P$ (el valor medio de una función continua en un intervalo que se achica tiende a su valor en el punto). Igual con un segmento vertical, $f_y=Q$, y en el espacio con la tercera coordenada. Las parciales son continuas, así que $f$ es $C^1$ y $\nabla f=\mathbf F$. $\blacksquare$
+por la continuidad de $P$ (el valor medio de una función continua en un intervalo que se achica tiende a su valor en el punto). Igual con un segmento vertical, $f_y=Q$, y en el espacio con la tercera coordenada. Las parciales son continuas, así que $f$ es $C^1$ y $\nabla f=\mathbf F$.
 
 ∎
 

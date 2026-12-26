@@ -99,7 +99,7 @@ $$
 \tilde{\mathbf r}_s\times\tilde{\mathbf r}_t=(u_sv_t-v_su_t)\,\mathbf r_u\times\mathbf r_v .
 $$
 
-El paréntesis es el determinante jacobiano de $\Phi$. Tomando normas, $|\tilde{\mathbf r}_s\times\tilde{\mathbf r}_t|=\bigl|\tfrac{\partial(u,v)}{\partial(s,t)}\bigr|\,|\mathbf r_u\times\mathbf r_v|$, y el teorema de cambio de variables del [capítulo 8](https://aaramirez.github.io/mate-calculo-varias-variables/08-cambio-de-variables.html) convierte $\iint_{D'}f(\tilde{\mathbf r})\,|\tilde{\mathbf r}_s\times\tilde{\mathbf r}_t|\,ds\,dt$ en $\iint_Df(\mathbf r)\,|\mathbf r_u\times\mathbf r_v|\,du\,dv$. $\blacksquare$
+El paréntesis es el determinante jacobiano de $\Phi$. Tomando normas, $|\tilde{\mathbf r}_s\times\tilde{\mathbf r}_t|=\bigl|\tfrac{\partial(u,v)}{\partial(s,t)}\bigr|\,|\mathbf r_u\times\mathbf r_v|$, y el teorema de cambio de variables del [capítulo 8](https://aaramirez.github.io/mate-calculo-varias-variables/08-cambio-de-variables.html) convierte $\iint_{D'}f(\tilde{\mathbf r})\,|\tilde{\mathbf r}_s\times\tilde{\mathbf r}_t|\,ds\,dt$ en $\iint_Df(\mathbf r)\,|\mathbf r_u\times\mathbf r_v|\,du\,dv$.
 
 ∎
 
@@ -256,7 +256,7 @@ $$
 \tilde Q_x-\tilde P_y=(R_y-Q_z)(-f_x)+(P_z-R_x)(-f_y)+(Q_x-P_y)\cdot1=(\operatorname{rot}\mathbf F)\cdot(-f_x,-f_y,1).
 $$
 
-*El lado derecho.* Por [(12.4)](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#eq:cv12-flujo) con $\mathbf N=(-f_x,-f_y,1)$, eso es exactamente el integrando de $\iint_S(\operatorname{rot}\mathbf F)\cdot d\mathbf S$. Las dos integrales coinciden. $\blacksquare$
+*El lado derecho.* Por [(12.4)](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#eq:cv12-flujo) con $\mathbf N=(-f_x,-f_y,1)$, eso es exactamente el integrando de $\iint_S(\operatorname{rot}\mathbf F)\cdot d\mathbf S$. Las dos integrales coinciden.
 
 ∎
 
@@ -270,7 +270,7 @@ El teorema tiene una consecuencia sorprendente: el lado derecho solo depende del
 
 **Corolario 12.17** (mismo borde, mismo flujo del rotacional). Si $S_1$ y $S_2$ son dos superficies orientadas con el mismo borde, recorrido en el mismo sentido, entonces $\iint_{S_1}\operatorname{rot}\mathbf F\cdot d\mathbf S=\iint_{S_2}\operatorname{rot}\mathbf F\cdot d\mathbf S$. Y si $S$ es una superficie cerrada (sin borde), $\iint_S\operatorname{rot}\mathbf F\cdot d\mathbf S=0$.
 
-**Demostración · [Corolario 12.17](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#cv12-misma-frontera).** Por el [Teorema 12.16](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#cv12-stokes), las dos integrales valen la misma circulación $\oint_C\mathbf F\cdot d\mathbf r$. Una superficie cerrada se corta con una curva en dos pedazos $S_1$ y $S_2$ con ese borde común; con la normal exterior, los bordes inducidos de los dos pedazos recorren la curva en sentidos opuestos, y las dos circulaciones se cancelan. $\blacksquare$
+**Demostración · [Corolario 12.17](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#cv12-misma-frontera).** Por el [Teorema 12.16](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#cv12-stokes), las dos integrales valen la misma circulación $\oint_C\mathbf F\cdot d\mathbf r$. Una superficie cerrada se corta con una curva en dos pedazos $S_1$ y $S_2$ con ese borde común; con la normal exterior, los bordes inducidos de los dos pedazos recorren la curva en sentidos opuestos, y las dos circulaciones se cancelan.
 
 ∎
 
@@ -328,7 +328,7 @@ $$
 \iiint_ER_z\,dV=\iint_D\Bigl(\int_{g_1}^{g_2}R_z\,dz\Bigr)dA=\iint_D\Bigl(R\bigl(x,y,g_2(x,y)\bigr)-R\bigl(x,y,g_1(x,y)\bigr)\Bigr)dA .
 $$
 
-*La frontera.* $\partial E$ tiene tres partes: la tapa de arriba $z=g_2$, la de abajo $z=g_1$ y, quizá, una pared vertical sobre $\partial D$. En la pared la normal es horizontal, $n_z=0$, y no aporta. En la tapa de arriba la normal exterior apunta hacia arriba, $\mathbf N=(-g_{2,x},-g_{2,y},1)$, y por [(12.4)](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#eq:cv12-flujo) el aporte de $(0,0,R)$ es $\iint_DR(x,y,g_2)\,dA$. En la de abajo la normal exterior apunta hacia abajo, $-(-g_{1,x},-g_{1,y},1)$, y el aporte es $-\iint_DR(x,y,g_1)\,dA$. La suma es la misma expresión de arriba. $\blacksquare$
+*La frontera.* $\partial E$ tiene tres partes: la tapa de arriba $z=g_2$, la de abajo $z=g_1$ y, quizá, una pared vertical sobre $\partial D$. En la pared la normal es horizontal, $n_z=0$, y no aporta. En la tapa de arriba la normal exterior apunta hacia arriba, $\mathbf N=(-g_{2,x},-g_{2,y},1)$, y por [(12.4)](https://aaramirez.github.io/mate-calculo-varias-variables/12-superficies-stokes-y-gauss.html#eq:cv12-flujo) el aporte de $(0,0,R)$ es $\iint_DR(x,y,g_2)\,dA$. En la de abajo la normal exterior apunta hacia abajo, $-(-g_{1,x},-g_{1,y},1)$, y el aporte es $-\iint_DR(x,y,g_1)\,dA$. La suma es la misma expresión de arriba.
 
 ∎
 

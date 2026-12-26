@@ -31,7 +31,7 @@ Primero el caso lineal, que ya se conoce de Álgebra lineal: una transformación
 
 **Proposición 8.1** (una transformación lineal multiplica áreas por |det A|). Si $A$ es una matriz $2\times2$ y $S$ es un rectángulo, el área de $A(S)$ es $|\det A|$ por el área de $S$. Lo mismo vale para toda región $S$ con área, y en $\mathbb R^3$ para volúmenes.
 
-**Demostración · [Proposición 8.1](https://aaramirez.github.io/mate-calculo-varias-variables/08-cambio-de-variables.html#cv08-lineal).** Un rectángulo $S=[a,a+h]\times[b,b+k]$ es $\mathbf p+[0,h]\times[0,k]$, y $A(S)=A\mathbf p+$ el paralelogramo de lados $hA\mathbf e_1$ y $kA\mathbf e_2$. El área de ese paralelogramo es $|\det(hA\mathbf e_1,kA\mathbf e_2)|=hk\,|\det A|$. Para una región general, se encierra $S$ entre uniones de rectángulos de la cuadrícula cuyas áreas difieren en menos de $\varepsilon$ (eso significa que $S$ tenga área, [capítulo 7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html)); sus imágenes son uniones de paralelogramos que no se solapan y encierran $A(S)$, con áreas que difieren en menos de $|\det A|\,\varepsilon$. $\blacksquare$
+**Demostración · [Proposición 8.1](https://aaramirez.github.io/mate-calculo-varias-variables/08-cambio-de-variables.html#cv08-lineal).** Un rectángulo $S=[a,a+h]\times[b,b+k]$ es $\mathbf p+[0,h]\times[0,k]$, y $A(S)=A\mathbf p+$ el paralelogramo de lados $hA\mathbf e_1$ y $kA\mathbf e_2$. El área de ese paralelogramo es $|\det(hA\mathbf e_1,kA\mathbf e_2)|=hk\,|\det A|$. Para una región general, se encierra $S$ entre uniones de rectángulos de la cuadrícula cuyas áreas difieren en menos de $\varepsilon$ (eso significa que $S$ tenga área, [capítulo 7](https://aaramirez.github.io/mate-calculo-varias-variables/07-integrales-multiples.html)); sus imágenes son uniones de paralelogramos que no se solapan y encierran $A(S)$, con áreas que difieren en menos de $|\det A|\,\varepsilon$.
 
 ∎
 
@@ -101,7 +101,7 @@ $$
 \sum_{i,j}f(\bar r_i\cos\bar\theta_j,\bar r_i\sin\bar\theta_j)\,\text{área}(D_{ij})=\sum_{i,j}f(\bar r_i\cos\bar\theta_j,\bar r_i\sin\bar\theta_j)\,\bar r_i\,\Delta r_i\,\Delta\theta_j .
 $$
 
-El lado izquierdo es una suma de Riemann de $\iint_Df\,dA$ para una partición de $D$ en piezas de diámetro pequeño, y el derecho es una suma de Riemann de la función continua $f(r\cos\theta,r\sin\theta)\,r$ en el rectángulo. Al refinar, por la continuidad uniforme de $f$ en el compacto $D$, el izquierdo tiende a $\iint_Df\,dA$ y el derecho, por Fubini, a la integral iterada. $\blacksquare$
+El lado izquierdo es una suma de Riemann de $\iint_Df\,dA$ para una partición de $D$ en piezas de diámetro pequeño, y el derecho es una suma de Riemann de la función continua $f(r\cos\theta,r\sin\theta)\,r$ en el rectángulo. Al refinar, por la continuidad uniforme de $f$ en el compacto $D$, el izquierdo tiende a $\iint_Df\,dA$ y el derecho, por Fubini, a la integral iterada.
 
 ∎
 
@@ -157,7 +157,7 @@ $$
 \pi\bigl(1-e^{-R^2}\bigr)\le I(R)^2\le\pi\bigl(1-e^{-2R^2}\bigr).
 $$
 
-Cuando $R\to\infty$, los dos extremos tienden a $\pi$, así que $I^2=\pi$, y como $I>0$, $I=\sqrt\pi$. $\blacksquare$
+Cuando $R\to\infty$, los dos extremos tienden a $\pi$, así que $I^2=\pi$, y como $I>0$, $I=\sqrt\pi$.
 
 ∎
 
@@ -215,7 +215,7 @@ $$
 \begin{pmatrix}\sin\varphi\cos\theta&-\rho\sin\varphi\sin\theta&\rho\cos\varphi\cos\theta\\\sin\varphi\sin\theta&\rho\sin\varphi\cos\theta&\rho\cos\varphi\sin\theta\\\cos\varphi&0&-\rho\sin\varphi\end{pmatrix}.
 $$
 
-Desarrollando por la última fila: $\cos\varphi\,(-\rho^2\sin\varphi\cos\varphi)$ (el menor de la esquina da $-\rho^2\sin\varphi\cos\varphi\sin^2\theta-\rho^2\sin\varphi\cos\varphi\cos^2\theta$) más $(-\rho\sin\varphi)(\rho\sin^2\varphi)$ (el menor de las dos primeras columnas vale $\rho\sin^2\varphi$). La suma es $-\rho^2\sin\varphi(\cos^2\varphi+\sin^2\varphi)=-\rho^2\sin\varphi$. El signo menos solo dice que el orden $(\rho,\theta,\varphi)$ invierte la orientación; el factor de volumen es su valor absoluto, $\rho^2\sin\varphi$, porque $\sin\varphi\ge0$ en $[0,\pi]$. $\blacksquare$
+Desarrollando por la última fila: $\cos\varphi\,(-\rho^2\sin\varphi\cos\varphi)$ (el menor de la esquina da $-\rho^2\sin\varphi\cos\varphi\sin^2\theta-\rho^2\sin\varphi\cos\varphi\cos^2\theta$) más $(-\rho\sin\varphi)(\rho\sin^2\varphi)$ (el menor de las dos primeras columnas vale $\rho\sin^2\varphi$). La suma es $-\rho^2\sin\varphi(\cos^2\varphi+\sin^2\varphi)=-\rho^2\sin\varphi$. El signo menos solo dice que el orden $(\rho,\theta,\varphi)$ invierte la orientación; el factor de volumen es su valor absoluto, $\rho^2\sin\varphi$, porque $\sin\varphi\ge0$ en $[0,\pi]$.
 
 ∎
 
@@ -322,7 +322,7 @@ $$
 \iint_{1\le r\le R}\frac{dA}{r^{2p}}=\int_0^{2\pi}\int_1^Rr^{1-2p}\,dr\,d\theta=2\pi\int_1^Rr^{1-2p}\,dr .
 $$
 
-La integral de una variable $\int_1^\infty r^{1-2p}dr$ converge si y solo si $1-2p<-1$, es decir $p>1$, y entonces vale $\frac1{2p-2}$; multiplicada por $2\pi$ da $\frac{\pi}{p-1}$. El segundo caso es igual con los anillos $\varepsilon\le r\le1$: $\int_0^1r^{1-2p}dr$ converge si y solo si $1-2p>-1$, o sea $p<1$. $\blacksquare$
+La integral de una variable $\int_1^\infty r^{1-2p}dr$ converge si y solo si $1-2p<-1$, es decir $p>1$, y entonces vale $\frac1{2p-2}$; multiplicada por $2\pi$ da $\frac{\pi}{p-1}$. El segundo caso es igual con los anillos $\varepsilon\le r\le1$: $\int_0^1r^{1-2p}dr$ converge si y solo si $1-2p>-1$, o sea $p<1$.
 
 ∎
 
@@ -356,7 +356,7 @@ $$
 \int_c^tG(s)\,ds=\int_a^b\int_c^tf_t(x,s)\,ds\,dx=\int_a^b\bigl(f(x,t)-f(x,c)\bigr)dx=F(t)-F(c).
 $$
 
-El lado izquierdo es derivable con derivada $G(t)$, por el [teorema fundamental](https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html) y la continuidad de $G$. Entonces $F'(t)=G(t)$. $\blacksquare$
+El lado izquierdo es derivable con derivada $G(t)$, por el [teorema fundamental](https://aaramirez.github.io/mate-calculo/09-teorema-fundamental.html) y la continuidad de $G$. Entonces $F'(t)=G(t)$.
 
 ∎
 

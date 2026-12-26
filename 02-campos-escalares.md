@@ -213,7 +213,7 @@ Para hablar de límites hace falta decir qué significa «cerca». En $\mathbb R
 
 La idea: un punto de la bola tiene un margen hasta el borde, $r-\|\mathbf x-\mathbf a\|$, y una bola de ese radio cabe dentro.
 
-**Demostración · [Proposición 2.7](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-bola-abierta).** Sea $\mathbf x\in B(\mathbf a,r)$ y $\rho=r-\|\mathbf x-\mathbf a\|>0$. Si $\mathbf y\in B(\mathbf x,\rho)$, por la desigualdad triangular $\|\mathbf y-\mathbf a\|\le\|\mathbf y-\mathbf x\|+\|\mathbf x-\mathbf a\|<\rho+\|\mathbf x-\mathbf a\|=r$, así que $\mathbf y\in B(\mathbf a,r)$. Luego $B(\mathbf x,\rho)\subseteq B(\mathbf a,r)$ y $\mathbf x$ es interior. $\blacksquare$
+**Demostración · [Proposición 2.7](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-bola-abierta).** Sea $\mathbf x\in B(\mathbf a,r)$ y $\rho=r-\|\mathbf x-\mathbf a\|>0$. Si $\mathbf y\in B(\mathbf x,\rho)$, por la desigualdad triangular $\|\mathbf y-\mathbf a\|\le\|\mathbf y-\mathbf x\|+\|\mathbf x-\mathbf a\|<\rho+\|\mathbf x-\mathbf a\|=r$, así que $\mathbf y\in B(\mathbf a,r)$. Luego $B(\mathbf x,\rho)\subseteq B(\mathbf a,r)$ y $\mathbf x$ es interior.
 
 ∎
 
@@ -237,7 +237,7 @@ La condición $0<\|\mathbf x-\mathbf a\|$ dice que el valor en $\mathbf a$ no cu
 
 **Teorema 2.10** (el límite se hereda a todos los caminos). Si $\lim_{\mathbf x\to\mathbf a}f(\mathbf x)=L$, entonces $\lim_{t\to t_0}f(\mathbf r(t))=L$ para toda curva $\mathbf r$ como en [Definición 2.9](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-limite-curva).
 
-**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-caminos).** Dado $\varepsilon>0$, sea $\delta$ el de [(2.2)](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#eq:cv02-limite). Como $\mathbf r(t)\to\mathbf a$, existe $\eta>0$ tal que $0<|t-t_0|<\eta$ implica $\|\mathbf r(t)-\mathbf a\|<\delta$, y además $\mathbf r(t)\ne\mathbf a$ y $\mathbf r(t)\in D$. Entonces $0<\|\mathbf r(t)-\mathbf a\|<\delta$ y, por [(2.2)](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#eq:cv02-limite), $|f(\mathbf r(t))-L|<\varepsilon$. $\blacksquare$
+**Demostración · [Teorema 2.10](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-caminos).** Dado $\varepsilon>0$, sea $\delta$ el de [(2.2)](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#eq:cv02-limite). Como $\mathbf r(t)\to\mathbf a$, existe $\eta>0$ tal que $0<|t-t_0|<\eta$ implica $\|\mathbf r(t)-\mathbf a\|<\delta$, y además $\mathbf r(t)\ne\mathbf a$ y $\mathbf r(t)\in D$. Entonces $0<\|\mathbf r(t)-\mathbf a\|<\delta$ y, por [(2.2)](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#eq:cv02-limite), $|f(\mathbf r(t))-L|<\varepsilon$.
 
 ∎
 
@@ -299,7 +299,7 @@ Las proyecciones $\mathbf x\mapsto x_k$ son continuas, porque $|x_k-a_k|\le\|\ma
 
 **Proposición 2.14** (desigualdades estrictas dan abiertos). Si $g:\mathbb R^n\to\mathbb R$ es continua, el conjunto $\{\mathbf x:g(\mathbf x)>0\}$ es abierto y el conjunto $\{\mathbf x:g(\mathbf x)\ge0\}$ es cerrado.
 
-**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-abiertos).** Si $g(\mathbf a)>0$, se toma $\varepsilon=g(\mathbf a)$ en la definición de continuidad: existe $\delta$ con $|g(\mathbf x)-g(\mathbf a)|<g(\mathbf a)$ si $\|\mathbf x-\mathbf a\|<\delta$, y entonces $g(\mathbf x)>0$. Así $B(\mathbf a,\delta)$ queda dentro del conjunto, y $\mathbf a$ es interior. Para el segundo: el mismo argumento muestra que $\{g<0\}$ es abierto, así que ningún punto con $g<0$ es de la frontera de $\{g\ge0\}$ (tiene una bola entera fuera). Todo punto de esa frontera cumple $g\ge0$ y pertenece al conjunto. $\blacksquare$
+**Demostración · [Proposición 2.14](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-abiertos).** Si $g(\mathbf a)>0$, se toma $\varepsilon=g(\mathbf a)$ en la definición de continuidad: existe $\delta$ con $|g(\mathbf x)-g(\mathbf a)|<g(\mathbf a)$ si $\|\mathbf x-\mathbf a\|<\delta$, y entonces $g(\mathbf x)>0$. Así $B(\mathbf a,\delta)$ queda dentro del conjunto, y $\mathbf a$ es interior. Para el segundo: el mismo argumento muestra que $\{g<0\}$ es abierto, así que ningún punto con $g<0$ es de la frontera de $\{g\ge0\}$ (tiene una bola entera fuera). Todo punto de esa frontera cumple $g\ge0$ y pertenece al conjunto.
 
 ∎
 
@@ -323,7 +323,7 @@ La demostración usa la compacidad de $K$ y está en [Análisis real](https://aa
 
 **Teorema 2.17** (si existe el límite doble, los iterados que existen coinciden con él). Si $\lim_{(x,y)\to(0,0)}f(x,y)=L$ y, para cada $y\ne0$ cercano a 0, existe $g(y)=\lim_{x\to0}f(x,y)$, entonces $\lim_{y\to0}g(y)=L$.
 
-**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-iterado).** Dado $\varepsilon>0$, sea $\delta$ tal que $|f(x,y)-L|<\varepsilon$ si $0<\|(x,y)\|<\delta$. Fijo $y$ con $0<|y|<\delta/2$, para todo $x$ con $|x|<\delta/2$ se tiene $0<\|(x,y)\|<\delta$ y $|f(x,y)-L|<\varepsilon$. Haciendo $x\to0$, la desigualdad no estricta se conserva en el límite: $|g(y)-L|\le\varepsilon$. Como vale para todo $y$ con $0<|y|<\delta/2$, $g(y)\to L$. $\blacksquare$
+**Demostración · [Teorema 2.17](https://aaramirez.github.io/mate-calculo-varias-variables/02-campos-escalares.html#cv02-iterado).** Dado $\varepsilon>0$, sea $\delta$ tal que $|f(x,y)-L|<\varepsilon$ si $0<\|(x,y)\|<\delta$. Fijo $y$ con $0<|y|<\delta/2$, para todo $x$ con $|x|<\delta/2$ se tiene $0<\|(x,y)\|<\delta$ y $|f(x,y)-L|<\varepsilon$. Haciendo $x\to0$, la desigualdad no estricta se conserva en el límite: $|g(y)-L|\le\varepsilon$. Como vale para todo $y$ con $0<|y|<\delta/2$, $g(y)\to L$.
 
 ∎
 

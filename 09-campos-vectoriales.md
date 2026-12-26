@@ -145,7 +145,7 @@ $$
 \left|\frac{\Phi(\ell)}{\ell^2}-\operatorname{div}\mathbf F(\mathbf a)\right|=\frac1{\ell^2}\left|\iint_{C_\ell}\bigl(\operatorname{div}\mathbf F-\operatorname{div}\mathbf F(\mathbf a)\bigr)dA\right|\le\varepsilon .
 $$
 
-En el espacio la cuenta es la misma con tres pares de caras. $\blacksquare$
+En el espacio la cuenta es la misma con tres pares de caras.
 
 ∎
 
@@ -205,7 +205,7 @@ $$
 \int_{a-s}^{a+s}\bigl[P(x,b-s)-P(x,b+s)\bigr]dx=-\int_{a-s}^{a+s}\int_{b-s}^{b+s}P_y\,dy\,dx,
 $$
 
-y los de la derecha y la izquierda, $\int\!\!\int Q_x$, por el teorema fundamental del cálculo, igual que en el [Proposición 9.7](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-div-limite). Sumando y usando Fubini sale la primera igualdad. El límite se obtiene por la continuidad de $Q_x-P_y$, con la misma acotación por $\varepsilon$. $\blacksquare$
+y los de la derecha y la izquierda, $\int\!\!\int Q_x$, por el teorema fundamental del cálculo, igual que en el [Proposición 9.7](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-div-limite). Sumando y usando Fubini sale la primera igualdad. El límite se obtiene por la continuidad de $Q_x-P_y$, con la misma acotación por $\varepsilon$.
 
 ∎
 
@@ -350,7 +350,7 @@ $$
 \Delta u=f''(\rho)\frac{\rho^2}{\rho^2}+f'(\rho)\left(\frac3\rho-\frac{\rho^2}{\rho^3}\right)=f''(\rho)+\frac2\rho f'(\rho).
 $$
 
-La segunda forma es la regla del producto: $(\rho^2f')'=2\rho f'+\rho^2f''$. En el plano hay dos términos y sale $2/r-1/r=1/r$. $\blacksquare$
+La segunda forma es la regla del producto: $(\rho^2f')'=2\rho f'+\rho^2f''$. En el plano hay dos términos y sale $2/r-1/r=1/r$.
 
 ∎
 
@@ -392,7 +392,7 @@ En el plano, la primera dice que $\operatorname{rot}\nabla f=f_{yx}-f_{xy}=0$.
 **Demostración · [Teorema 9.14](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-identidades).** Por el teorema de Schwarz ([capítulo 3](https://aaramirez.github.io/mate-calculo-varias-variables/03-diferenciabilidad.html)), para funciones $C^2$ las derivadas cruzadas no dependen del orden.
 
 1. Con $\nabla f=(f_x,f_y,f_z)$ en [(9.4)](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#eq:cv09-rot), la primera componente es $\partial_y f_z-\partial_z f_y=f_{zy}-f_{yz}=0$, y las otras dos se anulan igual.
-2. $\nabla\cdot(\nabla\times\mathbf F)=\partial_x(R_y-Q_z)+\partial_y(P_z-R_x)+\partial_z(Q_x-P_y)=(R_{yx}-R_{xy})+(P_{zy}-P_{yz})+(Q_{xz}-Q_{zx})=0$. $\blacksquare$
+2. $\nabla\cdot(\nabla\times\mathbf F)=\partial_x(R_y-Q_z)+\partial_y(P_z-R_x)+\partial_z(Q_x-P_y)=(R_{yx}-R_{xy})+(P_{zy}-P_{yz})+(Q_{xz}-Q_{zx})=0$.
 
 ∎
 
@@ -416,7 +416,7 @@ $$
 \nabla\cdot(f\mathbf F)=\nabla f\cdot\mathbf F+f\,\nabla\cdot\mathbf F,\qquad\nabla\times(f\mathbf F)=\nabla f\times\mathbf F+f\,\nabla\times\mathbf F .
 $$
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-producto).** Para la primera, $\partial_x(fP)=f_xP+fP_x$, y lo mismo con $Q$ y $R$; al sumar, los primeros términos forman $\nabla f\cdot\mathbf F$ y los segundos $f\operatorname{div}\mathbf F$. La segunda se prueba igual, componente por componente. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#cv09-producto).** Para la primera, $\partial_x(fP)=f_xP+fP_x$, y lo mismo con $Q$ y $R$; al sumar, los primeros términos forman $\nabla f\cdot\mathbf F$ y los segundos $f\operatorname{div}\mathbf F$. La segunda se prueba igual, componente por componente.
 
 ∎
 
