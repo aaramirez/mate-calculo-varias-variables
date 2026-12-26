@@ -619,7 +619,7 @@ Green, Stokes y Gauss dicen lo mismo: integrar una derivada en una región es in
 4. ¿Qué es un estereorradián y por qué el flujo de $\mathbf x/\|\mathbf x\|^3$ por un pedazo de superficie mide cuánto del cielo ocupa ese pedazo visto desde el origen?
    Pista: busca «solid angle steradian flux».
 5. ¿Qué son las identidades de Green y por qué son la herramienta básica para resolver la ecuación de Laplace?
-   Pista: busca «Green's identities Laplace equation»; el tema está en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html).
+   Pista: busca «Green's identities Laplace equation»; el tema está en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/08-funciones-armonicas.html).
 
 ## Para saber más
 

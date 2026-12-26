@@ -368,7 +368,7 @@ $$
 \Delta u=\frac1{\rho^2}\frac{\partial}{\partial\rho}\Bigl(\rho^2\frac{\partial u}{\partial\rho}\Bigr)+\frac1{\rho^2\sin\varphi}\frac{\partial}{\partial\varphi}\Bigl(\sin\varphi\,\frac{\partial u}{\partial\varphi}\Bigr)+\frac1{\rho^2\sin^2\varphi}\frac{\partial^2u}{\partial\theta^2},\tag{9.7}
 $$
 
-y en polares del plano, $\Delta u=u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}$. Se obtienen con la regla de la cadena, con más paciencia que ideas; si $u$ no depende de los ángulos, la fórmula se reduce a [(9.6)](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#eq:cv09-radial). Las ecuaciones que se resuelven con ellas, como $\Delta u=0$ en una esfera, están en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html).
+y en polares del plano, $\Delta u=u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}$. Se obtienen con la regla de la cadena, con más paciencia que ideas; si $u$ no depende de los ángulos, la fórmula se reduce a [(9.6)](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#eq:cv09-radial). Las ecuaciones que se resuelven con ellas, como $\Delta u=0$ en una esfera, están en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/02-calor-y-laplace.html).
 
 > **Laboratorio interactivo: Lado a lado, el laplaciano de una función radial en cartesianas y en esféricas, término a término**
 >

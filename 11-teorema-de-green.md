@@ -456,7 +456,7 @@ Los dos campos de la sierra caen a lados opuestos. El gradiente $\nabla h$ tiene
 
 **Pista.** Aplica la forma de flujo a $\mathbf F=\nabla u$.
 
-**Solución.** $\operatorname{div}\nabla u=u_{xx}+u_{yy}=\Delta u$, y [(11.3)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-flujo) da la igualdad. Si $\Delta u=0$, el lado derecho es 0. Es la primera de las identidades de Green; las funciones armónicas son las protagonistas de [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html).
+**Solución.** $\operatorname{div}\nabla u=u_{xx}+u_{yy}=\Delta u$, y [(11.3)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-flujo) da la igualdad. Si $\Delta u=0$, el lado derecho es 0. Es la primera de las identidades de Green; las funciones armónicas son las protagonistas de [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/08-funciones-armonicas.html).
 
 **Ejercicio 11.9** ★★★. Un campo $\mathbf F$ de clase $C^1$ en el plano menos los puntos $(-1,0)$ y $(1,0)$ tiene rotacional nulo, circulación $3$ alrededor de $(-1,0)$ y $-1$ alrededor de $(1,0)$ (por circunferencias chicas antihorarias). ¿Cuánto vale su circulación por el sendero del mirador? ¿Y por la circunferencia de radio 2 centrada en el origen?
 

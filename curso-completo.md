@@ -4856,7 +4856,7 @@ $$
 \Delta u=\frac1{\rho^2}\frac{\partial}{\partial\rho}\Bigl(\rho^2\frac{\partial u}{\partial\rho}\Bigr)+\frac1{\rho^2\sin\varphi}\frac{\partial}{\partial\varphi}\Bigl(\sin\varphi\,\frac{\partial u}{\partial\varphi}\Bigr)+\frac1{\rho^2\sin^2\varphi}\frac{\partial^2u}{\partial\theta^2},\tag{9.7}
 $$
 
-y en polares del plano, $\Delta u=u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}$. Se obtienen con la regla de la cadena, con más paciencia que ideas; si $u$ no depende de los ángulos, la fórmula se reduce a [(9.6)](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#eq:cv09-radial). Las ecuaciones que se resuelven con ellas, como $\Delta u=0$ en una esfera, están en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html).
+y en polares del plano, $\Delta u=u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}$. Se obtienen con la regla de la cadena, con más paciencia que ideas; si $u$ no depende de los ángulos, la fórmula se reduce a [(9.6)](https://aaramirez.github.io/mate-calculo-varias-variables/09-campos-vectoriales.html#eq:cv09-radial). Las ecuaciones que se resuelven con ellas, como $\Delta u=0$ en una esfera, están en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/02-calor-y-laplace.html).
 
 > **Laboratorio interactivo: Lado a lado, el laplaciano de una función radial en cartesianas y en esféricas, término a término**
 >
@@ -5964,7 +5964,7 @@ Los dos campos de la sierra caen a lados opuestos. El gradiente $\nabla h$ tiene
 
 **Pista.** Aplica la forma de flujo a $\mathbf F=\nabla u$.
 
-**Solución.** $\operatorname{div}\nabla u=u_{xx}+u_{yy}=\Delta u$, y [(11.3)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-flujo) da la igualdad. Si $\Delta u=0$, el lado derecho es 0. Es la primera de las identidades de Green; las funciones armónicas son las protagonistas de [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html).
+**Solución.** $\operatorname{div}\nabla u=u_{xx}+u_{yy}=\Delta u$, y [(11.3)](https://aaramirez.github.io/mate-calculo-varias-variables/11-teorema-de-green.html#eq:cv11-flujo) da la igualdad. Si $\Delta u=0$, el lado derecho es 0. Es la primera de las identidades de Green; las funciones armónicas son las protagonistas de [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/08-funciones-armonicas.html).
 
 **Ejercicio 11.9** ★★★. Un campo $\mathbf F$ de clase $C^1$ en el plano menos los puntos $(-1,0)$ y $(1,0)$ tiene rotacional nulo, circulación $3$ alrededor de $(-1,0)$ y $-1$ alrededor de $(1,0)$ (por circunferencias chicas antihorarias). ¿Cuánto vale su circulación por el sendero del mirador? ¿Y por la circunferencia de radio 2 centrada en el origen?
 
@@ -6648,7 +6648,7 @@ Green, Stokes y Gauss dicen lo mismo: integrar una derivada en una región es in
 4. ¿Qué es un estereorradián y por qué el flujo de $\mathbf x/\|\mathbf x\|^3$ por un pedazo de superficie mide cuánto del cielo ocupa ese pedazo visto desde el origen?
    Pista: busca «solid angle steradian flux».
 5. ¿Qué son las identidades de Green y por qué son la herramienta básica para resolver la ecuación de Laplace?
-   Pista: busca «Green's identities Laplace equation»; el tema está en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/temario.html).
+   Pista: busca «Green's identities Laplace equation»; el tema está en [Ecuaciones en derivadas parciales](https://aaramirez.github.io/mate-ecuaciones-en-derivadas-parciales/08-funciones-armonicas.html).
 
 ## Para saber más
 
